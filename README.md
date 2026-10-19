@@ -25,7 +25,8 @@ The demo explains and points to the doctor. It never gives treatment or dose adv
 - `docs/research/` — research paper, presentation, sources list
 - `docs/design/` — design document
 - `docs/roadmap.md` — the plan for this term
-- `docs/ai-log.md` — how AI was used, task by task
+- `docs/ai-log/` — how AI was used, one file per team member
+- `CONTRIBUTING.md` — how we work: branches, commits, pull requests
 - `CLAUDE.md` — project rules for Claude Code
 
 ## Ground rules
@@ -40,6 +41,9 @@ The demo explains and points to the doctor. It never gives treatment or dose adv
 
 React, Vite and Tailwind. Front end only, no backend. Hosted on Vercel.
 
-## Course
+## Team
 
-CS 492A Senior Project, Monmouth University, Fall 2026. Author: Andrea.
+CS 492A Senior Project, Monmouth University, Fall 2026.
+
+- Andrea
+- TEAMMATE NAME
