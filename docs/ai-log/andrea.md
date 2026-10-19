@@ -94,3 +94,13 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Team files: `CONTRIBUTING.md`, a pull request template, branch rules in `CLAUDE.md`, and one AI log per person to avoid merge conflicts.
 - **Checked:** GitHub's docs say protected branches in private repos need GitHub Pro or higher. The GitHub Student Developer Pack page says students get GitHub Pro free.
 - **Kept or changed:** to fill in
+
+### Risks file and Section 0 (Overview)
+
+- **Task:** turn the risk brainstorm into a file, and write Section 0 of the design document
+- **Prompt summary:** continue once the repo was pushed to GitHub
+- **Tool:** Claude Opus 5.5, Claude app, with file creation
+- **Result:** `docs/design/risks.md` (ten risks, each with a plan and the section that handles it) and `docs/design/00-overview.md`
+- **Changes from the first brainstorm:** three risks added: two people in one repo (a teammate joined), results that look more complete than they are (research Gap 4.6), and Admera's name. The brand-name case (for example "Plavix") was added to the edge cases.
+- **Checked:** every bracketed number was matched to the claim it supports in the research paper.
+- **Kept or changed:** to fill in
