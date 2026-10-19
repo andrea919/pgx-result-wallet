@@ -2,11 +2,12 @@
 
 ## What this is
 
-Student prototype for CS 492A (Monmouth University, Fall 2026). A front-end demo: pick a made-up patient, enter gene results, search a medication, see how it relates to the results, print a summary for a doctor.
+Student prototype for CS 492A (Monmouth University, Fall 2026), built by a team of two. A front-end demo: pick a made-up patient, enter gene results, search a medication, see how it relates to the results, print a summary for a doctor.
 
 - Research: `docs/research/` (paper and sources)
 - Design: `docs/design/`
 - Plan: `docs/roadmap.md`
+- Team workflow: `CONTRIBUTING.md`
 
 ## Hard rules (never break)
 
@@ -15,7 +16,7 @@ Student prototype for CS 492A (Monmouth University, Fall 2026). A front-end demo
 - Made-up patients only. Never add real patient data or real test results.
 - Every gene-drug rule needs a source (link + where in it) and a date checked. No source, no rule.
 - Rule sources must be primary: CPIC guidelines or FDA labels. News articles and summaries are not enough.
-- Never invent a fact, number, source or quote. If unsure, write `TODO: verify` and tell me.
+- Never invent a fact, number, source or quote. If unsure, write `TODO: verify` and say so.
 - No analytics, trackers or third-party requests at runtime. No external fonts or scripts.
 - Do not use Admera Health's name or branding in the app until permission is confirmed.
 
@@ -33,13 +34,33 @@ Student prototype for CS 492A (Monmouth University, Fall 2026). A front-end demo
 - DPYD: capecitabine, fluorouracil
 - HLA-B*57:01: abacavir
 
-## How to work with me
+## Where things go
 
-- For anything touching more than one file, plan first and wait for my OK.
-- Small changes, one purpose each. Show me the diff.
-- Don't commit or push unless I ask.
+- All patient-facing medical wording, gene-drug rules, sources and made-up patients go in `src/data/`. Never write medical wording inline in components.
+- Design document: one file per section in `docs/design/`.
+- AI logs: `docs/ai-log/<name>.md`, one per person.
+- Claude Code setup (hooks, rules, skills, agents): `.claude/`, explained in `.claude/README.md`.
+
+## Before you finish a task
+
+- Changes to `src/data/` or patient-facing wording: run the `safety-reviewer` agent.
+- New or changed gene-drug rule: follow the `add-gene-drug-rule` skill.
+- AI helped: offer to log it with the `log-ai-use` skill.
+
+## Git workflow
+
+- Never commit to `main`. Work on a branch named `type/short-description`: `docs/`, `feat/`, `fix/`, `data/`, `test/` or `chore/`. Details in `CONTRIBUTING.md`. A hook blocks commits and pushes on `main`.
+- One purpose per commit. Short message that starts with a verb ("Add", "Fix", "Update").
+- Don't commit or push unless asked.
+- Every change reaches `main` through a pull request reviewed by the other teammate.
+
+## How to work with us
+
+- For anything touching more than one file, plan first and wait for an OK.
+- Small changes. Show the diff.
 - User-facing text: plain language, short sentences, about an 8th-grade reading level.
-- I must be able to explain every line in my presentation. Keep code simple and comment anything non-obvious.
+- We must be able to explain every line in the presentation. Keep code simple and comment anything non-obvious.
+- When asked, add an entry to the AI log of the person you are working with: `docs/ai-log/<name>.md`.
 
 ## Commands
 
