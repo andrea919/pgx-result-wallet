@@ -3,7 +3,7 @@
 How AI was used in this project. Each team member keeps their own file here, so two people never edit the same log at the same time.
 
 - `andrea.md`
-- `TEAMMATE-NAME.md` (to add)
+- `chris.md`
 
 The "How AI was used" part of the design document is written from these logs.
 
