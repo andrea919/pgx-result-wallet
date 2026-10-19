@@ -46,4 +46,4 @@ React, Vite and Tailwind. Front end only, no backend. Hosted on Vercel.
 CS 492A Senior Project, Monmouth University, Fall 2026.
 
 - Andrea
-- TEAMMATE NAME
+- Chris
