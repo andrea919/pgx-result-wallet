@@ -18,6 +18,7 @@ Two people, one repo. These rules keep `main` working and make each person's wor
 - `fix/` — a bug fix. Example: `fix/summary-print-layout`
 - `data/` — gene-drug rules, sources, made-up patients. Example: `data/cyp2c19-clopidogrel`
 - `test/` — tests only. Example: `test/result-wording`
+- `chore/` — tooling and setup, including `.claude/`. Example: `chore/claude-setup`
 
 ## Daily flow
 
@@ -92,4 +93,7 @@ If the conflict is in the other person's part, ask them before choosing.
 ## AI use
 
 - Log every task where AI helped in your own file: `docs/ai-log/<your-name>.md`. The format is in `docs/ai-log/README.md`.
-- `CLAUDE.md` is in the repo, so Claude Code follows the same rules for both of us.
+- `CLAUDE.md` and `.claude/` are in the repo, so Claude Code follows the same rules for both of us. `.claude/README.md` explains what each part does.
+- Install Node.js, so the hooks in `.claude/hooks/` can run.
+- Changes to `CLAUDE.md` or `.claude/` change how Claude works for both of us. The other person must review them.
+- Personal tweaks go in `.claude/settings.local.json` or `CLAUDE.local.md`. Both stay off git.
