@@ -8,7 +8,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** understand the professor's proposal and brainstorm the idea
 - **Prompt summary:** to fill in
-- **Tool:** Claude (Anthropic), Claude app. Model: Opus 5.5
+- **Tool:** Claude (Anthropic), Claude app. Model: to confirm
 - **Result:** the brainstorm document: need, users, availability of services, education and marketing, impact, using the Double Diamond method
 - **Kept or changed:** to fill in
 
@@ -16,7 +16,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** search official sources for the six areas the professor asked for, then draft the paper
 - **Prompt summary:** to fill in
-- **Tool:** Claude with web search. Model: Opus 5.5
+- **Tool:** Claude with web search. Model: to confirm
 - **Result:** the research paper, *Genetic and Blood Tests in Prescribing*, with 39 references
 - **Problems and fixes:**
   - PubMed, PMC and some journals blocked automated access. Used other official sources (FDA label PDFs, university pages) and flagged the secondary ones.
@@ -38,27 +38,27 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** build the research slide deck and the speech
 - **Prompt summary:** to fill in
-- **Tool:** Claude, slides generated with code. Model: Opus 5.5
+- **Tool:** Claude, slides generated with code. Model: to confirm
 - **Result:** the research presentation (18 slides)
 - **Changed:** the first version focused on the prototype. It was rebuilt around the research after the professor's feedback.
 
 ### Date to confirm — Emails to the professor
 
 - **Task:** draft emails to the professor
-- **Tool:** Claude. Model: Opus 5.5
+- **Tool:** Claude. Model: to confirm
 - **Kept or changed:** to fill in
 
 ### Date to confirm — Project custom instructions
 
 - **Task:** write the custom instructions for the Claude project
-- **Tool:** Claude. Model: Opus 5.5
+- **Tool:** Claude. Model: to confirm
 - **Result:** the project instructions (research partner role, official sources only, ground rules, plain style)
 
 ### Oct 14, 2026 — Project roadmap
 
 - **Task:** plan the rest of the term
 - **Prompt summary:** to fill in
-- **Tool:** Claude. Model: Opus 5.5
+- **Tool:** Claude. Model: to confirm
 - **Result:** the roadmap in `docs/roadmap.md`
 - **Changed or rejected:**
   - The first roadmap planned two semesters → redesigned for this term only
@@ -103,4 +103,24 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Result:** `docs/design/risks.md` (ten risks, each with a plan and the section that handles it) and `docs/design/00-overview.md`
 - **Changes from the first brainstorm:** three risks added: two people in one repo (a teammate joined), results that look more complete than they are (research Gap 4.6), and Admera's name. The brand-name case (for example "Plavix") was added to the edge cases.
 - **Checked:** every bracketed number was matched to the claim it supports in the research paper.
+- **Kept or changed:** to fill in
+
+### Shared Claude Code setup (.claude folder)
+
+- **Task:** define how Claude Code behaves in the repo before a teammate starts working, without building more than needed
+- **Prompt summary:** generate a .claude folder for skills, agents and hooks; define the behavior early so nobody works the wrong way
+- **Tool:** Claude Opus 5.5, Claude app, with file creation. It used my study guides in the project ("Claude Code in Action", "Introduction to Agent Skills", "Essential Knowledge by Domain") for the folder layout and file formats.
+- **Result:**
+  - Two hooks: block commits and pushes on `main`; block dose amounts and advice wording in `src/data/`
+  - Two path rules: data files, design docs
+  - Two skills: `add-gene-drug-rule`, `log-ai-use`
+  - One read-only agent: `safety-reviewer`
+  - `.claude/README.md`, plus updates to `CLAUDE.md` and `CONTRIBUTING.md`
+- **Design choices, from the study guides:**
+  - Rules that must never break are hooks, not instructions, because hooks are deterministic and prompts are not.
+  - Conventions for certain files are path rules, so they load only when those files are edited.
+  - Procedures are skills, loaded on demand.
+  - The reviewer is a separate agent, because a fresh instance reviews better than the one that wrote the change. Its tools are read-only, so it cannot edit.
+- **Checked:** both hooks were tested on 19 sample inputs before delivery. Blocked: dose amounts, a percentage of a dose, "you should avoid", "reduce your dose", "switch to", "stop taking", and commits or pushes on `main`. Allowed: the planned safety message, "do not / never" phrasing, the "no known interaction" message, JSON with numbers and dates, files outside `src/data/`, and commits on other branches.
+- **Not verified:** the `settings.json` hook format is not in the study guides. Confirm the hooks are registered with `/hooks` in Claude Code.
 - **Kept or changed:** to fill in
