@@ -8,7 +8,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** understand the professor's proposal and brainstorm the idea
 - **Prompt summary:** to fill in
-- **Tool:** Claude (Anthropic), Claude app. Model: to confirm
+- **Tool:** Claude (Anthropic), Claude app. Model: Opus 5.5
 - **Result:** the brainstorm document: need, users, availability of services, education and marketing, impact, using the Double Diamond method
 - **Kept or changed:** to fill in
 
@@ -16,7 +16,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** search official sources for the six areas the professor asked for, then draft the paper
 - **Prompt summary:** to fill in
-- **Tool:** Claude with web search. Model: to confirm
+- **Tool:** Claude with web search. Model: Opus 5.5
 - **Result:** the research paper, *Genetic and Blood Tests in Prescribing*, with 39 references
 - **Problems and fixes:**
   - PubMed, PMC and some journals blocked automated access. Used other official sources (FDA label PDFs, university pages) and flagged the secondary ones.
@@ -38,27 +38,27 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 
 - **Task:** build the research slide deck and the speech
 - **Prompt summary:** to fill in
-- **Tool:** Claude, slides generated with code. Model: to confirm
+- **Tool:** Claude, slides generated with code. Model: Opus 5.5
 - **Result:** the research presentation (18 slides)
 - **Changed:** the first version focused on the prototype. It was rebuilt around the research after the professor's feedback.
 
 ### Date to confirm — Emails to the professor
 
 - **Task:** draft emails to the professor
-- **Tool:** Claude. Model: to confirm
+- **Tool:** Claude. Model: Opus 5.5
 - **Kept or changed:** to fill in
 
 ### Date to confirm — Project custom instructions
 
 - **Task:** write the custom instructions for the Claude project
-- **Tool:** Claude. Model: to confirm
+- **Tool:** Claude. Model: Opus 5.5
 - **Result:** the project instructions (research partner role, official sources only, ground rules, plain style)
 
 ### Oct 14, 2026 — Project roadmap
 
 - **Task:** plan the rest of the term
 - **Prompt summary:** to fill in
-- **Tool:** Claude. Model: to confirm
+- **Tool:** Claude. Model: Opus 5.5
 - **Result:** the roadmap in `docs/roadmap.md`
 - **Changed or rejected:**
   - The first roadmap planned two semesters → redesigned for this term only
