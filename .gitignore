@@ -1,0 +1,21 @@
+# Dependencies and builds
+node_modules/
+dist/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Personal Claude Code files (not shared)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
