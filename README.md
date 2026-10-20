@@ -1,49 +1,78 @@
-# PGx Result Wallet
+# React + TypeScript + Vite
 
-A student prototype for CS 492A Senior Project at Monmouth University, Fall 2026.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-> **Student prototype.** Not a medical device and not medical advice. Made-up patients only. Not affiliated with or endorsed by any company.
+Currently, two official plugins are available:
 
-## What it is
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-The PGx Result Wallet and Medication Checker is a planned demo website.
+## React Compiler
 
-- A user picks a made-up patient and enters results for a few genes.
-- They search a medication and see how it relates to those results: a plain explanation, plus the source of the rule.
-- They can print a one-page summary to bring to a doctor.
+The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
 
-The demo explains and points to the doctor. It never gives treatment or dose advice.
+Note: This will impact Vite dev & build performances.
+You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
 
-## Status
+## Expanding the ESLint configuration
 
-- **Research:** done. Paper, presentation and sources are in `docs/research/`.
-- **Design:** in progress. One file per section in `docs/design/`.
-- **Website and demo:** not started.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## Where things are
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-- `docs/research/` — research paper, presentation, sources list
-- `docs/design/` — design document
-- `docs/roadmap.md` — the plan for this term
-- `docs/ai-log/` — how AI was used, one file per team member
-- `CONTRIBUTING.md` — how we work: branches, commits, pull requests
-- `CLAUDE.md` — project rules for Claude Code
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## Ground rules
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-- Made-up patients only. No real test results.
-- No treatment or dose advice.
-- "No known interaction" does not mean safe.
-- Every gene-drug rule shows its source.
-- No trackers.
+```
 
-## Planned stack
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-React, Vite and Tailwind. Front end only, no backend. Hosted on Vercel.
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Team
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-CS 492A Senior Project, Monmouth University, Fall 2026.
-
-- Andrea
-- Chris
+```
