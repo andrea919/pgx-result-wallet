@@ -45,12 +45,13 @@ Student prototype for CS 492A (Monmouth University, Fall 2026), built by a team 
 
 - Changes to `src/data/` or patient-facing wording: run the `safety-reviewer` agent.
 - New or changed gene-drug rule: follow the `add-gene-drug-rule` skill.
-- AI helped: offer to log it with the `log-ai-use` skill.
+- AI helped: record it in the AI log before the session ends, with the `log-ai-use` skill (rule: `.claude/rules/ai-log.md`).
 
 ## Git workflow
 
 - Never commit to `main`. Work on a branch named `type/short-description`: `docs/`, `feat/`, `fix/`, `data/`, `test/` or `chore/`. Details in `CONTRIBUTING.md`. A hook blocks commits and pushes on `main`.
 - One purpose per commit. Short message that starts with a verb ("Add", "Fix", "Update").
+- No AI attribution anywhere: no "Co-Authored-By: Claude ..." trailer in commits, and no "Generated with Claude Code" line in pull requests or anywhere else. AI use is recorded in `docs/ai-log/` instead.
 - Don't commit or push unless asked.
 - Every change reaches `main` through a pull request reviewed by the other teammate.
 
