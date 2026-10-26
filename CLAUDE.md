@@ -2,7 +2,12 @@
 
 ## What this is
 
-Student prototype for CS 492A (Monmouth University, Fall 2026), built by a team of two. A front-end demo: pick a made-up patient, enter gene results, search a medication, see how it relates to the results, print a summary for a doctor.
+Student prototype for CS 492A (Monmouth University, Fall 2026), built by a team of two. A front-end demo: pick a made-up patient, see their gene results, search a medication, see how it relates to the results, print a summary for a doctor.
+
+Gene results get in two ways, as in Design Document Part A:
+
+- **Pre-loaded:** each made-up patient comes with results. They cannot be edited by hand.
+- **Simulated upload:** from the patient page, the user picks a test report (from their doctor or lab) and sees "Report received". The file is never opened, sent or kept, and the results stay the same.
 
 - Research: `docs/research/` (paper and sources)
 - Design: `docs/design/`
@@ -22,8 +27,9 @@ Student prototype for CS 492A (Monmouth University, Fall 2026), built by a team 
 
 ## Scope this term
 
-- In: project website, front-end demo, static data files, documentation.
-- Out: backend, accounts, lab report upload, blood values, drug-drug checks, doctor accounts.
+- In: project website, front-end demo, static data files, documentation, the simulated upload above.
+- Out: backend, accounts, reading or storing uploaded reports, editing results by hand, browser storage, blood values, drug-drug checks, doctor screens and accounts.
+- Later stage, not this term: an AI agent reads the uploaded report, with consent first and the user confirming what was read.
 - Ask before adding anything out of scope.
 
 ## Gene-drug pairs (only these)
