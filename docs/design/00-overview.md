@@ -1,6 +1,6 @@
 # 0. Overview
 
-*Status: planned design, written Oct 19, 2026. No code exists yet. Bracketed numbers match `docs/research/sources.md`.*
+*Status: planned design, written Oct 19, 2026, updated Oct 26, 2026 to match Design Document Part A. No code exists yet. Bracketed numbers match `docs/research/sources.md`.*
 
 ## The problem
 
@@ -16,10 +16,10 @@ The PGx Result Wallet and Medication Checker: a small website where a person kee
 ## What the demo does
 
 1. The user picks a made-up patient.
-2. They view or enter the patient's results for six genes.
+2. They see the patient's pre-loaded results for six genes. The results cannot be edited. They can also upload a test report: the upload completes, but nothing is read and the results stay the same.
 3. They search one of seven medicines.
 4. They see:
-   - a result type (planned: normal, caution, relevant or no data; the final labels are set in Section 3)
+   - a result type: typical response expected, caution, relevant, no data or not in this demo (defined in Section 3). "Normal" was dropped as a label, because people may read it as "safe".
    - a plain-language explanation
    - the source of the rule
    - a safety message that points to the doctor
@@ -34,8 +34,9 @@ The PGx Result Wallet and Medication Checker: a small website where a person kee
 
 - No treatment or dose advice. It explains and points to the doctor.
 - No real data. Made-up patients only.
-- Nothing is sent anywhere. Whether anything is kept in the browser between visits is decided in Section 6.
-- No accounts, no backend, no lab report upload.
+- Nothing is sent anywhere, and nothing is saved. Everything stays in the browser's memory, and a reload clears it.
+- The upload does not read the report yet. The file is not opened, sent anywhere or kept. Reading reports with an AI agent comes in a later stage.
+- No accounts and no backend.
 - No blood values (kidney function, drug levels, INR).
 - No checks between two medicines.
 

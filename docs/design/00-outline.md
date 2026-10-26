@@ -1,6 +1,6 @@
 # Design Document — Outline
 
-Status: planned design. No code exists yet. Pseudocode and wireframe descriptions will be replaced with real code and screenshots as the build goes on.
+Status: planned design, updated Oct 26, 2026 to match Design Document Part A. No code exists yet. Pseudocode and wireframe descriptions will be replaced with real code and screenshots as the build goes on.
 
 The document lives here, one Markdown file per section, so diagrams render on GitHub and each section shows up in the commit history. If a Word or PDF copy is required, it is exported at the end.
 
@@ -19,15 +19,15 @@ The document lives here, one Markdown file per section, so diagrams render on Gi
 
 Organized by stage, not by tool: tools and purpose, each stage of the project, dependencies between tasks, verification, problems and fixes, what was accepted, changed or rejected and why, key prompts. Covers both team members. The running logs are in `docs/ai-log/`, one file per person.
 
-## Open design decisions
+## Design decisions (settled in Design Document Part A, Oct 19, 2026)
 
-- What the user enters: metabolizer type, or the raw genotype
-- When each result appears: "no data", "not in this demo" and "no known interaction" must stay separate
-- Whether the label "normal" is safe to use, since people may read it as "safe"
-- How warfarin combines two genes without ever showing a dose
-- Which result shows first when one drug has two
-- In-memory only, or browser storage
-- Whether the demo shows a consent step
+- **What the user enters:** nothing by hand. Results are pre-loaded with each made-up patient, written as standard terms (for example "poor metabolizer"). A simulated upload completes, but reads nothing and changes nothing.
+- **Separate states:** "no data", "not in this demo" and "typical response expected" are separate result types with separate wording. "Typical response expected" and "not in this demo" both say that this does not mean safe.
+- **The label "normal":** dropped as a result type and replaced by "typical response expected", so it is not read as "safe".
+- **Warfarin:** each rule has two conditions, one for CYP2C9 and one for VKORC1, so the card gives one combined answer. No dose is ever shown or calculated.
+- **One drug, two genes:** one card per medicine, never one per gene, so two cards can't disagree.
+- **Storage:** in memory only. A reload clears everything. Browser storage was rejected.
+- **Consent:** the demo uses made-up data only. A consent step comes with the later stage that reads uploaded reports.
 
 ## Writing order
 

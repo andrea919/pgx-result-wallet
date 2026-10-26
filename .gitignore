@@ -1,3 +1,20 @@
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+*.local
+
+# Personal Claude Code files (not shared)
+CLAUDE.local.md
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
 # Logs
 logs
 *.log
@@ -7,16 +24,12 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# OS and editor files
+.DS_Store
+Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
