@@ -10,6 +10,8 @@ dist/
 # Personal Claude Code files (not shared)
 CLAUDE.local.md
 .claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
 
 # OS and editor files
 .DS_Store
