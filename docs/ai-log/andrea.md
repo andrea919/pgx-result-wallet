@@ -124,3 +124,28 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Checked:** both hooks were tested on 19 sample inputs before delivery. Blocked: dose amounts, a percentage of a dose, "you should avoid", "reduce your dose", "switch to", "stop taking", and commits or pushes on `main`. Allowed: the planned safety message, "do not / never" phrasing, the "no known interaction" message, JSON with numbers and dates, files outside `src/data/`, and commits on other branches.
 - **Not verified:** the `settings.json` hook format is not in the study guides. Confirm the hooks are registered with `/hooks` in Claude Code.
 - **Kept or changed:** to fill in
+
+### Oct 26, 2026 — Shared Claude Code tools and a project-specific Impeccable setup
+
+- **Task:** make the Claude Code tools on my laptop available to the whole team through the repo, customize the Impeccable design plugin for this project, and bring `CLAUDE.md` in line with Design Document Part A
+- **Prompt summary:** check what skills and setup already existed on my laptop; make them part of the repo because I work in a team; keep Impeccable up to date and customized for this repo by interviewing me; use my Word and PowerPoint files about the project
+- **Tool:** Claude Code, Claude Opus 5.5 (1M context), with the read-only `safety-reviewer` agent
+- **Result:**
+  - Audit: project setup (`CLAUDE.md`, rules, skills, agent, hooks) vs. personal setup (Impeccable v4.0.4, `find-skills`, claude.ai skills, plugins)
+  - Impeccable v4.7.1 enabled for the team as a plugin in `.claude/settings.json`, instead of copying 143 files into the repo; `.impeccable/config.json` (code-first, design hook on UI files only)
+  - `PRODUCT.md` and `DESIGN.md`, written from Part A, the UI Design slides and a two-round interview; the seven mockups in `docs/design/mockups/`; `.claude/rules/ui.md` (project rules win over Impeccable)
+  - `find-skills` copied from vercel-labs/skills (MIT) with a team note; `.claude/README.md` gained a "Shared tools" section and setup steps for a teammate
+  - `.claude/rules/ai-log.md`: record the AI log at the end of every session
+  - `CLAUDE.md`, `00-overview.md` and `00-outline.md` updated to Part A: pre-loaded results plus a simulated upload, no doctor screens, "typical response expected" instead of "normal", memory only
+  - On my laptop only: old personal Impeccable removed (backed up in `~/.claude/backups/impeccable-personal-2026-10-26/`), plugin installed, `/impeccable hooks on`
+- **Checked:**
+  - The `safety-reviewer` checked `PRODUCT.md`, `DESIGN.md` and `ui.md` against `CLAUDE.md` and `sources.md`. Nothing blocking. Its fixes were applied: the not-safe line on both "typical" and "not in this demo", per-gene scale points marked `TODO: verify` against CPIC, an untraceable contrast figure replaced.
+  - Contrast computed from the real hex values: every pair at least 5.0:1 (WCAG AA asks for 4.5:1).
+  - Licenses read before copying (Impeccable Apache 2.0, find-skills MIT). The claude.ai skills were not copied, because they can't be shared.
+  - `impeccable doctor`: no drift. `impeccable context` loads `PRODUCT.md` and `DESIGN.md`. `hooks on` added no duplicate hooks. Diff read.
+- **Kept or changed:**
+  - Mockups are a strong starting point, not locked: palette, font, gene scale and card are fixed; layout can change with a reason.
+  - The website persuades (class, imagined patients, a future lab partner); the demo stays calm and task-focused.
+  - Code-first builds, design hook on UI files only, mockups added to the repo, no logo invented.
+  - Results come in two ways, matching Part A: pre-loaded, plus a simulated upload from the patient page only. Doctor uploads were not added.
+  - Old personal Impeccable removed so only the shared, current version runs.
