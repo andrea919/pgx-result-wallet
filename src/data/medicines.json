@@ -1,0 +1,73 @@
+[
+  {
+    "id": "clopidogrel",
+    "name": "Clopidogrel",
+    "otherNames": [
+      { "name": "Plavix", "kind": "brand", "sourceId": "fda-plavix-2025", "where": "Label title: PLAVIX (clopidogrel)" }
+    ],
+    "geneIds": ["CYP2C19"],
+    "whatItIs": "Clopidogrel is an antiplatelet medicine, a type of blood thinner. It only works after the body converts it into an active form.",
+    "whatItIsSource": { "sourceId": "fda-plavix-2025", "where": "Section 5.1 (clopidogrel is a prodrug; the active metabolite is formed by CYP2C19)" }
+  },
+  {
+    "id": "codeine",
+    "name": "Codeine",
+    "otherNames": [
+      { "name": "Codeine sulfate", "kind": "label-name", "sourceId": "fda-codeine-lannett-2026", "where": "Label title: codeine sulfate tablets" }
+    ],
+    "geneIds": ["CYP2D6"],
+    "whatItIs": "Codeine is an opioid pain medicine. The body turns some of it into morphine.",
+    "whatItIsSource": { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6 (variability in metabolism to the active metabolite morphine, based on CYP2D6)" }
+  },
+  {
+    "id": "tramadol",
+    "name": "Tramadol",
+    "otherNames": [
+      { "name": "Tramadol hydrochloride", "kind": "label-name", "sourceId": "fda-tramadol-rising-2026", "where": "Label title: tramadol hydrochloride tablets" }
+    ],
+    "geneIds": ["CYP2D6"],
+    "whatItIs": "Tramadol is an opioid pain medicine. The body turns some of it into a more active form.",
+    "whatItIsSource": { "sourceId": "fda-tramadol-rising-2026", "where": "Section 5.6 (variability in metabolism to an active metabolite, based on CYP2D6)" }
+  },
+  {
+    "id": "warfarin",
+    "name": "Warfarin",
+    "otherNames": [
+      { "name": "Jantoven", "kind": "brand", "sourceId": "fda-jantoven-2017", "where": "Label title: JANTOVEN (warfarin sodium)" },
+      { "name": "Warfarin sodium", "kind": "label-name", "sourceId": "fda-jantoven-2017", "where": "Label title: JANTOVEN (warfarin sodium)" }
+    ],
+    "geneIds": ["CYP2C9", "VKORC1"],
+    "whatItIs": "Warfarin is a blood thinner (an anticoagulant). The right amount differs from person to person.",
+    "whatItIsSource": { "sourceId": "fda-jantoven-2017", "where": "Sections 2.1 and 2.3 (individualized dosing; clinical factors and genetic factors that influence the initial dose)" }
+  },
+  {
+    "id": "capecitabine",
+    "name": "Capecitabine",
+    "otherNames": [
+      { "name": "Xeloda", "kind": "brand", "sourceId": "fda-xeloda-2026", "where": "Label title: XELODA (capecitabine)" }
+    ],
+    "geneIds": ["DPYD"],
+    "whatItIs": "Capecitabine is a cancer medicine.",
+    "whatItIsSource": { "sourceId": "fda-xeloda-2026", "where": "Section 1 (indications: colorectal cancer and breast cancer)" }
+  },
+  {
+    "id": "fluorouracil",
+    "name": "Fluorouracil",
+    "otherNames": [
+      { "name": "Favlyxa", "kind": "brand", "sourceId": "fda-favlyxa-2026", "where": "Label title: FAVLYXA (fluorouracil)" }
+    ],
+    "geneIds": ["DPYD"],
+    "whatItIs": "Fluorouracil is a cancer medicine given by injection.",
+    "whatItIsSource": { "sourceId": "fda-fluorouracil-fresenius-2026", "where": "Label title: fluorouracil injection, for intravenous use; section 1 (indications)" }
+  },
+  {
+    "id": "abacavir",
+    "name": "Abacavir",
+    "otherNames": [
+      { "name": "Ziagen", "kind": "brand", "sourceId": "fda-ziagen-2023", "where": "Label title: ZIAGEN (abacavir)" }
+    ],
+    "geneIds": ["HLA-B*57:01"],
+    "whatItIs": "Abacavir is a medicine used with other medicines to treat HIV infection.",
+    "whatItIsSource": { "sourceId": "fda-ziagen-2023", "where": "Section 1 (indications and usage)" }
+  }
+]
