@@ -1,0 +1,81 @@
+{
+  "notSafe": {
+    "id": "not-safe",
+    "text": "This does not mean the medicine is safe for you. Other medicines and health conditions also matter."
+  },
+  "doctorPointer": {
+    "id": "doctor-pointer",
+    "text": "Talk to your doctor before making any change to your medicines. This result is one piece of information for that conversation."
+  },
+  "notices": {
+    "demoHeader": "Demo with made-up data. Not medical advice.",
+    "studentPrototype": "Student prototype.",
+    "cardFooter": "Made-up data. Student prototype.",
+    "summaryWarning": "Made-up data from a student prototype. Not medical advice.",
+    "websiteFooter": "Student prototype. Not medical advice. Made-up data only.",
+    "noRealResults": "Do not enter your real results. This demo uses made-up patients only.",
+    "draftRule": "Draft wording. A team member has not yet checked this against its source."
+  },
+  "glossary": {
+    "metabolizer": "A metabolizer result tells how quickly the body processes a medicine. A poor metabolizer processes it slowly or hardly at all. An ultrarapid metabolizer processes it very fast.",
+    "opioid": "An opioid is a type of strong pain medicine.",
+    "enzyme": "An enzyme is a protein in the body that does a job, such as breaking down a medicine.",
+    "variant": "A variant is a difference in a gene from the usual version.",
+    "dpdDeficiency": "DPD deficiency means the DPD enzyme has less activity than usual. Partial means some activity is left. Complete means almost none.",
+    "cpic": "CPIC is the Clinical Pharmacogenetics Implementation Consortium. It writes guidelines for doctors on how to use gene results."
+  },
+  "resultTypes": {
+    "typical": { "label": "Typical response expected", "meaning": "The source does not point to a change for this result." },
+    "caution": { "label": "Caution", "meaning": "The source says this result may change how the medicine works or how it is used." },
+    "relevant": { "label": "Relevant", "meaning": "The source says this result matters for this medicine. It may lead a doctor to consider a different medicine or a different plan." },
+    "noData": { "label": "No data", "meaning": "This patient has no result for a gene this medicine depends on." },
+    "notInDemo": { "label": "Not in this demo", "meaning": "This medicine is not one of the seven the demo covers." }
+  },
+  "typicalCard": {
+    "lead": "This result does not point to a change for {medicine}."
+  },
+  "noData": {
+    "doctorPointerId": "doctor-pointer",
+    "oneGene": "{medicine} depends on the gene {genesNeeded}. This record has no {genesMissing} result, so the demo can't show how {medicine} relates to this patient. A missing result is not good news. It only means no result was reported. Your doctor can explain what that means for you.",
+    "twoGenes": "{medicine} depends on two genes, {genesNeeded}. This record has no result for {genesMissing}, so the demo can't show how {medicine} relates to this patient. A missing result is not good news. It only means no result was reported. Your doctor can explain what that means for you.",
+    "summaryLabel": "No result",
+    "summaryText": "No result for {genesMissing}, so the demo could not show how {medicine} relates to this patient. A missing result is not good news."
+  },
+  "notInDemo": {
+    "doctorPointerId": "doctor-pointer",
+    "showNotSafeLine": true,
+    "text": "This demo covers seven medicines. A medicine that is not listed may still interact with a person's genes.",
+    "searchedLabel": "You searched for: \"{searched}\"",
+    "summaryText": "\"{searched}\" is not one of the seven medicines in this demo. A medicine that is not listed may still interact with a person's genes."
+  },
+  "failSafe": {
+    "doctorPointerId": "doctor-pointer",
+    "label": "This result can't be shown",
+    "text": "The demo could not match this patient's gene results to a rule, so it shows nothing instead of guessing. Please ask your doctor about this medicine.",
+    "summaryText": "The demo could not show a result for {medicine}. Please ask your doctor about it."
+  },
+  "checkedBar": {
+    "heading": "Checked so far",
+    "hint": "Only these go into the summary.",
+    "emptyHint": "Check a medicine first. Only checked medicines go into the summary."
+  },
+  "upload": {
+    "panelTitle": "Add a new test report",
+    "panelHint": "PDF or photo of a lab report.",
+    "button": "Upload a report",
+    "receivedTitle": "Report received",
+    "receivedNote": "This demo did not read your file. It was not opened, sent or saved, and the results on this page did not change."
+  },
+  "sourceLine": {
+    "sourceLabel": "Source:",
+    "whereLabel": "Where in the source:",
+    "checkedLabel": "Date the source was opened:"
+  },
+  "summary": {
+    "title": "Medication check summary",
+    "intro": "For the doctor of {patient}. Prepared {date}.",
+    "genesHeading": "Gene results",
+    "medicinesHeading": "Medicines checked",
+    "footnote": "Gene results are one factor among many. Other medicines and health conditions also matter. A result of \"typical response expected\" does not mean a medicine is safe for the patient. Please review these results with the patient before any change to a medicine. A gene with no result is listed as \"no result\", so the doctor can see what was not tested."
+  }
+}
