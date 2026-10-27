@@ -254,3 +254,28 @@ Shape:
 - Every rule is reached by at least one patient except two: clopidogrel with CYP2C19 rapid, and warfarin with CYP2C9 normal and VKORC1 A/A. A test for those rules uses a test patient made inside the test, not an extra demo patient.
 - The five patients still reach every result type (typical, caution, relevant, no data), and every edge case in the brief: a missing result (E), HLA-B*57:01 positive (D) and negative, warfarin with both genes present and with one missing (E), CYP2D6 ultrarapid (C) and poor (D), and a DPYD result that is not normal (C and D).
 
+## Verification: who checked a rule and when
+
+Why: a wrong rule is worse than no rule (`risks.md`, risk 2). AI may draft a rule. Only a person can confirm it.
+
+- Every rule has `verified`, `verifiedBy` and `verifiedOn`.
+- All 26 rules start as `"verified": false`, `"verifiedBy": null` and `"verifiedOn": null`.
+- `verified` stays `false` until a teammate opens the source, checks the rule line by line, and records their name and the date in the same pull request. Only then do the three fields change together: `true`, the name, and the date in `YYYY-MM-DD` form.
+- The person who drafted the rule must not be the one who verifies it. The reviewer is the other teammate (`CONTRIBUTING.md`).
+- A rule with a `todo` stays unverified until the `todo` is resolved.
+- The app can show "Draft wording" (`notices.draftRule`) while a rule is unverified. Whether it should is an open question.
+- Sources also carry a `todo` when the source itself needs a check.
+
+## Planned checks
+
+Planned: will be replaced by real code. The automated tests are part of Section 3 and Section 7, to write.
+
+- Every JSON file parses.
+- Every `sourceId` in a rule, gene or medicine exists in `sources.json`.
+- Every combination of terms for every medicine matches exactly one rule.
+- No text in `src/data/` has a dose amount, a percentage, or the banned instruction words.
+- A rule with `resultType` `typical` has `showNotSafeLine` set to `true`, and no other rule has it. `notInDemo.showNotSafeLine` is `true`.
+- Every rule has a `summaryText`, and every id in `glossaryTerms` exists in `glossary`.
+- Every card state (each rule, `noData`, `notInDemo`, `failSafe`) has a doctor pointer, and the checked bar and each summary row repeat the not-safe line for typical and not-in-demo results.
+- A rule that is `verified` has a name and a date.
+
