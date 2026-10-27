@@ -118,3 +118,85 @@ Shape:
 - `geneIds` lists every gene the medicine depends on. Warfarin lists two: `CYP2C9` and `VKORC1`.
 - `otherNames` has brand names (Plavix, Xeloda, Favlyxa, Ziagen, Jantoven) and label names. Ultram, Coumadin, Adrucil and "5-FU" are left out because they were not found in a label that was opened.
 
+## Rules: `rules.json`
+
+Why: one rule per medicine and result gives one fixed, reviewed answer. The card never builds medical wording. It shows what the rule says.
+
+Shape (the codeine ultrarapid rule, as it is in the file):
+
+```json
+{
+  "id": "codeine-cyp2d6-ultrarapid",
+  "medicineId": "codeine",
+  "conditions": [{ "geneId": "CYP2D6", "termIds": ["ultrarapid-metabolizer"] }],
+  "resultType": "relevant",
+  "sourceSays": "not-recommended",
+  "explanation": "Codeine is an opioid. The body turns some of it into morphine ... Your doctor can explain what this means for you.",
+  "summaryText": "The body makes morphine faster than usual. The CPIC guideline says codeine is not recommended.",
+  "glossaryTerms": ["metabolizer", "opioid", "cpic"],
+  "showNotSafeLine": false,
+  "doctorPointerId": "doctor-pointer",
+  "sources": [
+    { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
+    { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "openedOn": "2026-10-27" }
+  ],
+  "verified": false,
+  "verifiedBy": null,
+  "verifiedOn": null,
+  "todo": null
+}
+```
+
+Fields:
+
+- `conditions`: one per gene the medicine depends on. Each lists the terms that match. All conditions must match for the rule to apply.
+- `resultType`: `typical`, `caution` or `relevant`. "No data", "not in this demo" and the fail-safe card are not rules. They come from the logic (see below).
+- `sourceSays`: what the source says, in a fixed list. It is kept next to `resultType`, so a reviewer can see why a type was chosen.
+  - `usual-approach`: the source points to the usual use.
+  - `usual-approach-then-alternative-if-needed`: the usual use, and a different medicine if it does not work well.
+  - `dose-may-change`: the source says the plan or the dose may differ.
+  - `alternative-may-be-considered`: the source says a different medicine may be considered.
+  - `not-recommended`: the source says the medicine is not recommended, or is contraindicated.
+- `explanation`: plain words, about 60 to 90 words, sentences of about 20 words or fewer. It never has a dose amount or a percentage. It describes the kind of change in the source's voice, so the doctor is the one who acts ("doctors may consider ..."). It always ends by pointing to the doctor.
+- `summaryText`: one or two short sentences for the doctor summary and the "checked so far" bar. It is written with the rule, so no component ever shortens medical wording. It carries no instruction and no dose.
+- `glossaryTerms`: ids from `glossary` in `messages.json`. The card shows these short definitions the first time the words appear (for example "metabolizer", "opioid", "enzyme", "variant", "DPD deficiency" and "CPIC"). On a phone they are reachable from the card, not only from the gene results view.
+- `showNotSafeLine`: `true` exactly when `resultType` is `typical`. The line is `notSafe` in `messages.json`. This is the only place the flag lives for rules. The "not in this demo" state has its own `showNotSafeLine` in `messages.json`. `notSafe` has no list of states. A planned test checks that the two agree with the result types.
+- `doctorPointerId`: the fixed doctor box, `doctorPointer` in `messages.json`.
+- `sources`: at least one entry. The first entry is the main basis. Each entry has the source id, where in the source (table, section or figure), and the date the source was opened.
+- `todo`: a `TODO: verify` note, or `null`.
+
+### How the result type is chosen
+
+This is a draft criterion for the team to confirm. The full definition of each result type belongs in Section 3, to write.
+
+- `typical`: the source points to the usual use for this result.
+- `caution`: the source says this result may change how the medicine works or how it is used, but does not say to consider not using it.
+- `relevant`: the source says a different medicine may be considered, says the medicine is not recommended, or flags a risk of serious harm.
+- The unclear cases are marked `TODO: verify` in the rules: CYP2C19 intermediate, DPYD intermediate, warfarin (all but one rule), and the intermediate results for codeine and tramadol.
+
+### Warfarin: two genes in one rule
+
+Why: one card per medicine, never one per gene, so two cards can never disagree (`00-outline.md`).
+
+- Warfarin has five rules. Each has two conditions, one for CYP2C9 and one for VKORC1.
+- Together they cover all nine combinations of CYP2C9 {normal, intermediate, poor} and VKORC1 {G/G, A/G, A/A}. Each combination matches exactly one rule.
+  - `warfarin-typical`: CYP2C9 normal and VKORC1 G/G. Source: FDA Table 1 puts *1/*1 with GG in its first group.
+  - `warfarin-caution-cyp2c9-normal-vkorc1-ag`: CYP2C9 normal and VKORC1 A/G. Source: CPIC, section "VKORC1 and warfarin" says people with one or two A letters need lower amounts than G/G. FDA Table 1 still keeps *1/*1 with AG in the first group. The two sources differ, and the card says so.
+  - `warfarin-caution-cyp2c9-normal-vkorc1-aa`: CYP2C9 normal and VKORC1 A/A. Source: FDA Table 1 puts *1/*1 with AA in its middle group, and CPIC calls A/A increased sensitivity.
+  - `warfarin-caution-cyp2c9-intermediate`: CYP2C9 intermediate and any VKORC1 result. Source: FDA Table 1. The CPIC intermediate term covers genotypes that sit in different groups (see the rule's `todo`).
+  - `warfarin-relevant-cyp2c9-poor`: CYP2C9 poor and any VKORC1 result. Source: the CPIC text under "Non-African ancestry recommendation" (an alternative anticoagulant might be considered for CYP2C9 poor metabolism), and the FDA table's lower groups.
+- Which CYP2C9 genotype is "normal", "intermediate" or "poor" comes from the CPIC database (`cpic-database-gene-results`): *1/*1 is normal, *1/*2, *1/*3 and *2/*2 are intermediate, *2/*3 and *3/*3 are poor.
+- A check that ran when the files were written confirmed this: every combination of terms, for every medicine, matches exactly one rule.
+- CPIC's footnote e under Figure 2 mentions A/G or A/A only together with CYP2C9 poor metabolism, so it is not used for the normal CYP2C9 rules.
+- CPIC's general advice for warfarin is to use a genotype-based dosing algorithm for everyone. That may change what "typical response expected" can honestly mean for warfarin. The `warfarin-typical` rule carries a `todo` and an open question. The team decides.
+- VKORC1 is not a metabolizer gene. Its terms use the notation CPIC uses in its warfarin text (A/G, A/A). The FDA table writes GG, AG, AA. The notation is an open question.
+- No dose appears anywhere. The label table has dose ranges, and none was copied.
+
+### The states that are not rules
+
+These need the patient's results and the search text, so they come from the logic. How they are found is Section 3, to write. What each one must show is fixed here.
+
+- **No data.** A medicine depends on one or more genes. If any of those genes has no result, the card is "no data". Wording is in `messages.json` (`noData`). With warfarin, a missing CYP2C9 or a missing VKORC1 result gives "no data". The card names the missing gene. It never gives a result type from the one gene that is present.
+- **Not in this demo.** The search text matches no medicine name or other name. Wording is in `messages.json` (`notInDemo`) and carries the not-safe line.
+- **Fail-safe ("this result can't be shown").** A patient has a result, but no rule matches it, or two rules match, or a result term is not in the gene's allowed list. This is a data or logic fault. The card shows the `failSafe` wording and nothing else. No patient is made to reach this state on purpose.
+
