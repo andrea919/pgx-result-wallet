@@ -41,3 +41,80 @@ erDiagram
 - A **gene result** with no term means the patient has no result for that gene. The demo shows this as "no data".
 - Terms, conditions and rule sources live inside their parent entries in the JSON. They are drawn as boxes here to show how they relate.
 
+## Sources: `sources.json`
+
+Why: every rule needs a primary source, where in it the rule comes from, and the date it was checked. Guidance changes over time (CPIC had published 16 guideline updates as of October 2025 [16]), so the date matters.
+
+Shape:
+
+```json
+{
+  "id": "cpic-opioids-2021",
+  "kind": "cpic-guideline",
+  "title": "Clinical Pharmacogenetics Implementation Consortium Guideline for CYP2D6, OPRM1, and COMT Genotypes and Select Opioid Therapy",
+  "publisher": "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/",
+  "doi": "10.1002/cpt.2149",
+  "published": "2021",
+  "openedOn": "2026-10-27",
+  "primary": true,
+  "todo": null
+}
+```
+
+- `kind` is `cpic-guideline`, `cpic-data` or `fda-label`. Anything else is not allowed.
+- `todo` holds a `TODO: verify` note, or `null`.
+- Sources 3, 5 and 8 in `sources.md` are FDA documents. Source 6 is a news report, and 7 and 30 are secondary, so none of those is used for a rule. The 2026 capecitabine and fluorouracil labels were found on DailyMed instead.
+- The Coumadin PDF (source 5) could not be read, so the rule cites the Jantoven label. See the open questions.
+
+## Genes: `genes.json`
+
+Why: the demo shows results as CPIC standard terms, such as "poor metabolizer" [39]. The terms each gene may have are listed here, so a result outside the list can be caught.
+
+Shape:
+
+```json
+{
+  "id": "CYP2D6",
+  "name": "CYP2D6",
+  "kind": "metabolizer",
+  "plain": "CYP2D6 is a gene that helps the body process some medicines. ...",
+  "termsSources": [{ "sourceId": "cpic-opioids-2021", "where": "Table 2 and Table 3: phenotype column" }],
+  "terms": [
+    { "id": "poor-metabolizer", "label": "Poor metabolizer", "order": 1, "plain": "Little or no ability to process certain medicines." }
+  ],
+  "todo": null
+}
+```
+
+- `kind` is `metabolizer`, `genotype` (VKORC1) or `carrier` (HLA-B*57:01). The gene scale in `DESIGN.md` follows this field and the term `order`.
+- Allowed terms:
+  - CYP2C19: poor, intermediate, normal, rapid, ultrarapid.
+  - CYP2D6: poor, intermediate, normal, ultrarapid.
+  - CYP2C9: poor, intermediate, normal.
+  - DPYD: poor, intermediate, normal.
+  - VKORC1: G/G, A/G, A/A.
+  - HLA-B*57:01: negative, positive.
+- "Likely poor", "likely intermediate" and "indeterminate" are in the CPIC tables but are not allowed terms. See the open questions.
+- The word "metabolizer" is explained in `messages.json` (`glossary.metabolizer`) and in each gene's `plain` text.
+
+## Medicines: `medicines.json`
+
+Why: search accepts exact names and other names from the sources (see `PRODUCT.md`). The other names come only from FDA labels that were opened, so none is guessed.
+
+Shape:
+
+```json
+{
+  "id": "codeine",
+  "name": "Codeine",
+  "otherNames": [{ "name": "Codeine sulfate", "kind": "label-name", "sourceId": "fda-codeine-lannett-2026", "where": "Label title: codeine sulfate tablets" }],
+  "geneIds": ["CYP2D6"],
+  "whatItIs": "Codeine is an opioid pain medicine. The body turns some of it into morphine.",
+  "whatItIsSource": { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6" }
+}
+```
+
+- `geneIds` lists every gene the medicine depends on. Warfarin lists two: `CYP2C9` and `VKORC1`.
+- `otherNames` has brand names (Plavix, Xeloda, Favlyxa, Ziagen, Jantoven) and label names. Ultram, Coumadin, Adrucil and "5-FU" are left out because they were not found in a label that was opened.
+
