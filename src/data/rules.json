@@ -363,5 +363,65 @@
     "verifiedBy": null,
     "verifiedOn": null,
     "todo": "TODO: team decision (blocking). The guideline wording is \"might be considered\" for non-African ancestry and \"should be considered\" for African ancestry. The demo records no ancestry. Also, with VKORC1 GG, *2/*3 is in the FDA table's middle group, not the lowest."
+  },
+  {
+    "id": "capecitabine-dpyd-normal",
+    "medicineId": "capecitabine",
+    "conditions": [{ "geneId": "DPYD", "termIds": ["normal-metabolizer"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. The FDA label for capecitabine links low DPD activity to a higher risk of serious side effects. With a normal metabolizer result, DPD is expected to work in a typical way. The CPIC guideline points to the usual labeled use. The label also says serious side effects can still happen when no DPYD variant is found. Your doctor can explain what this means for you.",
+    "summaryText": "DPD is expected to work in a typical way. The FDA label says serious side effects can still happen.",
+    "glossaryTerms": ["metabolizer", "enzyme", "variant", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-xeloda-2026", "where": "Section 5.1 (serious adverse reactions may still occur even if no DPYD variants are identified); Boxed Warning; section 2.1", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD normal metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
+  },
+  {
+    "id": "capecitabine-dpyd-intermediate",
+    "medicineId": "capecitabine",
+    "conditions": [{ "geneId": "DPYD", "termIds": ["intermediate-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "dose-may-change",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With an intermediate metabolizer result, DPD works less than usual. The FDA label for capecitabine calls this partial DPD deficiency. It says the risk of serious or fatal side effects may be higher, and that the plan is chosen for each person. The CPIC guideline says doctors may change the first dose, then adjust it based on side effects. Your doctor can explain what this means for you.",
+    "summaryText": "DPD works less than usual, which the FDA label calls partial DPD deficiency. The risk of serious side effects may be higher.",
+    "glossaryTerms": ["metabolizer", "enzyme", "dpdDeficiency", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-xeloda-2026", "where": "Section 5.1 (patients with partial DPD activity); section 2.1; section 12.5 (partial DPD deficiency)", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: team call on the wording \"may change the first dose\". The CPIC direction is a lower first dose, rated Strong at the lower activity score and Moderate at the higher one. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+  },
+  {
+    "id": "capecitabine-dpyd-poor",
+    "medicineId": "capecitabine",
+    "conditions": [{ "geneId": "DPYD", "termIds": ["poor-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "not-recommended",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With a poor metabolizer result, DPD has little or no activity. The FDA label says this can cause serious side effects, including life-threatening ones. It warns against using capecitabine in people with certain DPYD variants that cause complete DPD deficiency. The CPIC guideline says fluorouracil, and medicines the body turns into it, such as capecitabine, are not recommended. Your doctor can explain what this means for you.",
+    "summaryText": "DPD has little or no activity. The FDA label warns against using capecitabine in people with complete DPD deficiency.",
+    "glossaryTerms": ["metabolizer", "enzyme", "variant", "dpdDeficiency", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-xeloda-2026", "where": "Boxed Warning (serious adverse reactions or death in patients with complete DPD deficiency); section 5.1; section 12.1 (capecitabine is metabolized to fluorouracil); section 12.5", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD poor metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify. CPIC Table 2 also describes a special case for part of the poor metabolizer group, when no other medicine is suitable. It is left out on purpose to keep the card simple."
   }
 ]
