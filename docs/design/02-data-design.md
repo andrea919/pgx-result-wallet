@@ -200,3 +200,57 @@ These need the patient's results and the search text, so they come from the logi
 - **Not in this demo.** The search text matches no medicine name or other name. Wording is in `messages.json` (`notInDemo`) and carries the not-safe line.
 - **Fail-safe ("this result can't be shown").** A patient has a result, but no rule matches it, or two rules match, or a result term is not in the gene's allowed list. This is a data or logic fault. The card shows the `failSafe` wording and nothing else. No patient is made to reach this state on purpose.
 
+## Messages: `messages.json`
+
+Why: fixed wording is written once and reviewed once, so no component writes medical wording (`risks.md`, risk 1).
+
+- `notSafe`: "This does not mean the medicine is safe for you..." Wherever a "typical response expected" or "not in this demo" result is shown, this line is shown with it: on the card, in the "checked so far" bar and in each row of the printed summary. Which results get it is decided by the rule's `showNotSafeLine` and by `notInDemo.showNotSafeLine`, not by a list inside `notSafe`.
+- `glossary`: short definitions of "metabolizer", "opioid", "enzyme", "variant", "DPD deficiency" and "CPIC". Rules name the ones they need in `glossaryTerms`.
+- `checkedBar`: the heading and the hints for the "checked so far" bar.
+- `summaryText` inside `noData`, `notInDemo` and `failSafe`: the short text for those states in the summary and the bar.
+- `summary.footnote` also says that a "typical response expected" result does not mean a medicine is safe.
+- `doctorPointer`: the box that points to the doctor on every card.
+- `notices`: the header pill, the card footer, the summary warning, the website footer, the "do not enter real results" note and the draft-rule notice.
+- `glossary`: what "metabolizer" means.
+- `resultTypes`: label and one-line meaning for each result type.
+- `typicalCard`, `noData`, `notInDemo`, `failSafe`: text for each state. Placeholders such as `{medicine}` are filled by the app.
+- `upload`: the simulated upload. It says "Report received" and then says the file was not read, sent or saved.
+- `sourceLine` and `summary`: labels and text for the source line and the doctor summary.
+- The doctor box says "Talk to your doctor before making any change to your medicines." It avoids the words "starting" and "stopping" that the mockup used. See the open questions.
+
+## Patients: `patients.json`
+
+Why: the five patients are chosen so that, together, they reach every result type in the demo and every edge case in `risks.md`.
+
+Shape:
+
+```json
+{
+  "id": "demo-patient-e",
+  "name": "Demo Patient E",
+  "shows": "What happens when some results are missing",
+  "geneResults": {
+    "CYP2C19": "normal-metabolizer",
+    "CYP2D6": "normal-metabolizer",
+    "CYP2C9": "normal-metabolizer",
+    "VKORC1": null,
+    "DPYD": null,
+    "HLA-B*57:01": "negative"
+  }
+}
+```
+
+- No ages, birth dates, photos, addresses, IDs or other personal details. Only a clearly fake name, a one-line note and six gene results.
+- `shows` is the one-line note for the choose-patient row. It describes what the patient shows. It gives no advice.
+- A `null` result means "no data". The gene count in the row ("4 of 6 genes") is the number of results that are not `null`.
+- What each patient shows:
+  - Demo Patient A: typical results for every gene. All seven medicines are "typical response expected", with the not-safe line.
+  - Demo Patient B: CYP2C19 poor (clopidogrel is relevant). CYP2D6 and CYP2C9 intermediate, and VKORC1 A/G (codeine, tramadol and warfarin are caution).
+  - Demo Patient C: CYP2D6 ultrarapid (codeine and tramadol are relevant). DPYD intermediate (capecitabine and fluorouracil are relevant). CYP2C19 ultrarapid (typical). CYP2C9 normal with VKORC1 A/G, so warfarin is caution under the rule `warfarin-caution-cyp2c9-normal-vkorc1-ag`, where the CPIC and FDA sources differ.
+  - Demo Patient D: CYP2D6 poor, CYP2C9 poor with VKORC1 A/A (warfarin is relevant), DPYD poor, HLA-B*57:01 positive (abacavir is relevant), and CYP2C19 intermediate.
+  - Demo Patient E: no VKORC1 result, so warfarin is "no data" even though CYP2C9 is present. No DPYD result, so capecitabine and fluorouracil are "no data".
+- "Not in this demo" is reached by searching a medicine outside the seven. The fail-safe card is reached by a fault in the data or logic. Neither one is patient data.
+- HLA-B*57:01 is positive for D and negative for the others.
+- Every rule is reached by at least one patient except two: clopidogrel with CYP2C19 rapid, and warfarin with CYP2C9 normal and VKORC1 A/A. A test for those rules uses a test patient made inside the test, not an extra demo patient.
+- The five patients still reach every result type (typical, caution, relevant, no data), and every edge case in the brief: a missing result (E), HLA-B*57:01 positive (D) and negative, warfarin with both genes present and with one missing (E), CYP2D6 ultrarapid (C) and poor (D), and a DPYD result that is not normal (C and D).
+
