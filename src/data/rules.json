@@ -483,5 +483,45 @@
     "verifiedBy": null,
     "verifiedOn": null,
     "todo": "TODO: verify. CPIC Table 2 also describes a special case for part of the poor metabolizer group, when no other medicine is suitable. It is left out on purpose to keep the card simple."
+  },
+  {
+    "id": "abacavir-hlab5701-negative",
+    "medicineId": "abacavir",
+    "conditions": [{ "geneId": "HLA-B*57:01", "termIds": ["negative"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "HLA-B*57:01 is a gene variant linked to a serious allergic reaction to abacavir. With a negative result, the test did not find it, and the risk of this reaction is lower. The CPIC guideline points to the usual use of abacavir for this result. The FDA label says the reaction has still happened in people who do not carry the variant. Your doctor can explain what this means for you.",
+    "summaryText": "The test did not find the variant, so the risk of a serious allergic reaction is lower. The FDA label says it has still happened without the variant.",
+    "glossaryTerms": ["variant", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-ziagen-2023", "where": "Section 5.1 (hypersensitivity reactions); section 2.1 (screening for the HLA-B*5701 allele)", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-abacavir-2012", "where": "Table 2, noncarrier of HLA-B*57:01 row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
+  },
+  {
+    "id": "abacavir-hlab5701-positive",
+    "medicineId": "abacavir",
+    "conditions": [{ "geneId": "HLA-B*57:01", "termIds": ["positive"] }],
+    "resultType": "relevant",
+    "sourceSays": "not-recommended",
+    "explanation": "HLA-B*57:01 is a gene variant linked to a serious allergic reaction to abacavir. With a positive result, the test found it, and the risk of this reaction is much higher. The FDA label lists abacavir as contraindicated for people who test positive. That means the label says doctors should not prescribe it to them. The CPIC guideline says abacavir is not recommended for this result. Your doctor can explain what this means for you.",
+    "summaryText": "The test found the variant, so the risk of a serious allergic reaction is much higher. The FDA label says doctors should not prescribe abacavir to people who test positive.",
+    "glossaryTerms": ["variant", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-ziagen-2023", "where": "Boxed Warning (hypersensitivity reactions); section 4 (contraindications); section 5.1", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-abacavir-2012", "where": "Table 2, carrier of HLA-B*57:01 row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
   }
 ]
