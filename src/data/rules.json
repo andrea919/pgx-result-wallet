@@ -1,0 +1,98 @@
+[
+  {
+    "id": "clopidogrel-cyp2c19-poor",
+    "medicineId": "clopidogrel",
+    "conditions": [{ "geneId": "CYP2C19", "termIds": ["poor-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "alternative-may-be-considered",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible and names other medicines of this type. Your doctor can explain what this means for you.",
+    "summaryText": "Clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type.",
+    "glossaryTerms": ["metabolizer", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "fda-plavix-2025", "where": "Boxed Warning (diminished antiplatelet effect in patients with two loss-of-function alleles of the CYP2C19 gene)", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 poor metabolizer row, ACS and/or PCI column", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify the wording \"advises against ... when possible\" with the team. CPIC rates this Strong for ACS and/or PCI and Moderate for non-ACS, non-PCI uses. The label's boxed warning only says \"consider\"."
+  },
+  {
+    "id": "clopidogrel-cyp2c19-intermediate",
+    "medicineId": "clopidogrel",
+    "conditions": [{ "geneId": "CYP2C19", "termIds": ["intermediate-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "alternative-may-be-considered",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With an intermediate metabolizer result, the body makes less of the active form, so clopidogrel may work less well. For people with certain heart conditions or procedures, the CPIC guideline advises against the usual clopidogrel dose when possible. It suggests another medicine of this type. Its advice depends on why the medicine is used. Your doctor can explain what this means for you.",
+    "summaryText": "Clopidogrel may work less well. The CPIC guideline advises against the usual dose when possible, for certain heart conditions or procedures.",
+    "glossaryTerms": ["metabolizer", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 intermediate metabolizer row, ACS and/or PCI column", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify the result type with the team. CPIC rates this Strong for ACS and/or PCI but gives no recommendation for non-ACS, non-PCI uses. The source's wording involves the usual dose, so the card says \"the usual dose\" and gives no number. The FDA label boxed warning is written for poor metabolizers only."
+  },
+  {
+    "id": "clopidogrel-cyp2c19-normal",
+    "medicineId": "clopidogrel",
+    "conditions": [{ "geneId": "CYP2C19", "termIds": ["normal-metabolizer"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a normal metabolizer result, the body is expected to make the active form in a typical way. The CPIC guideline points to the usual use of clopidogrel for this result. Your doctor can explain what this means for you.",
+    "summaryText": "The body is expected to make the active form in a typical way. The CPIC guideline points to the usual use.",
+    "glossaryTerms": ["metabolizer", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 normal metabolizer row, ACS and/or PCI column", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
+  },
+  {
+    "id": "clopidogrel-cyp2c19-rapid",
+    "medicineId": "clopidogrel",
+    "conditions": [{ "geneId": "CYP2C19", "termIds": ["rapid-metabolizer"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a rapid metabolizer result, the body makes a normal or higher amount of the active form. The CPIC guideline points to the usual use of clopidogrel for people with certain heart conditions or procedures. For some other uses, it gives no advice for this result. Your doctor can explain what this means for you.",
+    "summaryText": "The body makes a normal or higher amount of the active form. CPIC points to the usual use for certain heart conditions or procedures, and gives no advice for some other uses.",
+    "glossaryTerms": ["metabolizer", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 rapid metabolizer row, ACS and/or PCI column", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row. The mockup gene scale has no rapid point."
+  },
+  {
+    "id": "clopidogrel-cyp2c19-ultrarapid",
+    "medicineId": "clopidogrel",
+    "conditions": [{ "geneId": "CYP2C19", "termIds": ["ultrarapid-metabolizer"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With an ultrarapid metabolizer result, the body makes more of the active form than usual. The CPIC guideline points to the usual use of clopidogrel for people with certain heart conditions or procedures. For some other uses, it gives no advice for this result. Your doctor can explain what this means for you.",
+    "summaryText": "The body makes more of the active form than usual. CPIC points to the usual use for certain heart conditions or procedures, and gives no advice for some other uses.",
+    "glossaryTerms": ["metabolizer", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 ultrarapid metabolizer row, ACS and/or PCI column", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row."
+  }
+]
