@@ -16,6 +16,7 @@ This folder is shared through git, so Claude Code behaves the same for both of u
 - **`skills/`:** step-by-step procedures Claude loads when a task matches.
   - `add-gene-drug-rule`: source, wording, verification and review for any rule change.
   - `log-ai-use`: how to write an AI log entry. Claude asks you for the "Kept or changed" line.
+  - `workspace`: a one-page map of the repo, the source-of-truth order and the settled design decisions. Load it at the start of a task (`/workspace`) instead of re-reading every reference file. A digest only: when it disagrees with a linked file, the linked file wins.
   - `find-skills`: finds new skills when we need one. Copied from vercel-labs/skills (MIT), with a team note on top: ask first, install at project level, check against `CLAUDE.md`.
 - **`agents/`:** separate reviewers with their own context.
   - `safety-reviewer`: a read-only reviewer for rules and patient-facing wording. It opens the sources and reports problems; it can't edit.
