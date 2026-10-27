@@ -94,5 +94,82 @@
     "verifiedBy": null,
     "verifiedOn": null,
     "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row."
+  },
+  {
+    "id": "codeine-cyp2d6-ultrarapid",
+    "medicineId": "codeine",
+    "conditions": [{ "geneId": "CYP2D6", "termIds": ["ultrarapid-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "not-recommended",
+    "explanation": "Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With an ultrarapid metabolizer result, the body makes morphine faster and more fully than other people. The CPIC guideline says codeine is not recommended. If an opioid is needed, doctors may consider one other than tramadol. The FDA label says life-threatening breathing problems can occur even at labeled doses, and that codeine is not for ultra-rapid metabolizers. Your doctor can explain what this means for you.",
+    "summaryText": "The body makes morphine faster than usual. The CPIC guideline says codeine is not recommended.",
+    "glossaryTerms": ["metabolizer", "opioid", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
+      { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
+  },
+  {
+    "id": "codeine-cyp2d6-poor",
+    "medicineId": "codeine",
+    "conditions": [{ "geneId": "CYP2D6", "termIds": ["poor-metabolizer"] }],
+    "resultType": "relevant",
+    "sourceSays": "not-recommended",
+    "explanation": "Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With a poor metabolizer result, the body makes very little morphine, so codeine may not relieve pain well. The CPIC guideline says codeine is not recommended for this result. If an opioid is needed, it says doctors may consider one other than tramadol. Your doctor can explain what this means for you.",
+    "summaryText": "The body makes very little morphine, so codeine may not relieve pain well. The CPIC guideline says codeine is not recommended.",
+    "glossaryTerms": ["metabolizer", "opioid", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 poor metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
+  },
+  {
+    "id": "codeine-cyp2d6-intermediate",
+    "medicineId": "codeine",
+    "conditions": [{ "geneId": "CYP2D6", "termIds": ["intermediate-metabolizer"] }],
+    "resultType": "caution",
+    "sourceSays": "usual-approach-then-alternative-if-needed",
+    "explanation": "Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With an intermediate metabolizer result, the body makes less morphine than usual, so codeine may not relieve pain as well. The CPIC guideline points to the usual labeled use. If codeine does not work and an opioid is still needed, it says doctors may consider one other than tramadol. Your doctor can explain what this means for you.",
+    "summaryText": "The body makes less morphine than usual, so codeine may not relieve pain as well. CPIC points to the usual labeled use.",
+    "glossaryTerms": ["metabolizer", "opioid", "cpic"],
+    "showNotSafeLine": false,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": "TODO: verify the result type with the team (caution or typical response expected)."
+  },
+  {
+    "id": "codeine-cyp2d6-normal",
+    "medicineId": "codeine",
+    "conditions": [{ "geneId": "CYP2D6", "termIds": ["normal-metabolizer"] }],
+    "resultType": "typical",
+    "sourceSays": "usual-approach",
+    "explanation": "Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With a normal metabolizer result, the body is expected to make morphine in a typical way. The CPIC guideline points to the usual labeled use of codeine for this result. Your doctor can explain what this means for you.",
+    "summaryText": "The body is expected to make morphine in a typical way. The CPIC guideline points to the usual labeled use.",
+    "glossaryTerms": ["metabolizer", "opioid", "cpic"],
+    "showNotSafeLine": true,
+    "doctorPointerId": "doctor-pointer",
+    "sources": [
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 normal metabolizer row", "openedOn": "2026-10-27" }
+    ],
+    "verified": false,
+    "verifiedBy": null,
+    "verifiedOn": null,
+    "todo": null
   }
 ]
