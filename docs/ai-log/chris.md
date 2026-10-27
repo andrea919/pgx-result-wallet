@@ -40,3 +40,21 @@ Oldest first.
     - no dose numbers or banned verbs appear
   - The safety-reviewer was not re-run after the fixes. All 26 rules are still `verified: false` until a teammate checks them against the source.
 - **Kept or changed:** to fill in
+
+### CI and data safety tests
+
+- **Task:** run tests on every pull request
+- **Prompt summary:** add a CI action that runs tests on every PR. I chose Vitest plus the safety tests from `risks.md`, and lint in CI even though it fails until a separate lint fix.
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - `tests/data-safety.test.ts` (209 checks covering risks 1 to 4)
+  - `.github/workflows/ci.yml` (separate test, build and lint jobs)
+  - Vitest and an `npm test` script
+  - Branch `test/data-safety-ci`, stacked on `data/demo-content`
+- **Problems and fixes:**
+  - A plain `npm ci` fails on `main`, because typescript-eslint doesn't support TypeScript 7. CI uses `--legacy-peer-deps` until the lint fix.
+  - The new source test found two warfarin rules citing the CPIC database, which is not a guideline or label. Fixed on `data/demo-content`.
+- **Checked:**
+  - Bad data planted on purpose (a dose amount, advice wording, no doctor pointer, a wrong not-safe flag, an unknown source, a coverage gap). Each one failed the right test.
+  - CI rehearsed in a clean checkout: install, tests and build pass, lint fails as expected.
+- **Kept or changed:** to fill in
