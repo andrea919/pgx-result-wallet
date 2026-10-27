@@ -271,3 +271,14 @@ Mockup: figure 2.6.
 
 Screenshot: to add.
 
+## Open questions
+
+- **Gene scale terms.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", and CYP2C9 and DPYD have no ultrarapid point. VKORC1 is not a metabolizer gene and its terms are letter pairs. The home page says the FDA groups people into four types, which may not match the CPIC terms in `genes.json`. The scale follows the data (`DESIGN.md`). Confirm the home page wording.
+- **VKORC1 on the scale.** How should it look: a scale from G/G to A/A, or plain text?
+- **Checked list.** Do the "not in this demo" and fail-safe cards join the checked list and the summary?
+- **Empty summary.** What happens when the print button is used with nothing checked: a disabled button with a hint, or a summary with only the gene results?
+- **Doctor box wording.** The mockups say "starting, stopping or changing any medicine". The data file says "making any change to your medicines". Confirm the wording.
+- **Draft notice.** Should a card show that its rule is not yet verified (`02-data-design.md`)?
+- **Names on the About page.** Which names and roles appear.
+- **Warfarin and ancestry.** The warfarin card cannot be final until the team decides how to handle CPIC's separate advice by ancestry (`02-data-design.md`, open questions).
+- **Source numbers.** The rule sources need numbers in `sources.md` so this document can cite them as `[n]`.
