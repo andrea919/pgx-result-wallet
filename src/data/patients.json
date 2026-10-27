@@ -1,0 +1,67 @@
+[
+  {
+    "id": "demo-patient-a",
+    "name": "Demo Patient A",
+    "shows": "A typical response, and why that does not mean safe",
+    "geneResults": {
+      "CYP2C19": "normal-metabolizer",
+      "CYP2D6": "normal-metabolizer",
+      "CYP2C9": "normal-metabolizer",
+      "VKORC1": "gg",
+      "DPYD": "normal-metabolizer",
+      "HLA-B*57:01": "negative"
+    }
+  },
+  {
+    "id": "demo-patient-b",
+    "name": "Demo Patient B",
+    "shows": "A result where a doctor may consider a different medicine, and cautions for codeine, tramadol and warfarin",
+    "geneResults": {
+      "CYP2C19": "poor-metabolizer",
+      "CYP2D6": "intermediate-metabolizer",
+      "CYP2C9": "intermediate-metabolizer",
+      "VKORC1": "ag",
+      "DPYD": "normal-metabolizer",
+      "HLA-B*57:01": "negative"
+    }
+  },
+  {
+    "id": "demo-patient-c",
+    "name": "Demo Patient C",
+    "shows": "A result where a medicine is converted too fast, and a DPYD result that is lower than usual",
+    "geneResults": {
+      "CYP2C19": "ultrarapid-metabolizer",
+      "CYP2D6": "ultrarapid-metabolizer",
+      "CYP2C9": "normal-metabolizer",
+      "VKORC1": "ag",
+      "DPYD": "intermediate-metabolizer",
+      "HLA-B*57:01": "negative"
+    }
+  },
+  {
+    "id": "demo-patient-d",
+    "name": "Demo Patient D",
+    "shows": "Several results where the sources say a medicine is not recommended",
+    "geneResults": {
+      "CYP2C19": "intermediate-metabolizer",
+      "CYP2D6": "poor-metabolizer",
+      "CYP2C9": "poor-metabolizer",
+      "VKORC1": "aa",
+      "DPYD": "poor-metabolizer",
+      "HLA-B*57:01": "positive"
+    }
+  },
+  {
+    "id": "demo-patient-e",
+    "name": "Demo Patient E",
+    "shows": "What happens when some results are missing",
+    "geneResults": {
+      "CYP2C19": "normal-metabolizer",
+      "CYP2D6": "normal-metabolizer",
+      "CYP2C9": "normal-metabolizer",
+      "VKORC1": null,
+      "DPYD": null,
+      "HLA-B*57:01": "negative"
+    }
+  }
+]
