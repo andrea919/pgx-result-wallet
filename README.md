@@ -1,78 +1,69 @@
-# React + TypeScript + Vite
+# PGx Result Wallet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A student prototype for CS 492A Senior Project at Monmouth University, Fall 2026.
 
-Currently, two official plugins are available:
+> **Student prototype.** Not a medical device and not medical advice. Made-up patients only. Not affiliated with or endorsed by any company.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it is
 
-## React Compiler
+The PGx Result Wallet and Medication Checker is a demo website.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- A user picks a made-up patient. The patient's gene results are already on file.
+- They search a medication and see how it relates to those results: a plain explanation, plus the source of the rule.
+- They can print a one-page summary to bring to a doctor.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+The demo explains and points to the doctor. It never gives treatment or dose advice.
 
-## Expanding the ESLint configuration
+## Status
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Research:** done. The sources list is in `docs/research/sources.md`.
+- **Design:** in progress. One file per section in `docs/design/`.
+- **Data:** draft rules, genes, medicines and made-up patients in `src/data/`. The rules are not verified yet.
+- **Website and demo:** the app is set up (React, TypeScript, Vite). The screens are not built yet.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run it
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+You need Node.js.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install      # install the dependencies once
+npm run dev      # start the app on your computer
+npm test         # run the data safety tests
+npm run build    # check the types and build the site into dist/
+npm run lint     # check the code style
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things are
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Folders:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `src/` — the app
+  - `src/data/` — all patient-facing wording, gene-drug rules, sources and made-up patients
+  - `src/tests/` — automated tests (safety checks on the data)
+- `public/` — files served as they are, like the site icon
+- `docs/` — research sources, design document, roadmap, mockups and AI logs
+- `.github/` — how we work (`CONTRIBUTING.md`), the pull request template and the CI checks
+- `.claude/` — the shared Claude Code setup (hooks, rules, skills), explained in `.claude/README.md`
+- `.impeccable/` — settings for the Impeccable design plugin
 
-```
+Files at the root:
+
+- `CLAUDE.md` — project rules for Claude Code
+- `PRODUCT.md` and `DESIGN.md` — who the product is for, and the visual system. The design plugin only finds them at the root.
+- `package.json` and `package-lock.json` — the dependencies and the npm commands above
+- `index.html`, `vite.config.ts`, `tsconfig.json`, `eslint.config.js` — app, build, TypeScript and lint settings. The tools only look for them at the root.
+
+## Ground rules
+
+- Made-up patients only. No real test results.
+- No treatment or dose advice.
+- "No known interaction" does not mean safe.
+- Every gene-drug rule shows its source.
+- No trackers.
+
+## Team
+
+CS 492A Senior Project, Monmouth University, Fall 2026.
+
+- Andrea
+- Chris
