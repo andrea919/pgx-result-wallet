@@ -58,3 +58,15 @@ Oldest first.
   - Bad data planted on purpose (a dose amount, advice wording, no doctor pointer, a wrong not-safe flag, an unknown source, a coverage gap). Each one failed the right test.
   - CI rehearsed in a clean checkout: install, tests and build pass, lint fails as expected.
 - **Kept or changed:** to fill in
+
+### Fix lint
+
+- **Task:** make `npm run lint` work
+- **Prompt summary:** make a PR to lint everything
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - TypeScript pinned to `~6.0.3`, because typescript-eslint supports only versions below 6.1
+  - The `--legacy-peer-deps` workaround removed from CI
+  - Branch `fix/lint`, stacked on `test/data-safety-ci`
+- **Checked:** in a clean checkout, a plain `npm ci`, lint, build and tests (209) all pass. The lockfile diff removes only TypeScript 7's platform binaries.
+- **Kept or changed:** to fill in
