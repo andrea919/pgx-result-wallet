@@ -71,4 +71,10 @@ Gene results get in two ways, as in Design Document Part A:
 
 ## Commands
 
-Added when the app is set up (Week 8).
+- `npm install`: install the dependencies.
+- `npm run dev`: start the app locally.
+- `npm test`: run the tests in `src/tests/` (data safety checks). Run before every pull request.
+- `npm run build`: check the types and build the site.
+- `npm run lint`: check the code style.
+
+CI runs the tests, the build and lint on every pull request (`.github/workflows/ci.yml`).

@@ -24,6 +24,7 @@ Read a linked file in full only when the task edits it or needs its exact wordin
 - `docs/design/`: one file per section. The file names are in `00-overview.md`. `risks.md` lists the edge cases and the 35-case test idea.
 - `docs/design/mockups/`: figures 2.1 to 2.7 from Part A. The visual reference. Their wording is sample text.
 - `src/data/`: all patient-facing medical wording, rules, sources and made-up patients, as JSON. Nothing medical is written inline in components.
+- `src/tests/`: the automated tests (`npm test`), including the data safety checks from `risks.md`.
 - `docs/ai-log/<name>.md`: one log per person. The format is in `docs/ai-log/README.md`.
 - `.claude/`: hooks, rules, skills and agents, explained in `.claude/README.md`.
 
