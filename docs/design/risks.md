@@ -72,7 +72,7 @@ One principle runs through the list: when a rule must never break, enforce it in
   - The reviewer confirms they can explain every changed line (pull request template).
   - A fresh Claude session reviews code it did not write.
   - Every AI-assisted task goes in the AI log.
-- **Where:** `CONTRIBUTING.md` and Part B.
+- **Where:** `.github/CONTRIBUTING.md` and Part B.
 
 ## 7. Two people, one repo
 
@@ -82,7 +82,7 @@ One principle runs through the list: when a rule must never break, enforce it in
   - Separate files where possible, and one AI log each.
   - Merge commits, so each person's commits stay visible.
   - Split the work by area. To decide together.
-- **Where:** `CONTRIBUTING.md`.
+- **Where:** `.github/CONTRIBUTING.md`.
 
 ## 8. Running out of time
 

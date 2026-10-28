@@ -12,7 +12,7 @@ Gene results get in two ways, as in Design Document Part A:
 - Research: `docs/research/` (paper and sources)
 - Design: `docs/design/`
 - Plan: `docs/roadmap.md`
-- Team workflow: `CONTRIBUTING.md`
+- Team workflow: `.github/CONTRIBUTING.md`
 
 ## Hard rules (never break)
 
@@ -55,7 +55,7 @@ Gene results get in two ways, as in Design Document Part A:
 
 ## Git workflow
 
-- Never commit to `main`. Work on a branch named `type/short-description`: `docs/`, `feat/`, `fix/`, `data/`, `test/` or `chore/`. Details in `CONTRIBUTING.md`. A hook blocks commits and pushes on `main`.
+- Never commit to `main`. Work on a branch named `type/short-description`: `docs/`, `feat/`, `fix/`, `data/`, `test/` or `chore/`. Details in `.github/CONTRIBUTING.md`. A hook blocks commits and pushes on `main`.
 - One purpose per commit. Short message that starts with a verb ("Add", "Fix", "Update").
 - No AI attribution anywhere: no "Co-Authored-By: Claude ..." trailer in commits, and no "Generated with Claude Code" line in pull requests or anywhere else. AI use is recorded in `docs/ai-log/` instead.
 - Don't commit or push unless asked.
