@@ -19,10 +19,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      # TODO: remove --legacy-peer-deps once the lint fix lands.
-      # typescript-eslint doesn't support TypeScript 7 yet, so a plain
-      # `npm ci` stops on a peer dependency conflict.
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
       - run: npm test
 
   build:
@@ -34,7 +31,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --legacy-peer-deps # see the TODO in the test job
+      - run: npm ci
       - run: npm run build
 
   lint:
@@ -46,6 +43,5 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --legacy-peer-deps # see the TODO in the test job
-      # Fails until typescript-eslint and TypeScript agree (separate fix PR).
+      - run: npm ci
       - run: npm run lint
