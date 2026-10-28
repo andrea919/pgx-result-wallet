@@ -4,12 +4,12 @@
 // These tests run on every pull request, so they also catch edits made by hand.
 
 import { describe, expect, test } from 'vitest'
-import genes from '../src/data/genes.json'
-import medicines from '../src/data/medicines.json'
-import messages from '../src/data/messages.json'
-import patients from '../src/data/patients.json'
-import rules from '../src/data/rules.json'
-import sources from '../src/data/sources.json'
+import genes from '../data/genes.json'
+import medicines from '../data/medicines.json'
+import messages from '../data/messages.json'
+import patients from '../data/patients.json'
+import rules from '../data/rules.json'
+import sources from '../data/sources.json'
 
 // ---------- Helpers ----------
 
