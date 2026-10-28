@@ -1,0 +1,284 @@
+# 1. UI Design
+
+*Status: planned design, written Oct 27, 2026. No code exists yet. Wireframes are described in words and will be replaced by screenshots during the build. Bracketed numbers match `docs/research/sources.md`.*
+
+## What is already settled
+
+This section summarizes earlier decisions. It does not change them. The full text is in the files named below.
+
+- **The look** is fixed in `DESIGN.md`: palette, font, gene speed scale and result card.
+- **The rough screens** are the mockups in `docs/design/mockups/` (figures 2.1 to 2.7). Their card wording is sample text, not a source.
+- **The design decisions** are in `docs/design/00-outline.md`:
+  - Results are pre-loaded with each made-up patient. Nothing is typed by hand.
+  - The upload is simulated. It says "Report received" and reads nothing.
+  - There are five result types and a fail-safe card. "Normal" is never a result label.
+  - "No data" and "not in this demo" are separate states.
+  - One card per medicine, never one per gene.
+  - Everything lives in memory. A reload clears it.
+- **The wording and the data** are in `src/data/` and are described in `02-data-design.md`. Screens show that wording. They never write it.
+
+## Look
+
+The look is described in `DESIGN.md`. This section only gives the reasons, so the design document is complete on its own.
+
+- **Calm, clear and trustworthy.** The tool explains. It never warns like an alarm and never reassures falsely. The FDA said people should not make treatment decisions from consumer gene reports on their own [23].
+- **Plain words at a low reading level.** A simplified report reached more than 90% understanding in a 2025 study [27].
+- **Large, very legible type.** Older patients go to the emergency room for drug side effects more often [13], and the demo is also seen on a projector.
+- **One color per result type, and never color alone.** Every result type also has an icon and a written label. Green is never used for a result, because green reads as safe. Red is used only for "relevant", so it keeps its meaning.
+- **Black and white on paper.** The doctor summary must print on any printer and carry no meaning in color.
+- **One app, two modes.** The website persuades. The demo helps a person finish a task. The summary is read on paper. Each mode has its own tone, and they share one palette and one font.
+
+## User flows
+
+### The patient's path
+
+The whole visit, from the website to the printed summary.
+
+```mermaid
+flowchart TD
+    A["Website home"] -->|"Preview the demo"| B["Choose a patient"]
+    A -->|"Research, The idea, Roadmap, Sources, About"| W["Other website pages"]
+    W -->|"Preview the demo"| B
+    B -->|"Choose patient A to E"| C["Patient page: gene results and medicine search"]
+    C -->|"Pick or type a medicine"| D["Result card for one medicine"]
+    D -->|"Check another medicine"| C
+    D -->|"Print summary for the doctor"| E["Doctor summary, one page"]
+    C -->|"Upload a report"| U["Report received note, results do not change"]
+    U --> C
+    C -->|"Change patient"| B
+    B -->|"Back to the project site"| A
+```
+
+- The path has few steps on purpose. The first goal is one path that works from start to end (`risks.md`, risk 8).
+- "Change patient" and "Back to the project site" are always in the demo header, so nobody gets stuck.
+- Choosing another patient clears the medicines checked so far. Nothing carries over between patients, because nothing is saved.
+
+### What happens when a medicine is checked
+
+This shows which card the person sees. The exact steps and tests are in Section 3, to write.
+
+```mermaid
+flowchart TD
+    S["Person picks or types a medicine"] --> Q1{"Is it one of the seven medicines, by name or other name?"}
+    Q1 -->|"No"| N1["Card: Not in this demo, with the not-safe line"]
+    Q1 -->|"Yes"| Q2{"Does the patient have a result for every gene it depends on?"}
+    Q2 -->|"No"| N2["Card: No data, naming the missing gene"]
+    Q2 -->|"Yes"| Q3{"Does exactly one rule match the results?"}
+    Q3 -->|"No"| N3["Card: This result can't be shown"]
+    Q3 -->|"Yes"| Q4{"Result type of the rule"}
+    Q4 -->|"Typical response expected"| T1["Card: typical, with the not-safe line"]
+    Q4 -->|"Caution"| T2["Card: caution"]
+    Q4 -->|"Relevant"| T3["Card: relevant"]
+    T1 --> Z["Card shows the doctor box, the source and the date checked. The medicine joins the checked list, where the typical result keeps its not-safe line."]
+    T2 --> Z
+    T3 --> Z
+    N1 --> Z2["Card shows the not-safe line and the doctor box. Whether it joins the checked list is open; if it does, the not-safe line goes with it."]
+    N2 --> Z3["Card shows the doctor box. The medicine joins the checked list as no data."]
+    N3 --> Z2
+```
+
+- Why separate states: "not in this demo", "no data" and "typical response expected" must never look alike. Showing "no known interaction" where the truth is "not in this demo" is the edge case `risks.md` ranks highest for the logic (risk 3).
+- Why a missing result is never a good-news card: labs test different variants [28], and most research has studied people of European ancestry [31]. A missing or partial result is not the same as a clear one.
+- The not-safe line goes with a "typical response expected" or "not in this demo" result everywhere it is shown: on the card, in the "checked so far" bar and in the printed summary. A short result label alone never stands in for it. Why: the label "typical response expected" can be read as "fine" once it is separated from its card, and a doctor reading the summary on paper sees only the summary (`risks.md`, risk 1).
+- Whether the "not in this demo" and fail-safe cards join the checked list is an open question.
+
+### The doctor summary
+
+```mermaid
+flowchart TD
+    P["Patient page with at least one medicine checked"] -->|"Print summary for the doctor"| R["Browser print preview"]
+    R --> S1["Page opens with the made-up data warning"]
+    S1 --> S2["Gene results: all six genes, 'no result' where one is missing"]
+    S2 --> S3["Medicines checked: only the ones the person checked, each with its short text and, for typical or not-in-demo results, the not-safe line"]
+    S3 --> S4["Footnote: one factor among many, and what was not tested"]
+    P2["Patient page with no medicine checked"] --> H["Print button shows a hint to check a medicine first"]
+```
+
+- Why only the medicines checked: the summary is what the person wants to discuss. It does not list all seven.
+- Why all six genes: the doctor must see what was tested and what was not (`risks.md`, risk 5).
+- The summary is for the doctor. There are no doctor screens this term.
+
+## Website pages
+
+The website has six pages. Each shares the header, the footer and the notices. The footer always says student prototype, not medical advice, made-up data only.
+
+### Home
+
+Mockup: figure 2.1.
+
+- **Header, white.** The name "PGx Result Wallet" with its small pill icon on the left. Page links in the middle: Research, The idea, Roadmap, Sources, About. A pine button "Preview the demo" on the right.
+- **Top section.** On the left, a large headline about genes changing how a medicine works, one short paragraph, and two buttons: "Preview the demo" (pine) and "Read the research" (outlined). Under them, a small line says this is a student prototype with made-up patients that gives no medical advice.
+- **Gene explainer, on the right.** A white card with a gene scale from slower to faster and a short line for each point. The mockup shows four points. The terms must follow the data files (see open questions).
+- **Why it matters.** Three short findings, each with its source: [12], [14] and [26]. No number appears on the site unless it traces to `sources.md`.
+- **How the demo works.** Three numbered steps: choose a made-up patient, check one of seven medicines and read the result with its source, print a one-page summary.
+- **Footer.** Student prototype for CS 492A at Monmouth University, Fall 2026. Not medical advice. Made-up data only.
+- Why: the home page makes the case in one screen and leads to the demo. The proof is only sourced research. Nothing is invented: no quotes, logos or usage numbers (`PRODUCT.md`).
+
+Screenshot: to add.
+
+### Research
+
+- **Header and footer** as on every page.
+- **Title and short intro** that say this page summarizes the research paper.
+- **Key findings**, one short block each, with the source number in brackets. They come from the paper and the problem described in `00-overview.md`: how common gene variants are [12], what testing changed in the PREPARE trial [14], and the eight gaps the research found.
+- **A link to the Sources page** at the end.
+- Why: readers can check every claim. Findings are short so they can be read in a few minutes.
+
+Screenshot: to add.
+
+### The idea
+
+- **Header and footer** as on every page.
+- **The problem**, in a few sentences: the patient and the doctor rarely share one clear view of a specific case.
+- **The idea**: the PGx Result Wallet and Medication Checker, a small website where a person keeps gene results, checks how a medicine relates to them, and brings a summary to the doctor.
+- **What the prototype does and does not do**, as two short lists taken from `00-overview.md`. The "does not" list includes: no advice, no real data, nothing saved, the upload does not read the report.
+- **A "Preview the demo" button.**
+- Why: a visitor should know what the demo covers before opening it. Saying what it does not do is part of being honest.
+
+Screenshot: to add.
+
+### Roadmap
+
+- **Header and footer** as on every page.
+- **The six steps**, each with its dates and its goal, taken from `docs/roadmap.md`.
+- **Not this term**: the five ideas that are out of scope, shown as next steps.
+- Why: the course asks for a plan, and the professor can see the order of work.
+
+Screenshot: to add.
+
+### Sources
+
+- **Header and footer** as on every page.
+- **Two lists.** The research sources (numbered as in `sources.md`) and the rule sources (the CPIC guidelines and FDA labels, with the date each was opened).
+- **A short note** that rules cite only primary sources: a CPIC guideline or an FDA label.
+- Why: "show the source" is a design principle (`00-overview.md`). Advice changes over time [16], so each source shows its date.
+
+Screenshot: to add.
+
+### About
+
+- **Header and footer** as on every page.
+- **Who built it**, for which class and term, and that it is a student prototype. The two team names: to add.
+- **What it is not**: not medical advice, no real patients, no company name or branding.
+- Why: it tells a visitor who is behind the prototype and what to expect. No company name appears until permission is confirmed (`risks.md`, risk 10).
+
+Screenshot: to add.
+
+## Demo screens
+
+The demo header is dark green. It shows the name, the pill "Demo with made-up data. Not medical advice." and a link: "Back to the project site" on the first screen, "Change patient" after that. Every screen is usable by keyboard, with a visible focus outline.
+
+### Choose a patient
+
+Mockup: figure 2.2.
+
+- **Title** "Choose a patient". One short paragraph: each patient is made up, pick one and stay with them for the visit, and each one shows a different kind of result.
+- **Five rows, not a grid.** Each row has the name ("Demo Patient A" to "Demo Patient E"), the one-line note about what the patient shows, a gene count such as "6 of 6 genes", and a button "Choose patient A".
+- **The notes** come from `patients.json`. The count is the number of results that are on file.
+- **A "do not enter your real results" note**, near the top of the list. It repeats that the patients are made up.
+- Why: rows are easy to compare, and one glance shows which patient has missing results. The notes say what each patient shows without advising anyone.
+
+Screenshot: to add.
+
+### Patient page, laptop width
+
+Mockup: figure 2.3.
+
+- **Two columns.** The gene results are on the left. The medicine check is on the right. The card always sits next to the gene results it comes from.
+- **Left column.**
+  - The patient name and the one-line note.
+  - A "Gene results" panel: "From the patient's test report, already on file." Six genes, each with its name, its result in words and a gene scale. The patient's point is a filled pine marker with a bold label. A line of plain words explains the result.
+  - A gene with no result shows an empty, dashed scale and the words "No result".
+  - HLA-B*57:01 has two points: negative and positive. VKORC1 is not a metabolizer gene, so its scale follows the data files (see open questions).
+  - The upload panel at the bottom (see below).
+  - The word "metabolizer" is explained in one line the first time it appears.
+- **Right column.**
+  - "Check a medicine" and a short line: see how a medicine relates to this patient's gene results.
+  - A search box with a visible label "Medicine name" and a search icon.
+  - A row of seven pill suggestions under "In this demo:". The chosen one has a pine outline.
+  - The result card (see below).
+  - A "checked so far" bar that lists each checked medicine with its result type and its `summaryText`, and the button "Print summary for the doctor". Under every "typical response expected" or "not in this demo" entry, the bar shows the not-safe line.
+- Why: seeing the genes and the answer together gives patient and doctor one shared view, which is the point of the project (`00-overview.md`). Search accepts exact names and other names, and the suggestions help when someone does not know a name. There is no fuzzy matching.
+
+Screenshot: to add.
+
+### Patient page, phone width
+
+Mockup: figure 2.7.
+
+- **One column.** The patient name and "6 of 6 gene results on file". The medicine search comes first, then the result card.
+- **Gene results get their own view** with the same scales and the upload panel. A link or tab moves between the two views.
+- **The card carries its own word help.** Under the card, a "Words on this card" part shows the short definitions the rule asks for (`glossaryTerms`), for example what "metabolizer" means. So a person on the phone never has to open the gene results view to understand the card.
+- The pill "Made-up data" stays in the header. The full notice is on the first screen.
+- Why: on a phone, the answer comes first and the genes are one tap away. Pages work from phone to laptop width, and both are tested.
+
+Screenshot: to add.
+
+### Result cards
+
+Mockup: figure 2.4 for typical, no data and not in this demo. Figure 2.3 for relevant.
+
+Every result type uses the same card. Only the label, the icon and the left edge change. From top to bottom:
+
+- The result type badge: an icon and a label in the type's color.
+- The medicine name, large.
+- The gene result it is based on, for example "Based on CYP2C19: poor metabolizer". For warfarin, both genes.
+- The plain explanation from the rule.
+- For "typical response expected" and "not in this demo": the not-safe line, in bold.
+- The doctor box, with a person icon, on a light tint.
+- "Words on this card": the short definitions for the hard words in the explanation, from the glossary in `messages.json`. Why: the explanation is written at a low reading level, but words such as "metabolizer", "opioid", "enzyme" and "CPIC" still need a one-line meaning [27].
+- The source line: the source, where in it, and the date it was opened. A small footer says "Made-up data. Student prototype."
+
+The six cards:
+
+- **Typical response expected** (slate). "This result does not point to a change for [medicine]." Then the explanation, the bold not-safe line and the doctor box.
+- **Caution** (ochre). The explanation, the doctor box and the source.
+- **Relevant** (red). The explanation, the doctor box and the source. Red is only for this type.
+- **No data** (gray, dashed edge, dashed question mark icon). It names the gene that has no result. For warfarin it says the medicine depends on two genes and which one is missing. It says a missing result is not good news. It has the doctor box.
+- **Not in this demo** (gray, magnifier icon). It shows the text searched, says the demo covers seven medicines and that a medicine not listed may still interact with a person's genes, and shows the seven suggestions again. It carries the not-safe line and the doctor box.
+- **This result can't be shown** (fail-safe). It says the demo could not match the results to a rule, so it shows nothing instead of guessing, and points to the doctor.
+
+Why:
+
+- One card layout makes the cards easy to scan and keeps the order the same every time.
+- The not-safe line is on "typical response expected" and "not in this demo" because silence is not good news. "No known interaction" never means safe (`risks.md`, risk 1).
+- The source and date are on every rule card because every rule must show where it came from.
+- No dose appears on any card. The cards explain and point to the doctor.
+
+Screenshot: to add.
+
+### Upload panel
+
+Mockup: figure 2.5.
+
+- **Before.** A panel with a dashed border: "Add a new test report", a hint "PDF or photo of a lab report." and an outlined button "Upload a report".
+- **After a file is chosen.** The panel shows "Report received", the file name, and an honest note: the demo did not read the file, it was not opened, sent or saved, and the results on the page did not change. This short message is the only motion in the app.
+- Why: the demo is about the idea of keeping results together. Reading a report is a later stage. Being honest about it keeps a visitor from thinking their file was used. A visitor should not enter real results: the FTC rule for health apps [35] and the New Jersey consent rule [37] apply to real data.
+
+Screenshot: to add.
+
+### Doctor summary, printed
+
+Mockup: figure 2.6.
+
+- **Black and white. One page.** It has no color and no buttons.
+- **Title** "Medication check summary". Under it: "For the doctor of Demo Patient B. Prepared [date]."
+- **A box with a clear warning:** made-up data from a student prototype, not medical advice.
+- **Gene results.** A list of all six genes with the result in words. "No result" where one is missing.
+- **Medicines checked.** Only the medicines the person checked. Each has its name, its result type in a pill, the rule's `summaryText` (the app never shortens an explanation itself) and its source line. A "typical response expected" or "not in this demo" row also carries the not-safe line, so the summary never shows that label alone.
+- **A footnote:** gene results are one factor among many, other medicines and health conditions also matter, and a gene with no result is listed so the doctor can see what was not tested.
+- Why: a doctor reads this on paper with little time, so it fits one page. It uses the browser's own print function, with no PDF library. It lists everything that was and was not tested because the doctor needs to see the gaps.
+
+Screenshot: to add.
+
+## Open questions
+
+- **Gene scale terms.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", and CYP2C9 and DPYD have no ultrarapid point. VKORC1 is not a metabolizer gene and its terms are letter pairs. The home page says the FDA groups people into four types, which may not match the CPIC terms in `genes.json`. The scale follows the data (`DESIGN.md`). Confirm the home page wording.
+- **VKORC1 on the scale.** How should it look: a scale from G/G to A/A, or plain text?
+- **Checked list.** Do the "not in this demo" and fail-safe cards join the checked list and the summary?
+- **Empty summary.** What happens when the print button is used with nothing checked: a disabled button with a hint, or a summary with only the gene results?
+- **Doctor box wording.** The mockups say "starting, stopping or changing any medicine". The data file says "making any change to your medicines". Confirm the wording.
+- **Draft notice.** Should a card show that its rule is not yet verified (`02-data-design.md`)?
+- **Names on the About page.** Which names and roles appear.
+- **Warfarin and ancestry.** The warfarin card cannot be final until the team decides how to handle CPIC's separate advice by ancestry (`02-data-design.md`, open questions).
+- **Source numbers.** The rule sources need numbers in `sources.md` so this document can cite them as `[n]`.
