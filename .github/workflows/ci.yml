@@ -1,0 +1,51 @@
+# Runs on every pull request. Three separate jobs, so one failing job
+# (for example lint) doesn't hide the results of the others.
+name: CI
+
+on:
+  pull_request:
+
+# CI only reads the code. It never writes to the repo.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (data safety checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      # TODO: remove --legacy-peer-deps once the lint fix lands.
+      # typescript-eslint doesn't support TypeScript 7 yet, so a plain
+      # `npm ci` stops on a peer dependency conflict.
+      - run: npm ci --legacy-peer-deps
+      - run: npm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps # see the TODO in the test job
+      - run: npm run build
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps # see the TODO in the test job
+      # Fails until typescript-eslint and TypeScript agree (separate fix PR).
+      - run: npm run lint
