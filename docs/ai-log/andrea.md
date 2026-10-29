@@ -149,3 +149,23 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Code-first builds, design hook on UI files only, mockups added to the repo, no logo invented.
   - Results come in two ways, matching Part A: pre-loaded, plus a simulated upload from the patient page only. Doctor uploads were not added.
   - Old personal Impeccable removed so only the shared, current version runs.
+
+### Oct 28, 2026 — Untangle the CI pull requests and tidy the repo root
+
+- **Task:** fix the conflicts in Chris's Vitest and CI pull requests (#10, #11) and make the repo root look organized
+- **Prompt summary:** Chris's PR for Vitest has conflicts and the test files sit next to the important docs at the root; fix it and interview me if something is unclear
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Cause found: #10 was stacked on #8, and #8 was merged with rebased commits, so #10 carried 14 duplicate commits.
+  - `test/data-safety-tests`: Chris's 4 commits replayed on `main` (he stays the author), plus a commit moving the tests to `src/tests/`, as planned in Part A. Replaces #10.
+  - `fix/typescript-6-lint`: Chris's 3 lint-fix commits, stacked on it. Replaces #11.
+  - `chore/tidy-root`: the project README back (run commands and a map of folders and root files), `CONTRIBUTING.md` moved to `.github/`, one `tsconfig.json` instead of three, npm commands in `CLAUDE.md`.
+- **Checked:**
+  - Tested in a separate copy: each branch alone, and all three merged together. Final state: 209 tests pass, build, lint and type check pass, plain `npm ci` works.
+  - TypeScript now also checks the test file and `vite.config.ts`.
+  - Tried moving `PRODUCT.md` and `DESIGN.md` into `docs/`: the Impeccable plugin stops finding them, so they stay at the root.
+- **Kept or changed:**
+  - A new clean PR instead of rewriting Chris's branches. #10 and #11 closed with a link.
+  - The lint fix stays a separate PR, as Chris planned.
+  - All four root cleanups: README, tests in `src/tests/`, `CONTRIBUTING.md` in `.github/`, one tsconfig.
+  - TypeScript and the React Compiler from the scaffold left as they are for now.

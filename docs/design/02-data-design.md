@@ -261,7 +261,7 @@ Why: a wrong rule is worse than no rule (`risks.md`, risk 2). AI may draft a rul
 - Every rule has `verified`, `verifiedBy` and `verifiedOn`.
 - All 26 rules start as `"verified": false`, `"verifiedBy": null` and `"verifiedOn": null`.
 - `verified` stays `false` until a teammate opens the source, checks the rule line by line, and records their name and the date in the same pull request. Only then do the three fields change together: `true`, the name, and the date in `YYYY-MM-DD` form.
-- The person who drafted the rule must not be the one who verifies it. The reviewer is the other teammate (`CONTRIBUTING.md`).
+- The person who drafted the rule must not be the one who verifies it. The reviewer is the other teammate (`.github/CONTRIBUTING.md`).
 - A rule with a `todo` stays unverified until the `todo` is resolved.
 - The app can show "Draft wording" (`notices.draftRule`) while a rule is unverified. Whether it should is an open question.
 - Sources also carry a `todo` when the source itself needs a check.

@@ -33,7 +33,7 @@ if (branch === "main") {
   console.error(
     "Blocked: you are on main. Nobody commits or pushes to main directly.\n" +
       "Create a branch first, in a separate command: git switch -c type/short-description\n" +
-      "Types: docs/, feat/, fix/, data/, test/, chore/. See CONTRIBUTING.md."
+      "Types: docs/, feat/, fix/, data/, test/, chore/. See .github/CONTRIBUTING.md."
   );
   process.exit(2);
 }
