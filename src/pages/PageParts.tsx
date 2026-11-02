@@ -40,19 +40,31 @@ export function SourceTag({ number, label }: { number: number; label: string }) 
 }
 
 // The two buttons used on the Home page and the Idea page.
-const buttonBase = 'inline-block rounded-md px-5 py-3 font-bold no-underline'
+// "large" makes the button bigger, for the main buttons on the Home page.
+const buttonBase = 'inline-block rounded-md font-bold no-underline'
+// The large secondary button has a 2px border, so its padding is 2px smaller to match the primary button's height.
+const primarySize = { normal: 'px-5 py-3', large: 'px-7 py-4 text-xl' }
+const secondarySize = { normal: 'px-5 py-3', large: 'px-6 py-3.5 text-xl' }
 
-export function PrimaryLink({ to, children }: { to: string; children: ReactNode }) {
+type ButtonProps = { to: string; children: ReactNode; large?: boolean }
+
+export function PrimaryLink({ to, children, large = false }: ButtonProps) {
   return (
-    <Link to={to} className={`${buttonBase} bg-pine text-surface hover:bg-pine-deep`}>
+    <Link
+      to={to}
+      className={`${buttonBase} ${primarySize[large ? 'large' : 'normal']} bg-pine text-surface hover:bg-pine-deep`}
+    >
       {children}
     </Link>
   )
 }
 
-export function SecondaryLink({ to, children }: { to: string; children: ReactNode }) {
+export function SecondaryLink({ to, children, large = false }: ButtonProps) {
   return (
-    <Link to={to} className={`${buttonBase} border-2 border-pine text-pine hover:bg-page-bg`}>
+    <Link
+      to={to}
+      className={`${buttonBase} ${secondarySize[large ? 'large' : 'normal']} border-2 border-pine text-pine hover:bg-page-bg`}
+    >
       {children}
     </Link>
   )

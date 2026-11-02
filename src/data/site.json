@@ -4,12 +4,13 @@
     "readResearch": "Read the research"
   },
   "home": {
+    "eyebrow": "Gene results · medicines · your doctor",
     "headline": "Your genes can change how a medicine works for you.",
     "intro": "The PGx Result Wallet keeps gene test results in one place, shows how a medicine relates to them in plain words, and prints a summary to bring to the doctor.",
     "prototypeNote": "A student prototype built from published research. It uses made-up patients only and does not give medical advice.",
     "explainer": {
-      "title": "One gene, four speeds",
-      "geneNote": "Example gene: CYP2D6. A result is not good or bad on its own. What it means depends on the medicine, and your doctor can explain it.",
+      "title": "One gene, many speeds",
+      "normalNote": "“Normal” describes speed only. It does not mean a medicine is safe for you.",
       "slower": "slower",
       "faster": "faster",
       "scaleLabel": "How fast the body processes certain medicines, from slower to faster"
@@ -18,17 +19,20 @@
       "title": "Why it matters",
       "items": [
         {
-          "text": "More than 90 percent of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.",
+          "stat": "More than 90 percent",
+          "text": "of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.",
           "sourceNumber": 12,
           "sourceLabel": "Vanderbilt news, 2021"
         },
         {
-          "text": "In the PREPARE trial, people whose test found a relevant gene result had about 30 percent fewer serious side effects when doctors used the result.",
+          "stat": "About 30 percent fewer",
+          "text": "serious side effects in the PREPARE trial, for people whose test found a relevant gene result, when doctors used the result.",
           "sourceNumber": 14,
           "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
         },
         {
-          "text": "In a 2025 survey of people with cancer, fewer than half had heard of this kind of testing.",
+          "stat": "Fewer than half",
+          "text": "of people with cancer in a 2025 survey had heard of this kind of testing.",
           "sourceNumber": 26,
           "sourceLabel": "ASCO Post, 2025 (American Cancer Society survey)"
         }
@@ -40,6 +44,31 @@
         "Choose a made-up patient with gene results already on file.",
         "Check one of seven medicines and read what the result means, with its source.",
         "Print a one-page summary to bring to the doctor."
+      ]
+    },
+    "promise": {
+      "title": "What every answer does",
+      "items": [
+        {
+          "icon": "message",
+          "lead": "Explains, never advises.",
+          "text": "Plain words, no dose numbers, no “take” or “stop”."
+        },
+        {
+          "icon": "document",
+          "lead": "Shows its source.",
+          "text": "A CPIC guideline or FDA label, where in it, and the date it was checked."
+        },
+        {
+          "icon": "person",
+          "lead": "Points to the doctor.",
+          "text": "Every result is one piece of information for that conversation."
+        },
+        {
+          "icon": "missing",
+          "lead": "Never falsely reassuring.",
+          "text": "A missing result is shown as missing, not as good news."
+        }
       ]
     }
   },

@@ -88,11 +88,21 @@ describe('website wording', () => {
     expect(hits).toEqual([])
   })
 
-  test('the home explainer title matches the number of CYP2D6 terms', () => {
-    // The title says "four speeds". The scale itself is read from genes.json.
+  test('the home explainer title does not promise a number of speeds', () => {
+    // The scale is built from the CYP2D6 terms in genes.json, so its length can change.
+    // The title says "many speeds" and must not name a count that could drift out of date.
     const cyp2d6 = genes.find((g) => g.id === 'CYP2D6')
-    expect(cyp2d6?.terms).toHaveLength(4)
-    expect(site.home.explainer.title).toMatch(/four/i)
+    expect(cyp2d6?.terms.length).toBeGreaterThan(1)
+    expect(site.home.explainer.title).not.toMatch(/\d|\b(?:two|three|four|five|six)\b/i)
+  })
+
+  test('each "why it matters" finding has a figure, a sentence and a source', () => {
+    for (const item of site.home.why.items) {
+      expect(item.stat.trim().length).toBeGreaterThan(0)
+      expect(item.text.trim().length).toBeGreaterThan(0)
+      expect(item.sourceLabel.trim().length).toBeGreaterThan(0)
+      expect(Number.isInteger(item.sourceNumber)).toBe(true)
+    }
   })
 })
 
