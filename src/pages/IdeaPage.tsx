@@ -1,10 +1,41 @@
-// Placeholder. The real page is built in a later step.
+import site from '../data/site.json'
+import { BulletList, PageSection, PrimaryLink, TextPage } from './PageParts.tsx'
+
 function IdeaPage() {
+  const { idea, buttons } = site
+
   return (
-    <>
-      <h1>The idea</h1>
-      <p>This page is being built.</p>
-    </>
+    <TextPage title={idea.title}>
+      <PageSection title={idea.problemTitle}>
+        {idea.problem.map((sentence) => (
+          <p key={sentence}>{sentence}</p>
+        ))}
+      </PageSection>
+
+      <PageSection title={idea.ideaTitle}>
+        <p>{idea.idea}</p>
+      </PageSection>
+
+      <PageSection title={idea.doesTitle}>
+        <BulletList>
+          {idea.does.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </BulletList>
+      </PageSection>
+
+      <PageSection title={idea.doesNotTitle}>
+        <BulletList>
+          {idea.doesNot.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </BulletList>
+      </PageSection>
+
+      <p className="mt-8">
+        <PrimaryLink to="/demo">{buttons.previewDemo}</PrimaryLink>
+      </p>
+    </TextPage>
   )
 }
 
