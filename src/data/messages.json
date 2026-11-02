@@ -25,26 +25,11 @@
     "cpic": "CPIC is the Clinical Pharmacogenetics Implementation Consortium. It writes guidelines for doctors on how to use gene results."
   },
   "resultTypes": {
-    "typical": {
-      "label": "Typical response expected",
-      "meaning": "The source does not point to a change for this result."
-    },
-    "caution": {
-      "label": "Caution",
-      "meaning": "The source says this result may change how the medicine works or how it is used."
-    },
-    "relevant": {
-      "label": "Relevant",
-      "meaning": "The source says this result matters for this medicine. It may lead a doctor to consider a different medicine or a different plan."
-    },
-    "noData": {
-      "label": "No data",
-      "meaning": "This patient has no result for a gene this medicine depends on."
-    },
-    "notInDemo": {
-      "label": "Not in this demo",
-      "meaning": "This medicine is not one of the seven the demo covers."
-    }
+    "typical": { "label": "Typical response expected", "meaning": "The source does not point to a change for this result." },
+    "caution": { "label": "Caution", "meaning": "The source says this result may change how the medicine works or how it is used." },
+    "relevant": { "label": "Relevant", "meaning": "The source says this result matters for this medicine. It may lead a doctor to consider a different medicine or a different plan." },
+    "noData": { "label": "No data", "meaning": "This patient has no result for a gene this medicine depends on." },
+    "notInDemo": { "label": "Not in this demo", "meaning": "This medicine is not one of the seven the demo covers." }
   },
   "typicalCard": {
     "lead": "This result does not point to a change for {medicine}."
