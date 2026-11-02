@@ -1,4 +1,4 @@
-// Tests for the "6 of 6 genes" count on the Choose a patient screen.
+// Tests for the "6 of 6 gene results" count on the Choose a patient screen.
 import { describe, expect, test } from 'vitest'
 import { countGeneResults, totalGenes } from '../demo/geneCount.ts'
 import genes from '../data/genes.json'

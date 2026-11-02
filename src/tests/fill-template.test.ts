@@ -4,10 +4,10 @@ import { fillTemplate } from '../demo/fillTemplate.ts'
 
 describe('fillTemplate', () => {
   test('replaces each placeholder', () => {
-    expect(fillTemplate('{count} of {total} genes', { count: 4, total: 6 })).toBe('4 of 6 genes')
+    expect(fillTemplate('{count} of {total} gene results', { count: 4, total: 6 })).toBe('4 of 6 gene results')
   })
 
   test('leaves an unknown placeholder as it is', () => {
-    expect(fillTemplate('Choose patient {letter}', {})).toBe('Choose patient {letter}')
+    expect(fillTemplate('Choose {name}', {})).toBe('Choose {name}')
   })
 })
