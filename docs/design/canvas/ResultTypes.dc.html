@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Result card states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E5B45}a:hover{color:#153F31}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2150px; box-sizing: border-box; padding: 64px; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722; background: #F4F6F3">
+  <h1 style="margin: 0; font-size: 44px; color: #153F31">One card, six states</h1>
+  <p style="margin: 10px 0 0; font-size: 19px; max-width: 46em">Every result uses the same card in the same order: badge, medicine, gene result, explanation, the doctor box, then the source. Only the label, the icon and the edge change. Color is never the only signal.</p>
+
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: {{c.tint}}; color: {{c.color}}; font-weight: 700; font-size: 17px; padding: 6px 16px 6px 10px; border-radius: 999px; border: 1px {{c.edge}} {{c.color}}">
+        <sc-if value="{{c.isRelevant}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"></path><line x1="12" y1="9.5" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg></sc-if>
+        <sc-if value="{{c.isCaution}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle></svg></sc-if>
+        <sc-if value="{{c.isTypical}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="7.5" y1="12" x2="16.5" y2="12"></line></svg></sc-if>
+        <sc-if value="{{c.isNoData}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg></sc-if>
+        <sc-if value="{{c.isNotInDemo}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg></sc-if>
+        <sc-if value="{{c.isFailSafe}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg></sc-if>
+        {{c.label}}
+      </span>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; align-items: start">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+      <div>
+        <p style="margin: 0 0 12px; font-size: 16px; color: #56635C"><b style="color: #1D2722">{{c.num}} · {{c.label}}.</b> {{c.when}}</p>
+        <article style="background: #FFFFFF; border: 1px solid #DEE1DE; border-left: 8px {{c.edge}} {{c.color}}; border-radius: 16px; padding: 26px 28px 22px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <span style="display: inline-flex; align-items: center; gap: 8px; background: {{c.tint}}; color: {{c.color}}; font-weight: 700; font-size: 18px; padding: 6px 16px 6px 12px; border-radius: 999px">
+              <sc-if value="{{c.isRelevant}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"></path><line x1="12" y1="9.5" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg></sc-if>
+              <sc-if value="{{c.isCaution}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle></svg></sc-if>
+              <sc-if value="{{c.isTypical}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="7.5" y1="12" x2="16.5" y2="12"></line></svg></sc-if>
+              <sc-if value="{{c.isNoData}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg></sc-if>
+              <sc-if value="{{c.isNotInDemo}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg></sc-if>
+              <sc-if value="{{c.isFailSafe}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg></sc-if>
+              {{c.label}}
+            </span>
+            <span style="color: #56635C; font-size: 16px">For {{c.patient}}</span>
+          </div>
+          <h2 style="margin: 16px 0 0; font-size: 32px; line-height: 1.15">{{c.medicine}}</h2>
+          <p style="margin: 4px 0 0; font-size: 17px; color: #56635C">{{c.basedOn}}</p>
+          <p style="margin: 14px 0 0">{{c.explanation}}</p>
+          <sc-if value="{{c.notSafe}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 12px 0 0; font-weight: 700">This does not mean the medicine is safe for you. Other medicines and health conditions also matter.</p>
+          </sc-if>
+          <div style="margin-top: 16px; background: #E7F0EB; border-radius: 12px; padding: 14px 18px; display: flex; gap: 12px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+            <p style="margin: 0">Talk to your doctor before making any change to your medicines. This result is one piece of information for that conversation.</p>
+          </div>
+          <p style="margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed #C9CFCB; font-size: 15px">{{c.source}}</p>
+          <p style="margin: 8px 0 0; font-size: 15px; color: #56635C">Made-up data. Student prototype.</p>
+        </article>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mk = (type, o) => Object.assign({
+      isRelevant: type === 'relevant', isCaution: type === 'caution', isTypical: type === 'typical',
+      isNoData: type === 'noData', isNotInDemo: type === 'notInDemo', isFailSafe: type === 'failSafe', notSafe: false
+    }, o);
+    return {
+      cards: [
+        mk('relevant', { num: 1, label: 'Relevant', color: '#B3261E', tint: '#FBEAE8', edge: 'solid', when: 'Demo Patient B checks clopidogrel. The only red in the app.', patient: 'Demo Patient B',
+          medicine: 'Clopidogrel', basedOn: 'Based on CYP2C19: Poor metabolizer',
+          explanation: 'Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible and names other medicines of this type. Your doctor can explain what this means for you.',
+          source: 'Source: FDA label for Plavix (clopidogrel), Boxed Warning, and CPIC guideline for CYP2C19 and clopidogrel (2022), Table 2. Date the source was opened: Oct 27, 2026.' }),
+        mk('caution', { num: 2, label: 'Caution', color: '#85570A', tint: '#F7EEDC', edge: 'solid', when: 'Demo Patient B checks warfarin. Two genes on one card.', patient: 'Demo Patient B',
+          medicine: 'Warfarin', basedOn: 'Based on CYP2C9: Intermediate metabolizer, and VKORC1: A/G',
+          explanation: 'Warfarin is a blood thinner. The right amount differs from person to person. Your CYP2C9 result is intermediate, so the enzyme works less than usual. The FDA label’s gene table sorts people by both of your results. It can place people with your results in a lower group than the first. The label says doctors can use gene results when they plan the first dose. Your doctor can explain what this means for you.',
+          source: 'Source: FDA label for Jantoven (warfarin sodium), Section 2.3, Table 1. Date the source was opened: Oct 27, 2026.' }),
+        mk('typical', { num: 3, label: 'Typical response expected', color: '#44606E', tint: '#E6EDF0', edge: 'solid', when: 'Demo Patient A checks abacavir. Slate, never green, and the not-safe line in bold.', patient: 'Demo Patient A', notSafe: true,
+          medicine: 'Abacavir', basedOn: 'Based on HLA-B*57:01: Negative',
+          explanation: 'HLA-B*57:01 is a gene variant linked to a serious allergic reaction to abacavir. With a negative result, the test did not find it, and the risk of this reaction is lower. The CPIC guideline points to the usual use of abacavir for this result. The FDA label says the reaction has still happened in people who do not carry the variant. Your doctor can explain what this means for you.',
+          source: 'Source: FDA label for Ziagen (abacavir), Section 5.1, and CPIC guideline for HLA-B and abacavir (2012), Table 2. Date the source was opened: Oct 27, 2026.' }),
+        mk('noData', { num: 4, label: 'No data', color: '#5F6670', tint: '#ECEEF0', edge: 'dashed', when: 'Demo Patient E checks warfarin. Dashed edge and dashed question mark.', patient: 'Demo Patient E',
+          medicine: 'Warfarin', basedOn: 'Needs CYP2C9 and VKORC1. VKORC1: no result',
+          explanation: 'Warfarin depends on two genes, CYP2C9 and VKORC1. This record has no result for VKORC1, so the demo can’t show how warfarin relates to this patient. A missing result is not good news. It only means no result was reported. Your doctor can explain what that means for you.',
+          source: 'Source: FDA label for Jantoven (warfarin sodium), Section 2.3, Table 1 (lists both genes). Date the source was opened: Oct 27, 2026.' }),
+        mk('notInDemo', { num: 5, label: 'Not in this demo', color: '#5F6670', tint: '#ECEEF0', edge: 'solid', when: 'Someone searches a medicine outside the seven. Magnifier icon, solid edge, not-safe line.', patient: 'Demo Patient A', notSafe: true,
+          medicine: 'You searched for: “ibuprofen”', basedOn: 'Not one of the seven medicines in this demo',
+          explanation: 'This demo covers seven medicines. A medicine that is not listed may still interact with a person’s genes.',
+          source: 'This demo only has rules for: clopidogrel, codeine, tramadol, warfarin, capecitabine, fluorouracil and abacavir.' }),
+        mk('failSafe', { num: 6, label: 'This result can’t be shown', color: '#1D2722', tint: '#ECEEF0', edge: 'double', when: 'The data has no rule for this case. The app shows nothing instead of guessing. (Example only: no demo patient hits this today.)', patient: 'a demo patient',
+          medicine: 'Clopidogrel', basedOn: 'No matching rule was found',
+          explanation: 'The demo could not match this patient’s gene results to a rule, so it shows nothing instead of guessing. Please ask your doctor about this medicine.',
+          source: 'No source is shown because no rule was used.' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

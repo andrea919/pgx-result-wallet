@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doctor summary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 816px; height: 1056px; box-sizing: border-box; padding: 52px 60px 44px; background: #FFFFFF; color: #000000; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 16px; line-height: 1.45; display: flex; flex-direction: column">
+
+  <div style="border: 3px solid #000000; padding: 10px 16px; display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 17px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M12 3 2 20h20L12 3z"></path><line x1="12" y1="9.5" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="#000"></circle></svg>
+    Made-up data from a student prototype. Not medical advice.
+  </div>
+
+  <div style="margin-top: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #000000; padding-bottom: 12px">
+    <div>
+      <h1 style="margin: 0; font-size: 28px; line-height: 1.15">Medication check summary</h1>
+      <p style="margin: 4px 0 0">For the doctor of Demo Patient B. Prepared Nov 2, 2026.</p>
+    </div>
+    <span style="font-size: 14px; text-align: right">PGx Result Wallet<br>Student prototype</span>
+  </div>
+
+  <h2 style="margin: 20px 0 8px; font-size: 19px">Gene results</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 15px">
+    <thead>
+      <tr style="text-align: left; border-bottom: 1.5px solid #000000">
+        <th style="padding: 6px 8px 6px 0; width: 22%">Gene</th>
+        <th style="padding: 6px 8px; width: 30%">Result</th>
+        <th style="padding: 6px 0 6px 8px">What it means</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">CYP2C19</td><td style="padding: 6px 8px">Poor metabolizer</td><td style="padding: 6px 0 6px 8px">Little or no ability to process certain medicines.</td></tr>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">CYP2D6</td><td style="padding: 6px 8px">Intermediate metabolizer</td><td style="padding: 6px 0 6px 8px">Less ability than usual to process certain medicines.</td></tr>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">CYP2C9</td><td style="padding: 6px 8px">Intermediate metabolizer</td><td style="padding: 6px 0 6px 8px">Less ability than usual to process certain medicines.</td></tr>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">VKORC1</td><td style="padding: 6px 8px">A/G</td><td style="padding: 6px 0 6px 8px">One copy has the A letter.</td></tr>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">DPYD</td><td style="padding: 6px 8px">Normal metabolizer</td><td style="padding: 6px 0 6px 8px">A typical amount of DPD enzyme activity.</td></tr>
+      <tr style="border-bottom: 1px solid #9A9A9A"><td style="padding: 6px 8px 6px 0; font-weight: 700">HLA-B*57:01</td><td style="padding: 6px 8px">Negative</td><td style="padding: 6px 0 6px 8px">The test did not find this gene version.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin: 6px 0 0; font-size: 14px">All six genes are always listed. A gene with no result would read “No result”.</p>
+
+  <h2 style="margin: 22px 0 8px; font-size: 19px">Medicines checked</h2>
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <div style="border: 1.5px solid #000000; padding: 12px 16px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; border: 2px solid #000000; border-radius: 999px; padding: 1px 10px 1px 6px; font-weight: 700; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"></path><line x1="12" y1="9.5" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="#000"></circle></svg>
+          Relevant
+        </span>
+        <b style="font-size: 18px">Clopidogrel</b>
+        <span style="font-size: 15px">· based on CYP2C19: Poor metabolizer</span>
+      </div>
+      <p style="margin: 6px 0 0">Clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type.</p>
+      <p style="margin: 4px 0 0; font-size: 14px">Source: FDA label for Plavix, Boxed Warning; CPIC guideline for CYP2C19 and clopidogrel (2022), Table 2. Opened Oct 27, 2026.</p>
+    </div>
+    <div style="border: 1.5px solid #000000; padding: 12px 16px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; border: 2px solid #000000; border-radius: 999px; padding: 1px 10px 1px 6px; font-weight: 700; font-size: 15px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="16.5" r="0.6" fill="#000"></circle></svg>
+          Caution
+        </span>
+        <b style="font-size: 18px">Codeine</b>
+        <span style="font-size: 15px">· based on CYP2D6: Intermediate metabolizer</span>
+      </div>
+      <p style="margin: 6px 0 0">The body makes less morphine than usual, so codeine may not relieve pain as well. CPIC points to the usual labeled use.</p>
+      <p style="margin: 4px 0 0; font-size: 14px">Source: CPIC guideline for CYP2D6 and opioids (2021), Table 2. Opened Oct 27, 2026.</p>
+    </div>
+  </div>
+
+  <p style="margin: 20px 0 0; font-size: 14px; border-top: 1px solid #000000; padding-top: 12px">Gene results are one factor among many. Other medicines and health conditions also matter. A result of “typical response expected” does not mean a medicine is safe for the patient. Please review these results with the patient before any change to a medicine. A gene with no result is listed as “no result”, so the doctor can see what was not tested.</p>
+
+  <div style="margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; border-top: 1px solid #9A9A9A; padding-top: 8px">
+    <span>Made-up data. Student prototype. Not medical advice.</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":816,"height":1056}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

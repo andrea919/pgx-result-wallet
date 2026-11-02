@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Check a medicine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E5B45}a:hover{color:#153F31}
+</style>
+</helmet>
+<div style="width: 390px; height: 1500px; box-sizing: border-box; overflow: hidden; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: #1D2722; background: #F4F6F3">
+  <header style="background: #153F31; color: #FFFFFF; padding: 14px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+      <span style="font-weight: 700; font-size: 18px; margin-right: auto">PGx Result Wallet</span>
+      <a href="ChoosePatient.dc.html" style="color: #FFFFFF; font-size: 16px; padding: 10px 0">Change patient</a>
+    </div>
+    <p style="margin: 8px 0 0; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 4px 12px; font-size: 15px; text-align: center">Demo with made-up data. Not medical advice.</p>
+  </header>
+
+  <div style="padding: 18px 16px 0">
+    <p style="margin: 0; font-weight: 700; font-size: 22px; color: #153F31">Demo Patient B</p>
+    <nav aria-label="Patient views" style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #E4E8E5; border-radius: 12px; padding: 4px">
+      <a href="PhoneCheck.dc.html" aria-current="page" style="text-align: center; background: #FFFFFF; color: #153F31; font-weight: 700; text-decoration: none; border-radius: 9px; padding: 10px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Check a medicine</a>
+      <a href="PhoneGenes.dc.html" style="text-align: center; color: #1D2722; text-decoration: none; padding: 10px 0">Gene results</a>
+    </nav>
+
+    <label for="m-search" style="display: block; margin-top: 18px; font-weight: 700">Medicine name</label>
+    <div style="position: relative; margin-top: 6px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 16px"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+      <input id="m-search" type="text" value="codeine" style="width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; padding: 12px 14px 12px 44px; border: 2px solid #1E5B45; border-radius: 12px; background: #FFFFFF; min-height: 52px">
+    </div>
+    <p style="margin: 12px 0 6px; color: #56635C; font-size: 16px">In this demo:</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">clopidogrel</button>
+      <button type="button" aria-pressed="true" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 2px solid #1E5B45; color: #1E5B45; font-weight: 700">codeine</button>
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">tramadol</button>
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">warfarin</button>
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">capecitabine</button>
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">fluorouracil</button>
+      <button type="button" style="font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9CFCB; color: #1D2722">abacavir</button>
+    </div>
+
+    <article style="margin-top: 18px; background: #FFFFFF; border: 1px solid #DEE1DE; border-left: 6px solid #85570A; border-radius: 14px; padding: 18px 18px 16px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: #F7EEDC; color: #85570A; font-weight: 700; padding: 4px 12px 4px 8px; border-radius: 999px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle></svg>
+        Caution
+      </span>
+      <h2 style="margin: 12px 0 0; font-size: 30px; line-height: 1.15">Codeine</h2>
+      <p style="margin: 4px 0 0; color: #56635C">Based on CYP2D6: Intermediate metabolizer</p>
+      <p style="margin: 14px 0 0">Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With an intermediate metabolizer result, the body makes less morphine than usual, so codeine may not relieve pain as well. The CPIC guideline points to the usual labeled use. If codeine does not work and an opioid is still needed, it says doctors may consider one other than tramadol. Your doctor can explain what this means for you.</p>
+      <details style="margin-top: 12px; border-top: 1px solid #DEE1DE; padding-top: 8px">
+        <summary style="font-weight: 700; color: #1E5B45; padding: 8px 0">Words on this card</summary>
+        <p style="margin: 4px 0 0; font-size: 16px"><b>Opioid:</b> An opioid is a type of strong pain medicine.</p>
+      </details>
+      <div style="margin-top: 14px; background: #E7F0EB; border-radius: 10px; padding: 14px; display: flex; gap: 10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        <p style="margin: 0">Talk to your doctor before making any change to your medicines. This result is one piece of information for that conversation.</p>
+      </div>
+      <p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed #C9CFCB; font-size: 15px"><b>Source:</b> CPIC guideline for CYP2D6 and opioids, 2021. <b>Where:</b> Table 2, CYP2D6 intermediate metabolizer row. <b>Opened:</b> Oct 27, 2026.</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #56635C">Made-up data. Student prototype.</p>
+    </article>
+
+    <div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 14px; padding: 16px">
+      <p style="margin: 0; font-weight: 700">Checked so far</p>
+      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 16px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #DEE1DE; border-radius: 999px; padding: 3px 10px 3px 3px"><span style="background: #FBEAE8; color: #B3261E; font-weight: 700; border-radius: 999px; padding: 1px 8px; font-size: 14px">Relevant</span>Clopidogrel</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #DEE1DE; border-radius: 999px; padding: 3px 10px 3px 3px"><span style="background: #F7EEDC; color: #85570A; font-weight: 700; border-radius: 999px; padding: 1px 8px; font-size: 14px">Caution</span>Codeine</span>
+      </div>
+      <p style="margin: 8px 0 12px; font-size: 15px; color: #56635C">Only these go into the summary.</p>
+      <a href="Summary.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 8px; background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 10px">Print summary for the doctor</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

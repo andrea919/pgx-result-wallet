@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo · Patient page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#1E5B45}a:hover{color:#153F31}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1E5B45;outline-offset:3px}
+input:focus{outline:none;border-color:#1E5B45;box-shadow:0 0 0 3px #E7F0EB}
+summary{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722; background: #F4F6F3; min-height: 100%">
+  <header style="background: #153F31; color: #FFFFFF">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+      <span style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; margin-right: auto">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+        PGx Result Wallet
+      </span>
+      <span style="background: rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 16px; font-size: 16px">Demo with made-up data. Not medical advice.</span>
+      <a href="ChoosePatient.dc.html" style="color: #FFFFFF; padding: 10px 0">Change patient</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+    <!-- Left: the patient and their gene results -->
+    <section aria-labelledby="patient-name" style="flex: 1 1 440px; min-width: 0">
+      <h1 id="patient-name" style="margin: 0; font-size: 40px; line-height: 1.1; color: #153F31">Demo Patient B</h1>
+      <p style="margin: 10px 0 0; font-size: 18px; color: #56635C">Shows a result where a doctor may consider a different medicine, and cautions for codeine, tramadol and warfarin.</p>
+
+      <div style="margin-top: 28px; background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 16px; padding: 28px 30px">
+        <h2 style="margin: 0; font-size: 24px">Gene results</h2>
+        <p style="margin: 4px 0 0; color: #56635C">From the patient's test report, already on file.</p>
+
+        <sc-for list="{{genes}}" as="g" hint-placeholder-count="6">
+          <div style="padding: 22px 0 20px; border-bottom: 1px solid #DEE1DE">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px">
+              <h3 style="margin: 0; font-size: 19px; letter-spacing: 0.02em">{{g.name}}</h3>
+              <span style="font-weight: 700; font-size: 18px">{{g.result}}</span>
+            </div>
+            <div style="position: relative; margin-top: 16px">
+              <div style="{{g.lineStyle}}"></div>
+              <div style="{{g.gridStyle}}">
+                <sc-for list="{{g.points}}" as="pt" hint-placeholder-count="4">
+                  <div style="text-align: center">
+                    <div style="{{pt.dotStyle}}"></div>
+                    <div style="{{pt.labelStyle}}">{{pt.label}}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <p style="margin: 12px 0 0; font-size: 16px; color: #56635C">{{g.plain}}</p>
+          </div>
+        </sc-for>
+
+        <div style="margin-top: 26px; border: 2px dashed #A9B1AC; border-radius: 12px; padding: 22px 24px">
+          <sc-if value="{{notUploaded}}" hint-placeholder-val="{{ true }}">
+            <h3 style="margin: 0; font-size: 19px">Add a new test report</h3>
+            <p style="margin: 4px 0 14px; color: #56635C">PDF or photo of a lab report.</p>
+            <button type="button" onClick="{{upload}}" style="font: inherit; font-weight: 700; color: #1E5B45; background: #FFFFFF; border: 2px solid #1E5B45; border-radius: 10px; padding: 10px 20px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 15v4h16v-4"></path></svg>
+              Upload a report
+            </button>
+          </sc-if>
+          <sc-if value="{{uploaded}}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; gap: 12px; align-items: flex-start">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>
+              <div>
+                <h3 style="margin: 0; font-size: 19px">Report received</h3>
+                <p style="margin: 4px 0 0; font-size: 16px">This demo did not read your file. It was not opened, sent or saved, and the results on this page did not change.</p>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: check a medicine -->
+    <section aria-labelledby="check-heading" style="flex: 1.4 1 560px; min-width: 0">
+      <h2 id="check-heading" style="margin: 0; font-size: 40px; line-height: 1.1; color: #153F31">Check a medicine</h2>
+      <p style="margin: 10px 0 0; font-size: 18px; color: #56635C">See how a medicine relates to this patient's gene results.</p>
+
+      <label for="med-search" style="display: block; margin-top: 26px; font-weight: 700; font-size: 19px">Medicine name</label>
+      <div style="margin-top: 8px; display: flex; gap: 10px">
+        <div style="position: relative; flex: 1 1 auto; min-width: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56635C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px; top: 50%; margin-top: -11px"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+          <input id="med-search" type="text" autocomplete="off" value="{{query}}" onChange="{{onQuery}}" onKeyDown="{{onKey}}" placeholder="For example: warfarin or Plavix" style="width: 100%; box-sizing: border-box; font: inherit; font-size: 19px; padding: 14px 16px 14px 50px; border: 2px solid #8A938E; border-radius: 12px; background: #FFFFFF; color: #1D2722; min-height: 56px">
+        </div>
+        <button type="button" onClick="{{check}}" style="flex: 0 0 auto; font: inherit; font-weight: 700; font-size: 18px; color: #FFFFFF; background: #1E5B45; border: 0; border-radius: 12px; padding: 0 24px; min-height: 56px; cursor: pointer">Check</button>
+      </div>
+      <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="color: #56635C">In this demo:</span>
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+          <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.name}}</button>
+        </sc-for>
+      </div>
+
+      <!-- The result card. Same card for every result type: only badge, icon and edge change. -->
+      <article aria-live="polite" style="margin-top: 28px; background: #FFFFFF; border: 1px solid #DEE1DE; border-left: 8px {{card.edge}} {{card.color}}; border-radius: 16px; padding: 28px 32px 24px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px">
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: {{card.tint}}; color: {{card.color}}; font-weight: 700; font-size: 18px; padding: 6px 16px 6px 12px; border-radius: 999px">
+            <sc-if value="{{card.isRelevant}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"></path><line x1="12" y1="9.5" x2="12" y2="14"></line><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg></sc-if>
+            <sc-if value="{{card.isCaution}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="13"></line><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle></svg></sc-if>
+            <sc-if value="{{card.isTypical}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="7.5" y1="12" x2="16.5" y2="12"></line></svg></sc-if>
+            <sc-if value="{{card.isNotInDemo}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg></sc-if>
+            {{card.label}}
+          </span>
+          <span style="color: #56635C; font-size: 16px">For Demo Patient B</span>
+        </div>
+
+        <h3 style="margin: 18px 0 0; font-size: 36px; line-height: 1.15">{{card.medicine}}</h3>
+        <p style="margin: 6px 0 0; font-size: 18px; color: #56635C">{{card.basedOn}}</p>
+
+        <p style="margin: 18px 0 0; font-size: 18px; max-width: 40em">{{card.explanation}}</p>
+        <sc-if value="{{card.notSafe}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 14px 0 0; font-size: 18px; font-weight: 700">This does not mean the medicine is safe for you. Other medicines and health conditions also matter.</p>
+        </sc-if>
+
+        <sc-if value="{{card.hasGlossary}}" hint-placeholder-val="{{ true }}">
+          <details style="margin-top: 16px; border-top: 1px solid #DEE1DE; padding-top: 12px">
+            <summary style="font-weight: 700; color: #1E5B45; padding: 6px 0">Words on this card</summary>
+            <dl style="margin: 8px 0 0; font-size: 16px">
+              <sc-for list="{{card.glossary}}" as="w" hint-placeholder-count="1">
+                <dt style="font-weight: 700; margin-top: 8px">{{w.term}}</dt>
+                <dd style="margin: 2px 0 0">{{w.text}}</dd>
+              </sc-for>
+            </dl>
+          </details>
+        </sc-if>
+
+        <div style="margin-top: 20px; background: #E7F0EB; border-radius: 12px; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+          <p style="margin: 0; font-size: 18px">Talk to your doctor before making any change to your medicines. This result is one piece of information for that conversation.</p>
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #C9CFCB; font-size: 15px; color: #1D2722; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{card.sources}}" as="s" hint-placeholder-count="2">
+            <p style="margin: 0"><b>Source:</b> {{s.name}}. <b>Where in the source:</b> {{s.where}}. <b>Date the source was opened:</b> {{s.date}}.</p>
+          </sc-for>
+          <p style="margin: 0; color: #56635C; font-style: italic">Draft wording. A team member has not yet checked this against its source.</p>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 15px; color: #56635C">Made-up data. Student prototype.</p>
+      </article>
+
+      <!-- Checked so far + print -->
+      <div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+        <div style="flex: 1 1 300px; min-width: 0">
+          <h3 style="margin: 0; font-size: 18px">Checked so far</h3>
+          <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{checked}}" as="k" hint-placeholder-count="1">
+              <span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid #DEE1DE; border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 16px">
+                <span style="background: {{k.tint}}; color: {{k.color}}; font-weight: 700; border-radius: 999px; padding: 2px 10px; font-size: 14px">{{k.type}}</span>
+                {{k.name}}
+              </span>
+            </sc-for>
+          </div>
+          <p style="margin: 8px 0 0; font-size: 15px; color: #56635C">Only these go into the summary.</p>
+        </div>
+        <a href="Summary.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 24px; border-radius: 10px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>
+          Print summary for the doctor
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { med: 'clopidogrel', query: 'clopidogrel', searched: '', checked: ['clopidogrel'], uploaded: false };
+  }
+
+  // Look up a typed name: exact medicine names plus the other names from the sources. No fuzzy matching.
+  lookup(text) {
+    const t = text.trim().toLowerCase();
+    const names = { clopidogrel: 'clopidogrel', plavix: 'clopidogrel', codeine: 'codeine', 'codeine sulfate': 'codeine',
+      tramadol: 'tramadol', 'tramadol hydrochloride': 'tramadol', warfarin: 'warfarin', jantoven: 'warfarin', 'warfarin sodium': 'warfarin',
+      capecitabine: 'capecitabine', xeloda: 'capecitabine', fluorouracil: 'fluorouracil', favlyxa: 'fluorouracil', abacavir: 'abacavir', ziagen: 'abacavir' };
+    return names[t] || null;
+  }
+
+  runCheck(text) {
+    if (!text.trim()) return;
+    const id = this.lookup(text);
+    const key = id || ('other:' + text.trim());
+    const checked = this.state.checked.includes(key) ? this.state.checked : this.state.checked.concat([key]);
+    this.setState({ med: id || 'notInDemo', searched: id ? '' : text.trim(), checked });
+  }
+
+  renderVals() {
+    const T = {
+      relevant: { label: 'Relevant', color: '#B3261E', tint: '#FBEAE8', edge: 'solid' },
+      caution: { label: 'Caution', color: '#85570A', tint: '#F7EEDC', edge: 'solid' },
+      typical: { label: 'Typical response expected', color: '#44606E', tint: '#E6EDF0', edge: 'solid' },
+      notInDemo: { label: 'Not in this demo', color: '#5F6670', tint: '#ECEEF0', edge: 'solid' }
+    };
+    const metab = { term: 'Metabolizer', text: 'A metabolizer result tells how quickly the body processes a medicine. A poor metabolizer processes it slowly or hardly at all. An ultrarapid metabolizer processes it very fast.' };
+    const cpic = { term: 'CPIC', text: 'CPIC is the Clinical Pharmacogenetics Implementation Consortium. It writes guidelines for doctors on how to use gene results.' };
+    const opioid = { term: 'Opioid', text: 'An opioid is a type of strong pain medicine.' };
+    const enzyme = { term: 'Enzyme', text: 'An enzyme is a protein in the body that does a job, such as breaking down a medicine.' };
+    const variant = { term: 'Variant', text: 'A variant is a difference in a gene from the usual version.' };
+    const D = 'Oct 27, 2026';
+
+    // Card text for Demo Patient B, copied from src/data/rules.json.
+    const cards = {
+      clopidogrel: { type: 'relevant', medicine: 'Clopidogrel', basedOn: 'Based on CYP2C19: Poor metabolizer',
+        explanation: 'Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible and names other medicines of this type. Your doctor can explain what this means for you.',
+        glossary: [metab, cpic],
+        sources: [{ name: 'FDA label for Plavix (clopidogrel)', where: 'Boxed Warning', date: D }, { name: 'CPIC guideline for CYP2C19 and clopidogrel, 2022 update', where: 'Table 2, CYP2C19 poor metabolizer row', date: D }] },
+      codeine: { type: 'caution', medicine: 'Codeine', basedOn: 'Based on CYP2D6: Intermediate metabolizer',
+        explanation: 'Codeine is an opioid. The body turns some of it into morphine, and CYP2D6 helps with that step. With an intermediate metabolizer result, the body makes less morphine than usual, so codeine may not relieve pain as well. The CPIC guideline points to the usual labeled use. If codeine does not work and an opioid is still needed, it says doctors may consider one other than tramadol. Your doctor can explain what this means for you.',
+        glossary: [opioid, metab, cpic],
+        sources: [{ name: 'CPIC guideline for CYP2D6 and opioids, 2021', where: 'Table 2, CYP2D6 intermediate metabolizer row', date: D }] },
+      tramadol: { type: 'caution', medicine: 'Tramadol', basedOn: 'Based on CYP2D6: Intermediate metabolizer',
+        explanation: 'Tramadol is an opioid. The body turns some of it into a more active form, and CYP2D6 helps with that step. With an intermediate metabolizer result, the body makes less of the active form than usual, so tramadol may not relieve pain as well. The CPIC guideline points to the usual labeled use. If tramadol does not work and an opioid is still needed, it says doctors may consider one other than codeine. Your doctor can explain what this means for you.',
+        glossary: [opioid, metab, cpic],
+        sources: [{ name: 'CPIC guideline for CYP2D6 and opioids, 2021', where: 'Table 3, CYP2D6 intermediate metabolizer row', date: D }] },
+      warfarin: { type: 'caution', medicine: 'Warfarin', basedOn: 'Based on CYP2C9: Intermediate metabolizer, and VKORC1: A/G',
+        explanation: 'Warfarin is a blood thinner. The right amount differs from person to person. Your CYP2C9 result is intermediate, so the enzyme works less than usual. The FDA label’s gene table sorts people by both of your results. It can place people with your results in a lower group than the first. The label says doctors can use gene results when they plan the first dose. Your doctor can explain what this means for you.',
+        glossary: [metab, enzyme],
+        sources: [{ name: 'FDA label for Jantoven (warfarin sodium)', where: 'Section 2.3, Table 1', date: D }] },
+      capecitabine: { type: 'typical', medicine: 'Capecitabine', basedOn: 'Based on DPYD: Normal metabolizer', notSafe: true,
+        explanation: 'DPYD gives instructions for an enzyme called DPD. The FDA label for capecitabine links low DPD activity to a higher risk of serious side effects. With a normal metabolizer result, DPD is expected to work in a typical way. The CPIC guideline points to the usual labeled use. The label also says serious side effects can still happen when no DPYD variant is found. Your doctor can explain what this means for you.',
+        glossary: [enzyme, variant, metab],
+        sources: [{ name: 'FDA label for Xeloda (capecitabine)', where: 'Section 5.1', date: D }, { name: 'CPIC guideline for DPYD, 2017', where: 'Table 2, DPYD normal metabolizer row', date: D }] },
+      fluorouracil: { type: 'typical', medicine: 'Fluorouracil', basedOn: 'Based on DPYD: Normal metabolizer', notSafe: true,
+        explanation: 'DPYD gives instructions for an enzyme called DPD. The FDA label for fluorouracil links low DPD activity to a higher risk of serious side effects. With a normal metabolizer result, DPD is expected to work in a typical way. The CPIC guideline points to the usual labeled use. The label also says serious side effects can still happen when no DPYD variant is found. Your doctor can explain what this means for you.',
+        glossary: [enzyme, variant, metab],
+        sources: [{ name: 'FDA label for fluorouracil injection', where: 'Section 5.1', date: D }, { name: 'CPIC guideline for DPYD, 2017', where: 'Table 2, DPYD normal metabolizer row', date: D }] },
+      abacavir: { type: 'typical', medicine: 'Abacavir', basedOn: 'Based on HLA-B*57:01: Negative', notSafe: true,
+        explanation: 'HLA-B*57:01 is a gene variant linked to a serious allergic reaction to abacavir. With a negative result, the test did not find it, and the risk of this reaction is lower. The CPIC guideline points to the usual use of abacavir for this result. The FDA label says the reaction has still happened in people who do not carry the variant. Your doctor can explain what this means for you.',
+        glossary: [variant, cpic],
+        sources: [{ name: 'FDA label for Ziagen (abacavir)', where: 'Section 5.1 and section 2.1', date: D }, { name: 'CPIC guideline for HLA-B and abacavir, 2012', where: 'Table 2, noncarrier of HLA-B*57:01 row', date: D }] }
+    };
+    const notInDemo = { type: 'notInDemo', medicine: 'You searched for: “' + this.state.searched + '”', basedOn: 'Not one of the seven medicines in this demo', notSafe: true,
+      explanation: 'This demo covers seven medicines. A medicine that is not listed may still interact with a person’s genes.', glossary: [],
+      sources: [{ name: 'The demo’s list of seven medicines', where: 'CPIC guidelines and FDA labels listed on the Sources page', date: D }] };
+
+    const raw = this.state.med === 'notInDemo' ? notInDemo : cards[this.state.med];
+    const t = T[raw.type];
+    const card = Object.assign({}, raw, t, {
+      notSafe: !!raw.notSafe, hasGlossary: raw.glossary.length > 0,
+      isRelevant: raw.type === 'relevant', isCaution: raw.type === 'caution', isTypical: raw.type === 'typical', isNotInDemo: raw.type === 'notInDemo'
+    });
+
+    const order = ['clopidogrel', 'codeine', 'tramadol', 'warfarin', 'capecitabine', 'fluorouracil', 'abacavir'];
+    const chips = order.map((id) => {
+      const on = this.state.med === id;
+      return { name: id, pressed: on ? 'true' : 'false',
+        style: 'font: inherit; font-size: 17px; min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer; background: #FFFFFF; color: ' + (on ? '#1E5B45; font-weight: 700; border: 2px solid #1E5B45' : '#1D2722; border: 1px solid #C9CFCB'),
+        pick: () => { this.setState({ query: id }); this.runCheck(id); } };
+    });
+
+    const checked = this.state.checked.map((k) => {
+      if (k.indexOf('other:') === 0) return { name: k.slice(6), type: T.notInDemo.label, color: T.notInDemo.color, tint: T.notInDemo.tint };
+      const c = cards[k]; const ct = T[c.type];
+      return { name: c.medicine, type: ct.label, color: ct.color, tint: ct.tint };
+    });
+
+    // Gene speed scales. The marker is always pine: it shows position, not good or bad.
+    const scale = (name, labels, at, result, plain) => {
+      const n = labels.length;
+      const inset = (50 / n).toFixed(2) + '%';
+      return { name, result, plain,
+        lineStyle: 'position: absolute; top: 10px; height: 2px; background: #C9CFCB; left: ' + inset + '; right: ' + inset,
+        gridStyle: 'position: relative; display: grid; grid-template-columns: repeat(' + n + ', minmax(0, 1fr))',
+        points: labels.map((l, i) => i === at
+          ? { label: l, dotStyle: 'width: 22px; height: 22px; margin: 0 auto; border-radius: 50%; background: #1E5B45; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #1E5B45', labelStyle: 'margin-top: 10px; font-size: 15px; font-weight: 700; color: #1D2722' }
+          : { label: l, dotStyle: 'width: 18px; height: 18px; margin: 2px auto 0; border-radius: 50%; background: #FFFFFF; border: 2px solid #8A938E; box-sizing: border-box', labelStyle: 'margin-top: 12px; font-size: 15px; color: #56635C' }) };
+    };
+    const genes = [
+      scale('CYP2C19', ['Poor', 'Intermediate', 'Normal', 'Rapid', 'Ultrarapid'], 0, 'Poor metabolizer', 'Little or no ability to process certain medicines.'),
+      scale('CYP2D6', ['Poor', 'Intermediate', 'Normal', 'Ultrarapid'], 1, 'Intermediate metabolizer', 'Less ability than usual to process certain medicines.'),
+      scale('CYP2C9', ['Poor', 'Intermediate', 'Normal'], 1, 'Intermediate metabolizer', 'Less ability than usual to process certain medicines.'),
+      scale('VKORC1', ['G/G', 'A/G', 'A/A'], 1, 'A/G', 'Not a speed result. One copy has the A letter. The guideline links this to needing lower amounts of warfarin than G/G.'),
+      scale('DPYD', ['Poor', 'Intermediate', 'Normal'], 2, 'Normal metabolizer', 'A typical amount of DPD enzyme activity.'),
+      scale('HLA-B*57:01', ['Negative', 'Positive'], 0, 'Negative', 'The test did not find this gene version.')
+    ];
+
+    return {
+      genes, card, chips, checked,
+      query: this.state.query,
+      uploaded: this.state.uploaded, notUploaded: !this.state.uploaded,
+      upload: () => this.setState({ uploaded: true }),
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') this.runCheck(this.state.query); },
+      check: () => this.runCheck(this.state.query)
+    };
+  }
+}
+</script>
+</body>
+</html>
