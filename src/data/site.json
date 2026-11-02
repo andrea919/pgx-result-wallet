@@ -3,7 +3,6 @@
     "previewDemo": "Preview the demo",
     "readResearch": "Read the research"
   },
-
   "home": {
     "headline": "Your genes can change how a medicine works for you.",
     "intro": "The PGx Result Wallet keeps gene test results in one place, shows how a medicine relates to them in plain words, and prints a summary to bring to the doctor.",
@@ -19,19 +18,19 @@
       "title": "Why it matters",
       "items": [
         {
-          "text": "More than 90 percent of people carry at least one gene variant that can change how a medicine should be prescribed.",
+          "text": "More than 90 percent of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.",
           "sourceNumber": 12,
           "sourceLabel": "Vanderbilt news, 2021"
         },
         {
-          "text": "In the PREPARE trial, testing before prescribing cut clinically relevant side effects by about 30 percent.",
+          "text": "In the PREPARE trial, people whose test found a relevant gene result had about 30 percent fewer serious side effects when doctors used the result.",
           "sourceNumber": 14,
-          "sourceLabel": "PREPARE trial, 2023"
+          "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
         },
         {
-          "text": "In one survey, patient awareness of this kind of testing remained low.",
+          "text": "In a 2025 survey of people with cancer, fewer than half had heard of this kind of testing.",
           "sourceNumber": 26,
-          "sourceLabel": "ACS CAN survey, 2025"
+          "sourceLabel": "ASCO Post, 2025 (American Cancer Society survey)"
         }
       ]
     },
@@ -44,23 +43,22 @@
       ]
     }
   },
-
   "research": {
     "title": "Research",
-    "intro": "This page summarizes the research paper Genetic and Blood Tests in Prescribing. The labels in brackets are source numbers. Each one links to the Sources page.",
+    "intro": "This page summarizes the research paper Genetic and Blood Tests in Prescribing. Each fact ends with a source number. It links to the Sources page.",
     "problemTitle": "The core problem",
     "problem": "Most of the gaps the research found come back to one problem: the patient and the doctor rarely share one clear view of a specific case.",
     "findingsTitle": "Key findings",
     "findings": [
       {
-        "text": "More than 90 percent of people carry at least one gene variant that can change how a medicine should be prescribed.",
+        "text": "More than 90 percent of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.",
         "sourceNumber": 12,
         "sourceLabel": "Vanderbilt news, 2021"
       },
       {
-        "text": "Testing helps. In the PREPARE trial, testing before prescribing cut clinically relevant side effects by about 30 percent.",
+        "text": "Testing helps. In the PREPARE trial, people whose test found a relevant gene result had about 30 percent fewer serious side effects when doctors used the result.",
         "sourceNumber": 14,
-        "sourceLabel": "PREPARE trial, 2023"
+        "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
       }
     ],
     "gapsTitle": "Gaps in everyday care",
@@ -70,25 +68,24 @@
         "text": "Results get lost after the first test."
       },
       {
-        "text": "Doctors are unsure how to act on the results.",
+        "text": "Some doctors are not sure how to act on the results.",
         "sourceNumber": 28,
         "sourceLabel": "CAP Today, 2024"
       },
       {
-        "text": "Patients cannot read the reports.",
+        "text": "Patients often find the reports hard to understand.",
         "sourceNumber": 27,
         "sourceLabel": "Amato and others, 2025"
       }
     ],
     "sourcesLink": "See all the sources"
   },
-
   "idea": {
     "title": "The idea",
     "problemTitle": "The problem",
     "problem": [
       "Gene results can change how a medicine works for a person. But the patient and the doctor rarely share one clear view of a specific case.",
-      "Results get lost after the first test. Doctors are unsure how to act on them. Patients cannot read the reports."
+      "Results get lost after the first test. Some doctors are not sure how to act on them. Patients often find the reports hard to understand."
     ],
     "ideaTitle": "The idea",
     "idea": "The PGx Result Wallet and Medication Checker is a small website. PGx is short for pharmacogenomics, which is how genes affect medicines. A person keeps their gene results, checks how a medicine relates to them, and brings a summary to their doctor.",
@@ -113,7 +110,6 @@
       "Check one medicine against another."
     ]
   },
-
   "roadmap": {
     "title": "Roadmap",
     "intro": "Six steps in order, from Oct 14 to Dec 22, 2026. The dates follow Monmouth's Fall 2026 registrar calendar. The presentation date is set by the professor.",
@@ -169,27 +165,56 @@
       "Doctor accounts and alerts"
     ]
   },
-
   "sources": {
     "title": "Sources",
-    "intro": "Facts on this site point to a source number. Advice changes over time, so the rule sources show the date they were opened.",
+    "intro": "Facts on this site point to a source number. Guidelines change over time, so the rule sources show the date they were opened.",
     "researchTitle": "Research sources",
     "researchIntro": "From the research paper Genetic and Blood Tests in Prescribing. Each source was opened and checked against the claim it supports on October 6, 2026. The numbers match the citations in the paper.",
     "withheldNote": "Some entries do not name a company. The name is withheld until the team has permission to use it.",
     "secondaryTitle": "Secondary sources and preprints",
     "secondaryIntro": "These were fine for the paper. The demo's gene-drug rules must cite the primary source instead.",
     "secondary": [
-      { "label": "News reports on a study, label or survey", "numbers": [6, 12, 13, 14, 26, 30] },
-      { "label": "Summary of a guideline (summarizes the 2024 CPIC guideline)", "numbers": [7] },
-      { "label": "Trade magazine", "numbers": [20, 28] },
-      { "label": "Summary of a law (summarizes the New Jersey statute)", "numbers": [37] },
-      { "label": "Preprint (shared before other experts review it)", "numbers": [32] }
+      {
+        "label": "News reports on a study, label or survey",
+        "numbers": [
+          6,
+          12,
+          13,
+          14,
+          26,
+          30
+        ]
+      },
+      {
+        "label": "Summary of a guideline (summarizes the 2024 CPIC guideline)",
+        "numbers": [
+          7
+        ]
+      },
+      {
+        "label": "Trade magazine",
+        "numbers": [
+          20,
+          28
+        ]
+      },
+      {
+        "label": "Summary of a law (summarizes the New Jersey statute)",
+        "numbers": [
+          37
+        ]
+      },
+      {
+        "label": "Preprint (shared before other experts review it)",
+        "numbers": [
+          32
+        ]
+      }
     ],
     "rulesTitle": "Rule sources",
     "rulesIntro": "The gene-drug rules in the demo cite only primary sources: CPIC guidelines or FDA labels. News articles and summaries are not enough.",
     "openedLabel": "Opened"
   },
-
   "about": {
     "title": "About",
     "builtTitle": "Who built it",

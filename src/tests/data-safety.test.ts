@@ -84,7 +84,7 @@ describe('no treatment or dose advice', () => {
 describe('website wording', () => {
   test('never names the company we have no permission to name yet', () => {
     // CLAUDE.md: no Admera Health name in the app until permission is confirmed.
-    const hits = allText.filter(({ text }) => /admera/i.test(text)).map(({ path }) => path)
+    const hits = allText.filter(({ text }) => /admera|pgxone|hygea/i.test(text)).map(({ path }) => path)
     expect(hits).toEqual([])
   })
 
