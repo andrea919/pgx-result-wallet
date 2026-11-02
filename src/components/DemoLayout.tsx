@@ -17,7 +17,8 @@ function DemoLayout() {
       <header className="on-dark bg-pine-deep text-surface">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
           <span className="text-xl font-bold">PGx Result Wallet</span>
-          <span className="rounded-full bg-safety-tint px-3 py-1 text-ink">{messages.notices.demoHeader}</span>
+          {/* A see-through white pill, as in the mockup. The safety tint is kept for the doctor box only (DESIGN.md). */}
+          <span className="rounded-full bg-white/15 px-3 py-1 text-surface">{messages.notices.demoHeader}</span>
           <Link to={linkTo} className="font-bold text-surface underline underline-offset-4">
             {linkLabel}
           </Link>
