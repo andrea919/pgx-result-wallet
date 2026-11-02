@@ -133,3 +133,12 @@ Oldest first.
   - A second `safety-reviewer` run found four inaccurate statements, all fixed: "serious" side effects [14], the survey year and who was surveyed [26], "every answer shows its source", and a memory note about reloads that wasn't true.
   - Lint, tests and the build pass on both branches. Home checked in the browser.
 - **Kept or changed:** to fill in
+
+### 2026-11-02 — Wait for CI before merging
+
+- **Task:** make merges wait for CI
+- **Prompt summary:** in the future, make PRs wait for CI to finish, and put the rule in the workspace skill
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** two rules in `.claude/skills/workspace/SKILL.md` (Git section). Wait until every check has finished and passed before merging. Before merging a stacked PR, point the PRs above it at `main`, because deleting the base branch closed #19 and #20 today.
+- **Checked:** read the diff. Docs only, so there's nothing to test.
+- **Kept or changed:** to fill in
