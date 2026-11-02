@@ -11,6 +11,18 @@
     "ignoreFiles": [
       "src/data/**",
       "docs/**"
+    ],
+    "ignoreRules": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/demo/ChoosePatientPage.tsx"
+        ],
+        "createdAt": "2026-11-02T15:43:55.194Z",
+        "reason": "Mockup 2-2-choose-patient.png shows a pine left edge on the highlighted patient row; hover/focus state only"
+      }
     ]
   }
 }
