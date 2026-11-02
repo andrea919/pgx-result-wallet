@@ -89,6 +89,8 @@ function HomePage() {
               </li>
             ))}
           </ul>
+          {/* The glossary text explains "gene variant" the first time it appears. */}
+          <p className="mt-3 text-sm text-ink-muted">{messages.glossary.variant}</p>
         </section>
 
         <section>

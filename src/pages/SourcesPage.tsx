@@ -1,3 +1,4 @@
+import messages from '../data/messages.json'
 import researchSources from '../data/researchSources.json'
 import ruleSources from '../data/sources.json'
 import site from '../data/site.json'
@@ -28,7 +29,8 @@ function SourcesPage() {
             <li key={source.number} className="flex gap-3">
               <span className="w-8 shrink-0 text-right font-bold">{source.number}.</span>
               <span className="min-w-0 break-words">
-                <a href={source.url}>{source.text}</a>
+                {/* A source with no link (url is null) shows plain text. */}
+                {source.url ? <a href={source.url}>{source.text}</a> : source.text}
               </span>
             </li>
           ))}
@@ -47,6 +49,7 @@ function SourcesPage() {
 
       <PageSection title={sources.rulesTitle}>
         <p>{sources.rulesIntro}</p>
+        <p>{messages.glossary.cpic}</p>
         <ul className="m-0 list-none space-y-4 p-0">
           {ruleSources.map((source) => (
             <li key={source.id} className="rounded-lg border border-border bg-surface p-4">
