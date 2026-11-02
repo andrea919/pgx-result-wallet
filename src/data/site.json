@@ -25,14 +25,14 @@
           "sourceLabel": "Vanderbilt news, 2021"
         },
         {
-          "stat": "About 30 percent fewer",
-          "text": "serious side effects in the PREPARE trial, for people whose test found a relevant gene result, when doctors used the result.",
+          "stat": "About 30 percent lower risk",
+          "text": "of side effects that mattered for care, in a large study called PREPARE. This was for people whose test found a gene result that applied to their medicine, when doctors used the result.",
           "sourceNumber": 14,
           "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
         },
         {
           "stat": "Fewer than half",
-          "text": "of people with cancer in a 2025 survey had heard of this kind of testing.",
+          "text": "of people who have or had cancer had heard of gene testing for medicines, in a survey reported in 2025.",
           "sourceNumber": 26,
           "sourceLabel": "ASCO Post, 2025 (American Cancer Society survey)"
         }
@@ -57,7 +57,7 @@
         {
           "icon": "document",
           "lead": "Shows its source.",
-          "text": "A CPIC guideline or FDA label, where in it, and the date it was checked."
+          "text": "Every gene-drug result names its source: a guideline for doctors (CPIC) or the medicine's FDA label, where in it, and the date it was checked."
         },
         {
           "icon": "person",
@@ -85,7 +85,7 @@
         "sourceLabel": "Vanderbilt news, 2021"
       },
       {
-        "text": "Testing helps. In the PREPARE trial, people whose test found a relevant gene result had about 30 percent fewer serious side effects when doctors used the result.",
+        "text": "Testing helps. In a large study called PREPARE, people whose test found a gene result that applied to their medicine had about 30 percent lower risk of side effects that mattered for care, when doctors used the result.",
         "sourceNumber": 14,
         "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
       }
