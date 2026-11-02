@@ -8,7 +8,9 @@ import genes from '../data/genes.json'
 import medicines from '../data/medicines.json'
 import messages from '../data/messages.json'
 import patients from '../data/patients.json'
+import researchSources from '../data/researchSources.json'
 import rules from '../data/rules.json'
+import site from '../data/site.json'
 import sources from '../data/sources.json'
 
 // ---------- Helpers ----------
@@ -41,6 +43,9 @@ const allText = [
   ...userFacingStrings(messages, 'messages'),
   ...userFacingStrings(patients, 'patients'),
   ...userFacingStrings(rules, 'rules'),
+  // The website pages and the research source list are read by visitors too.
+  ...userFacingStrings(site, 'site'),
+  ...userFacingStrings(researchSources, 'researchSources'),
 ]
 
 // ---------- Risk 1: the demo reads as medical advice ----------
@@ -73,6 +78,21 @@ describe('no treatment or dose advice', () => {
   test('no percent signs anywhere a patient reads', () => {
     const hits = allText.filter(({ text }) => text.includes('%')).map(({ path }) => path)
     expect(hits).toEqual([])
+  })
+})
+
+describe('website wording', () => {
+  test('never names the company we have no permission to name yet', () => {
+    // CLAUDE.md: no Admera Health name in the app until permission is confirmed.
+    const hits = allText.filter(({ text }) => /admera/i.test(text)).map(({ path }) => path)
+    expect(hits).toEqual([])
+  })
+
+  test('the home explainer title matches the number of CYP2D6 terms', () => {
+    // The title says "four speeds". The scale itself is read from genes.json.
+    const cyp2d6 = genes.find((g) => g.id === 'CYP2D6')
+    expect(cyp2d6?.terms).toHaveLength(4)
+    expect(site.home.explainer.title).toMatch(/four/i)
   })
 })
 
