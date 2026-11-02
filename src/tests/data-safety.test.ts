@@ -8,7 +8,9 @@ import genes from '../data/genes.json'
 import medicines from '../data/medicines.json'
 import messages from '../data/messages.json'
 import patients from '../data/patients.json'
+import researchSources from '../data/researchSources.json'
 import rules from '../data/rules.json'
+import site from '../data/site.json'
 import sources from '../data/sources.json'
 
 // ---------- Helpers ----------
@@ -41,6 +43,9 @@ const allText = [
   ...userFacingStrings(messages, 'messages'),
   ...userFacingStrings(patients, 'patients'),
   ...userFacingStrings(rules, 'rules'),
+  // The website pages and the research source list are read by visitors too.
+  ...userFacingStrings(site, 'site'),
+  ...userFacingStrings(researchSources, 'researchSources'),
 ]
 
 // ---------- Risk 1: the demo reads as medical advice ----------
@@ -73,6 +78,31 @@ describe('no treatment or dose advice', () => {
   test('no percent signs anywhere a patient reads', () => {
     const hits = allText.filter(({ text }) => text.includes('%')).map(({ path }) => path)
     expect(hits).toEqual([])
+  })
+})
+
+describe('website wording', () => {
+  test('never names the company we have no permission to name yet', () => {
+    // CLAUDE.md: no Admera Health name in the app until permission is confirmed.
+    const hits = allText.filter(({ text }) => /admera|pgxone|hygea/i.test(text)).map(({ path }) => path)
+    expect(hits).toEqual([])
+  })
+
+  test('the home explainer title does not promise a number of speeds', () => {
+    // The scale is built from the CYP2D6 terms in genes.json, so its length can change.
+    // The title says "many speeds" and must not name a count that could drift out of date.
+    const cyp2d6 = genes.find((g) => g.id === 'CYP2D6')
+    expect(cyp2d6?.terms.length).toBeGreaterThan(1)
+    expect(site.home.explainer.title).not.toMatch(/\d|\b(?:two|three|four|five|six)\b/i)
+  })
+
+  test('each "why it matters" finding has a figure, a sentence and a source', () => {
+    for (const item of site.home.why.items) {
+      expect(item.stat.trim().length).toBeGreaterThan(0)
+      expect(item.text.trim().length).toBeGreaterThan(0)
+      expect(item.sourceLabel.trim().length).toBeGreaterThan(0)
+      expect(Number.isInteger(item.sourceNumber)).toBe(true)
+    }
   })
 })
 
