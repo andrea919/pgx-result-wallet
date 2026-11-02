@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo · Choose a patient</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#1E5B45}a:hover{color:#153F31}
+a:focus-visible{outline:3px solid #1E5B45;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722; background: #F4F6F3; min-height: 100%">
+  <header style="background: #153F31; color: #FFFFFF">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+      <span style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; margin-right: auto">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+        PGx Result Wallet
+      </span>
+      <span style="background: rgba(255,255,255,0.14); border-radius: 999px; padding: 6px 16px; font-size: 16px">Demo with made-up data. Not medical advice.</span>
+      <a href="Main.dc.html" style="color: #FFFFFF; padding: 10px 0">Back to the website</a>
+    </div>
+  </header>
+
+  <main style="max-width: 960px; margin: 0 auto; padding: 64px 24px 80px">
+    <h1 style="margin: 0; font-size: 44px; line-height: 1.1; color: #153F31">Choose a made-up patient</h1>
+    <p style="margin: 14px 0 0; font-size: 19px; max-width: 38em">Each patient shows a different kind of result. Their gene results are already on file, so you can go straight to checking a medicine.</p>
+    <p style="margin: 22px 0 0; display: flex; gap: 10px; align-items: flex-start; background: #E7F0EB; border-radius: 10px; padding: 14px 18px; font-size: 16px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="7.5" r="0.6" fill="#1E5B45"></circle></svg>
+      Do not enter your real results. This demo uses made-up patients only.
+    </p>
+
+    <ul style="list-style: none; margin: 36px 0 0; padding: 0; background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 16px; overflow: hidden">
+      <sc-for list="{{patients}}" as="p" hint-placeholder-count="5">
+        <li style="border-bottom: 1px solid #DEE1DE">
+          <a href="PatientPage.dc.html" style="display: flex; align-items: center; gap: 20px; padding: 22px 28px; text-decoration: none; color: #1D2722">
+            <span style="flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px; background: #E7F0EB; color: #153F31; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center">{{p.letter}}</span>
+            <span style="flex: 1 1 auto; min-width: 0">
+              <span style="display: block; font-weight: 700; font-size: 21px">{{p.name}}</span>
+              <span style="display: block; color: #56635C">Shows: {{p.shows}}</span>
+            </span>
+            <span style="flex: 0 0 auto; text-align: right; font-size: 16px; color: #56635C; white-space: nowrap">{{p.count}}</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+          </a>
+        </li>
+      </sc-for>
+    </ul>
+    <p style="margin: 18px 0 0; font-size: 16px; color: #56635C">Your choice and the medicines you check stay in this browser tab only. Reloading the page clears them.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      patients: [
+        { letter: 'A', name: 'Demo Patient A', shows: 'A typical response, and why that does not mean safe', count: '6 of 6 gene results' },
+        { letter: 'B', name: 'Demo Patient B', shows: 'A result where a doctor may consider a different medicine, and cautions for codeine, tramadol and warfarin', count: '6 of 6 gene results' },
+        { letter: 'C', name: 'Demo Patient C', shows: 'A result where a medicine is converted too fast, and a DPYD result that is lower than usual', count: '6 of 6 gene results' },
+        { letter: 'D', name: 'Demo Patient D', shows: 'Several results where the sources say a medicine is not recommended', count: '6 of 6 gene results' },
+        { letter: 'E', name: 'Demo Patient E', shows: 'What happens when some results are missing', count: '4 of 6 gene results' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

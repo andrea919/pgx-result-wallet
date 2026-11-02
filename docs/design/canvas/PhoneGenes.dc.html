@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Gene results</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E5B45}a:hover{color:#153F31}
+</style>
+</helmet>
+<div style="width: 390px; height: 1500px; box-sizing: border-box; overflow: hidden; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: #1D2722; background: #F4F6F3">
+  <header style="background: #153F31; color: #FFFFFF; padding: 14px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+      <span style="font-weight: 700; font-size: 18px; margin-right: auto">PGx Result Wallet</span>
+      <a href="ChoosePatient.dc.html" style="color: #FFFFFF; font-size: 16px; padding: 10px 0">Change patient</a>
+    </div>
+    <p style="margin: 8px 0 0; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 4px 12px; font-size: 15px; text-align: center">Demo with made-up data. Not medical advice.</p>
+  </header>
+
+  <div style="padding: 18px 16px 0">
+    <p style="margin: 0; font-weight: 700; font-size: 22px; color: #153F31">Demo Patient E</p>
+    <p style="margin: 2px 0 0; font-size: 16px; color: #56635C">Shows what happens when some results are missing.</p>
+    <nav aria-label="Patient views" style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #E4E8E5; border-radius: 12px; padding: 4px">
+      <a href="PhoneCheck.dc.html" style="text-align: center; color: #1D2722; text-decoration: none; padding: 10px 0">Check a medicine</a>
+      <a href="PhoneGenes.dc.html" aria-current="page" style="text-align: center; background: #FFFFFF; color: #153F31; font-weight: 700; text-decoration: none; border-radius: 9px; padding: 10px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Gene results</a>
+    </nav>
+
+    <section style="margin-top: 16px; background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 14px; padding: 4px 16px 16px">
+      <p style="margin: 14px 0 0; color: #56635C; font-size: 16px">From the patient's test report, already on file. 4 of 6 genes have a result.</p>
+      <sc-for list="{{genes}}" as="g" hint-placeholder-count="6">
+        <div style="padding: 16px 0 14px; border-bottom: 1px solid #DEE1DE">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-size: 18px">{{g.name}}</h2>
+            <span style="{{g.resultStyle}}">{{g.result}}</span>
+          </div>
+          <div style="position: relative; margin-top: 12px">
+            <div style="{{g.lineStyle}}"></div>
+            <div style="{{g.gridStyle}}">
+              <sc-for list="{{g.points}}" as="pt" hint-placeholder-count="4">
+                <div style="text-align: center; min-width: 0">
+                  <div style="{{pt.dotStyle}}"></div>
+                  <div style="{{pt.labelStyle}}">{{pt.label}}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <p style="margin: 8px 0 0; font-size: 16px; color: #56635C">{{g.plain}}</p>
+        </div>
+      </sc-for>
+
+      <div style="margin-top: 18px; border: 2px dashed #A9B1AC; border-radius: 12px; padding: 16px">
+        <p style="margin: 0; font-weight: 700">Add a new test report</p>
+        <p style="margin: 2px 0 12px; color: #56635C; font-size: 16px">PDF or photo of a lab report.</p>
+        <button type="button" style="font: inherit; font-weight: 700; color: #1E5B45; background: #FFFFFF; border: 2px solid #1E5B45; border-radius: 10px; padding: 8px 18px; min-height: 44px">Upload a report</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // at = index of the patient's point, or -1 when there is no result (empty dashed scale).
+    const scale = (name, labels, at, result, plain) => {
+      const n = labels.length;
+      const inset = (50 / n).toFixed(2) + '%';
+      const missing = at < 0;
+      return { name, result, plain,
+        resultStyle: missing ? 'font-size: 16px; font-style: italic; color: #5F6670' : 'font-size: 16px; font-weight: 700',
+        lineStyle: 'position: absolute; top: 9px; height: 0; border-top: 2px ' + (missing ? 'dashed #A9B1AC' : 'solid #C9CFCB') + '; left: ' + inset + '; right: ' + inset,
+        gridStyle: 'position: relative; display: grid; grid-template-columns: repeat(' + n + ', minmax(0, 1fr))',
+        points: labels.map((l, i) => i === at
+          ? { label: l, dotStyle: 'width: 20px; height: 20px; margin: 0 auto; border-radius: 50%; background: #1E5B45; box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #1E5B45', labelStyle: 'margin-top: 8px; font-size: 14px; line-height: 1.25; font-weight: 700; color: #1D2722; hyphens: manual' }
+          : { label: l, dotStyle: 'width: 16px; height: 16px; margin: 2px auto 0; border-radius: 50%; background: #FFFFFF; box-sizing: border-box; border: 2px ' + (missing ? 'dashed #A9B1AC' : 'solid #8A938E'), labelStyle: 'margin-top: 10px; font-size: 14px; line-height: 1.25; color: #56635C; hyphens: manual' }) };
+    };
+    const I = 'Inter­mediate', U = 'Ultra­rapid';
+    return {
+      genes: [
+        scale('CYP2C19', ['Poor', I, 'Normal', 'Rapid', U], 2, 'Normal metabolizer', 'A typical ability to process certain medicines.'),
+        scale('CYP2D6', ['Poor', I, 'Normal', U], 2, 'Normal metabolizer', 'A typical ability to process certain medicines.'),
+        scale('CYP2C9', ['Poor', I, 'Normal'], 2, 'Normal metabolizer', 'A typical ability to process certain medicines.'),
+        scale('VKORC1', ['G/G', 'A/G', 'A/A'], -1, 'No result', 'No result was reported for this gene. A missing result is not good news.'),
+        scale('DPYD', ['Poor', I, 'Normal'], -1, 'No result', 'No result was reported for this gene. A missing result is not good news.'),
+        scale('HLA-B*57:01', ['Negative', 'Positive'], 0, 'Negative', 'The test did not find this gene version.')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

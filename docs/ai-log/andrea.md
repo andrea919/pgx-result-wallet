@@ -169,3 +169,18 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The lint fix stays a separate PR, as Chris planned.
   - All four root cleanups: README, tests in `src/tests/`, `CONTRIBUTING.md` in `.github/`, one tsconfig.
   - TypeScript and the React Compiler from the scaffold left as they are for now.
+
+### Nov 2, 2026 — Design the app's user interface on a design canvas
+
+- **Task:** design the screens for the website, the demo and the doctor summary, and put the design in the repo for Chris
+- **Prompt summary:** design the user interface for this app from what is in the repo, then commit the design to GitHub so my teammate can keep working on it with Claude
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas)
+- **Result:**
+  - Seven screens on a claude.ai design canvas: website home, choose a patient, patient page (clickable), two phone views, all six result card states, printed doctor summary.
+  - Canvas files copied to `docs/design/canvas/`, with a `README.md` that lists each screen, the choices that differ from the mockups and the open questions.
+  - Card text copied from `src/data/rules.json` and `src/data/messages.json`; nothing new written into `src/data/`.
+- **Checked:**
+  - Read `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.claude/rules/ui.md`, the mockups and the data files before designing.
+  - The three home page numbers match sources [12], [14] and [26] in `docs/research/sources.md`.
+  - Screens not yet tested at phone width in the real app, by keyboard, or in print preview (no app code yet). `safety-reviewer` not run: no change to `src/data/`.
+- **Kept or changed:** to fill in
