@@ -29,7 +29,7 @@ function ChoosePatientPage() {
             // hover or focus changes only its color. Nothing moves.
             <li
               key={patient.id}
-              className="flex flex-col gap-2 border-l-4 border-l-transparent px-4 py-4 hover:border-l-pine hover:bg-page-bg focus-within:border-l-pine focus-within:bg-page-bg md:grid md:grid-cols-[11rem_1fr_7rem_auto] md:items-center md:gap-6 md:px-6"
+              className="flex flex-col gap-2 border-l-4 border-l-transparent px-4 py-4 hover:border-l-pine hover:bg-page-bg focus-within:border-l-pine focus-within:bg-page-bg md:grid md:grid-cols-[11rem_1fr_10rem_auto] md:items-center md:gap-6 md:px-6"
             >
               <span className="text-lg font-bold">{patient.name}</span>
               <span className="text-ink-muted">{patient.shows}</span>

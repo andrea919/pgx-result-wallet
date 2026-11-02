@@ -80,9 +80,9 @@
   },
   "choosePatient": {
     "heading": "Choose a patient",
-    "intro": "Each patient is made up. Pick one and stay with them for the visit. Each one shows a different kind of result.",
+    "intro": "Each patient is made up. Pick one to see their gene results. Each one shows a different kind of result.",
     "listLabel": "Made-up patients",
-    "countTemplate": "{count} of {total} genes",
+    "countTemplate": "Results on file: {count} of {total} genes",
     "buttonTemplate": "Choose patient {letter}",
     "buttonLabelTemplate": "Choose patient {letter} ({name})"
   }
