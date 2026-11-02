@@ -1,12 +1,41 @@
-import messages from './data/messages.json'
+import { Route, Routes } from 'react-router'
+import DemoLayout from './components/DemoLayout.tsx'
+import ScrollToTop from './components/ScrollToTop.tsx'
+import SiteLayout from './components/SiteLayout.tsx'
+import ChoosePatientPage from './demo/ChoosePatientPage.tsx'
+import PatientPage from './demo/PatientPage.tsx'
+import AboutPage from './pages/AboutPage.tsx'
+import HomePage from './pages/HomePage.tsx'
+import IdeaPage from './pages/IdeaPage.tsx'
+import ResearchPage from './pages/ResearchPage.tsx'
+import RoadmapPage from './pages/RoadmapPage.tsx'
+import SourcesPage from './pages/SourcesPage.tsx'
 
-// Placeholder page until the pages and shared layout are added.
+// The list of all routes. Each page lives in its own file, so this file rarely changes.
 function App() {
   return (
-    <main className="mx-auto max-w-2xl p-6">
-      <h1 className="text-3xl font-bold text-pine-deep">PGx Result Wallet</h1>
-      <p className="mt-2 text-ink-muted">{messages.notices.websiteFooter}</p>
-    </main>
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* Website pages share the site header and footer. */}
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/research" element={<ResearchPage />} />
+          <Route path="/idea" element={<IdeaPage />} />
+          <Route path="/roadmap" element={<RoadmapPage />} />
+          <Route path="/sources" element={<SourcesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          {/* Any unknown path shows the home page. */}
+          <Route path="*" element={<HomePage />} />
+        </Route>
+
+        {/* Demo screens share the dark demo header. */}
+        <Route element={<DemoLayout />}>
+          <Route path="/demo" element={<ChoosePatientPage />} />
+          <Route path="/demo/patient/:patientId" element={<PatientPage />} />
+        </Route>
+      </Routes>
+    </>
   )
 }
 
