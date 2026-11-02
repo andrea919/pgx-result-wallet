@@ -57,3 +57,23 @@
     outline-offset: 2px;
   }
 }
+
+/* Plain defaults so pages stay simple: pine underlined links, bold pine-deep h1.
+   Tailwind classes on an element still win over these. */
+@layer base {
+  a {
+    color: var(--color-pine);
+    text-decoration: underline;
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-pine-deep);
+  }
+}
+
+/* Inside the dark demo header, pine would not show up, so use white there. */
+.on-dark :focus-visible {
+  outline-color: var(--color-surface);
+}

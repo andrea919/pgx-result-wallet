@@ -70,3 +70,66 @@ Oldest first.
   - Branch `fix/lint`, stacked on `test/data-safety-ci`
 - **Checked:** in a clean checkout, a plain `npm ci`, lint, build and tests (209) all pass. The lockfile diff removes only TypeScript 7's platform binaries.
 - **Kept or changed:** to fill in
+
+### 2026-11-02 — Clean up the lint branch
+
+- **Task:** fix the `fix/lint` branch
+- **Prompt summary:** fix the linting branch, and watch for Andrea's incoming PRs that may be hard to merge
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Found the lint fix was already on `main`: Andrea re-landed my three commits as #15, after #13 was merged into a branch that had already merged.
+  - Deleted the merged leftovers `fix/lint` and `test/data-safety-ci`, locally and on GitHub. Kept Andrea's `test/data-safety-tests` for Andrea to decide.
+- **Checked:** on `main`, `npm ci`, lint (exit code 0), 209 tests and the build all pass. Compared both branches with `main` file by file before deleting them.
+- **Kept or changed:** to fill in
+
+### 2026-11-02 — App shell: routing and layouts
+
+- **Task:** set up the app for roadmap Steps 3 and 4
+- **Prompt summary:** work on the next stage of the roadmap, using Sonnet subagents for the code
+- **Tool:** Claude Code. Claude Opus 5.5 planned and reviewed. Claude Sonnet 5.5 subagents wrote the code.
+- **Result:**
+  - React Router 7 with `HashRouter`, `SiteLayout` and `DemoLayout`, and a placeholder file for each page (branch `chore/app-shell`, PR #17)
+  - Andrea's #16 already added Tailwind, the font and the colors, so I dropped my own copy and stacked #17 on #16
+  - Changed the demo pill from the safety tint to see-through white, because `DESIGN.md` keeps the tint for the doctor box
+- **Checked:** read the diff, and lint, 209 tests and the build pass. The subagent checked 375 px width and that no request leaves the app.
+- **Kept or changed:** to fill in
+
+### 2026-11-02 — Website pages
+
+- **Task:** build the six website pages (Step 3)
+- **Prompt summary:** same session as above. A Sonnet subagent built the pages from `01-ui-design.md`, with all wording in `src/data/`.
+- **Tool:** Claude Code. Claude Sonnet 5.5 wrote the pages, and Claude Opus 5.5 wrote the brief and reviewed.
+- **Result:**
+  - Home, Research, The idea, Roadmap, Sources and About (branch `feat/website-pages`)
+  - All wording in `src/data/site.json`, and the research sources in `src/data/researchSources.json`
+  - Tests: the website text goes through the safety wording checks, and the sources list must match `docs/research/sources.md`
+  - Left out on purpose: the mockup's "42%" (not in the sources), "The FDA groups people into four types" (an open question), and the company name in sources 15 and 17 to 20
+- **Checked:** read `site.json` and the page code. The `safety-reviewer` agent ran. Lint, 215 tests and the build pass. All pages checked at 375 px.
+- **Kept or changed:** to fill in
+
+### 2026-11-02 — Choose a patient screen
+
+- **Task:** first demo screen (Step 4)
+- **Prompt summary:** same session as above. A Sonnet subagent built the screen from `01-ui-design.md` and mockup 2.2.
+- **Tool:** Claude Code. Claude Sonnet 5.5 wrote the screen, and Claude Opus 5.5 wrote the brief and reviewed.
+- **Result:**
+  - Five patient rows with the note, the gene count and a "Choose patient" button (branch `feat/choose-patient`)
+  - Wording in `messages.json` under `choosePatient`
+  - A tested gene count helper
+  - An exception in the design check for the pine row edge, which comes from mockup 2.2
+- **Checked:** read the diff. Lint, 215 tests and the build pass. Checked at 375 px and 1280 px. The `safety-reviewer` agent ran.
+- **Kept or changed:** to fill in
+
+### 2026-11-02 — Align the home page and Choose a patient to the design canvas
+
+- **Task:** make #19 and #20 follow Andrea's design canvas (#18)
+- **Prompt summary:** yes, align the home and choose-patient screens to the canvas
+- **Tool:** Claude Code. Two Claude Sonnet 5.5 subagents changed the screens, and Claude Opus 5.5 wrote the briefs, reviewed and fixed wording.
+- **Result:**
+  - Home has the canvas layout: the eyebrow, "One gene, many speeds", the "Normal" note, big-number findings, and "What every answer does" (`feat/website-pages`)
+  - Choose a patient has the canvas rows, with letter badges and the whole row as the link (`feat/choose-patient`). The design-check exception was removed, because the left edge is gone.
+  - The canvas wording was not copied (42 percent, "clinically relevant", "large European trial"), because the data files win
+- **Checked:**
+  - A second `safety-reviewer` run found four inaccurate statements, all fixed: "serious" side effects [14], the survey year and who was surveyed [26], "every answer shows its source", and a memory note about reloads that wasn't true.
+  - Lint, tests and the build pass on both branches. Home checked in the browser.
+- **Kept or changed:** to fill in
