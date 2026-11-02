@@ -7,7 +7,10 @@ The screens of the app, made on a Claude design canvas. This folder is a copy of
 ## What is here
 
 - `canvas.json`: the index. It lists every screen (artboard), its size and where it sits on the canvas.
-- `Main.dc.html`: website home page.
+- `Main.dc.html`: website home page. Its menu links to the Roadmap, Sources and About pages.
+- `Roadmap.dc.html`: website, the six steps on a timeline (Oct 14 to Dec 22), one card per step, ground rules and "Not this term". From `docs/roadmap.md`.
+- `Sources.dc.html`: website, rule sources first (one horizontal row each, with the date opened), then the 39 research sources, then the secondary sources. Company names withheld in sources 15, 17, 18, 19 and 20, with their links removed.
+- `About.dc.html`: website, who built it (Andrea and Chris, Monmouth University, CS 492A Senior Project), what it is not, and privacy.
 - `ChoosePatient.dc.html`: demo, choose one of the five made-up patients.
 - `PatientPage.dc.html`: demo, patient page for Demo Patient B. Clickable on the canvas: the seven medicine chips and the search box change the result card, and "Checked so far" fills up.
 - `PhoneCheck.dc.html`: phone width, "Check a medicine" view.

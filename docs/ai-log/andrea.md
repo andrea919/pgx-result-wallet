@@ -184,3 +184,19 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The three home page numbers match sources [12], [14] and [26] in `docs/research/sources.md`.
   - Screens not yet tested at phone width in the real app, by keyboard, or in print preview (no app code yet). `safety-reviewer` not run: no change to `src/data/`.
 - **Kept or changed:** kept all of it: the seven screens and every change from the mockups listed in `docs/design/canvas/README.md`.
+
+### Nov 2, 2026 — Add the Roadmap, Sources and About pages to the design canvas
+
+- **Task:** design the three website pages still missing from the canvas
+- **Prompt summary:** we are still missing the roadmap, sources and about pages to complete the website; add them to the canvas so I can review before commit
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas)
+- **Result:**
+  - `docs/design/canvas/Roadmap.dc.html`, `Sources.dc.html` and `About.dc.html`, plus menu links on `Main.dc.html` and the new screens in `canvas.json` and the canvas `README.md`.
+  - Text taken from `docs/roadmap.md`, `docs/research/sources.md`, `src/data/sources.json` and Chris's `src/data/site.json` (branch `feat/website-pages`), so the design matches the code.
+- **Checked:**
+  - Company name withheld in sources 15, 17, 18, 19 and 20, links removed.
+  - Reviewed on the canvas by Andrea before commit. Not yet checked at phone width or by keyboard in the real app.
+- **Kept or changed:**
+  - Changed the rule source cards on the Sources page to one horizontal row each.
+  - Named the team on the About page: Andrea and Chris, Monmouth University, CS 492A Senior Project.
+  - Kept the rest.
