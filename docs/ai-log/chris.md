@@ -119,3 +119,17 @@ Oldest first.
   - An exception in the design check for the pine row edge, which comes from mockup 2.2
 - **Checked:** read the diff. Lint, 215 tests and the build pass. Checked at 375 px and 1280 px. The `safety-reviewer` agent ran.
 - **Kept or changed:** to fill in
+
+### 2026-11-02 — Align the home page and Choose a patient to the design canvas
+
+- **Task:** make #19 and #20 follow Andrea's design canvas (#18)
+- **Prompt summary:** yes, align the home and choose-patient screens to the canvas
+- **Tool:** Claude Code. Two Claude Sonnet 5.5 subagents changed the screens, and Claude Opus 5.5 wrote the briefs, reviewed and fixed wording.
+- **Result:**
+  - Home has the canvas layout: the eyebrow, "One gene, many speeds", the "Normal" note, big-number findings, and "What every answer does" (`feat/website-pages`)
+  - Choose a patient has the canvas rows, with letter badges and the whole row as the link (`feat/choose-patient`). The design-check exception was removed, because the left edge is gone.
+  - The canvas wording was not copied (42 percent, "clinically relevant", "large European trial"), because the data files win
+- **Checked:**
+  - A second `safety-reviewer` run found four inaccurate statements, all fixed: "serious" side effects [14], the survey year and who was surveyed [26], "every answer shows its source", and a memory note about reloads that wasn't true.
+  - Lint, tests and the build pass on both branches. Home checked in the browser.
+- **Kept or changed:** to fill in
