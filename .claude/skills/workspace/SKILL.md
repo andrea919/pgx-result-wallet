@@ -74,6 +74,8 @@ Read a linked file in full only when the task edits it or needs its exact wordin
 - One purpose per commit. Start the message with a verb.
 - No AI attribution: no "Co-Authored-By" trailers and no "Generated with" lines.
 - Don't commit or push unless asked. Everything reaches `main` through a reviewed pull request.
+- **Wait for CI before merging.** Merge only when every check on the pull request (Tests, Build, Lint) has finished and passed. Pending is not passing: wait for the run to end (`gh pr checks <n> --watch`), then merge. If a check fails, fix it first. Changing a pull request's base starts a new CI run, so wait again.
+- **Stacked pull requests:** before merging the lower one, change the base of each pull request above it to `main` (`gh pr edit <n> --base main`). Deleting a merged base branch closes the pull requests stacked on it. GitHub does not move them to `main` (seen with #19 and #20, Nov 2, 2026).
 
 ## Before you finish
 
