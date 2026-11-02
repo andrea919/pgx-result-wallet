@@ -11,6 +11,8 @@
     "ignoreFiles": [
       "src/data/**",
       "docs/**"
-    ]
+    ],
+    "ignoreRules": [],
+    "ignoreValues": []
   }
 }

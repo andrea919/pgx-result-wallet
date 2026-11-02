@@ -77,5 +77,14 @@
     "genesHeading": "Gene results",
     "medicinesHeading": "Medicines checked",
     "footnote": "Gene results are one factor among many. Other medicines and health conditions also matter. A result of \"typical response expected\" does not mean a medicine is safe for the patient. Please review these results with the patient before any change to a medicine. A gene with no result is listed as \"no result\", so the doctor can see what was not tested."
+  },
+  "choosePatient": {
+    "heading": "Choose a made-up patient",
+    "intro": "Each patient shows a different kind of result. Their gene results are already on file, so you can go straight to checking a medicine.",
+    "listLabel": "Made-up patients",
+    "chooseLabel": "Choose",
+    "showsLabel": "Shows:",
+    "countTemplate": "Results for {count} of {total} genes",
+    "memoryNote": "This demo saves nothing and sends nothing."
   }
 }
