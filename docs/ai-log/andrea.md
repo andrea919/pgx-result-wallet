@@ -183,4 +183,4 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Read `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.claude/rules/ui.md`, the mockups and the data files before designing.
   - The three home page numbers match sources [12], [14] and [26] in `docs/research/sources.md`.
   - Screens not yet tested at phone width in the real app, by keyboard, or in print preview (no app code yet). `safety-reviewer` not run: no change to `src/data/`.
-- **Kept or changed:** to fill in
+- **Kept or changed:** kept all of it: the seven screens and every change from the mockups listed in `docs/design/canvas/README.md`.
