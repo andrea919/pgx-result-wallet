@@ -163,6 +163,8 @@ Fields:
 - `showNotSafeLine`: `true` exactly when `resultType` is `typical`. The line is `notSafe` in `messages.json`. This is the only place the flag lives for rules. The "not in this demo" state has its own `showNotSafeLine` in `messages.json`. `notSafe` has no list of states. A planned test checks that the two agree with the result types.
 - `doctorPointerId`: the fixed doctor box, `doctorPointer` in `messages.json`.
 - `sources`: at least one entry. The first entry is the main basis. Each entry has the source id, where in the source (table, section or figure), and the date the source was opened.
+  - `where` is for reviewers. It can carry notes in brackets that quote the source, including its dose wording, so the card never shows it.
+  - `cardWhere` is what the card shows: the same place in the source, with the notes removed (for example "Section 2.3, Table 1"). A test checks that it has no brackets and no dose words. Added Nov 4, 2026, after the safety review of the result card.
 - `todo`: a `TODO: verify` note, or `null`.
 
 ### How the result type is chosen
