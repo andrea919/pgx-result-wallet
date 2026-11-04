@@ -93,8 +93,27 @@
     "genesIntro": "From the patient's test report, already on file.",
     "noResultLabel": "No result",
     "noResultPlain": "No result was reported for this gene. A missing result is not good news.",
-    "medicineCheckComing": "The medicine check is the next step of the build.",
     "notFound": "Patient not found.",
     "backToList": "Back to the patient list"
+  },
+  "medicineCheck": {
+    "heading": "Check a medicine",
+    "intro": "See how a medicine relates to this patient's gene results.",
+    "searchLabel": "Medicine name",
+    "searchPlaceholder": "For example: warfarin or Plavix",
+    "checkButton": "Check",
+    "suggestionsLabel": "In this demo:",
+    "forPatient": "For {patient}",
+    "basedOnLabel": "Based on",
+    "basedOnJoin": "and",
+    "glossaryHeading": "Words on this card",
+    "glossaryNames": {
+      "metabolizer": "Metabolizer",
+      "opioid": "Opioid",
+      "enzyme": "Enzyme",
+      "variant": "Variant",
+      "dpdDeficiency": "DPD deficiency",
+      "cpic": "CPIC"
+    }
   }
 }
