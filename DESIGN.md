@@ -14,6 +14,9 @@ colors:
   ink: "#1D2722"
   ink-muted: "#56635C"
   border: "#DEE1DE"
+  scale-line: "#C9CFCB"
+  scale-point: "#8A938E"
+  dashed-border: "#A9B1AC"
 typography:
   body:
     fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
@@ -75,6 +78,7 @@ Each result type has exactly one color, used for its badge and its card edge:
 
 - Page background `page-bg`, cards and the website header on `surface`, text in `ink`, secondary text in `ink-muted`, hairlines in `border`.
 - `safety-tint` is reserved for the box that points to the doctor.
+- Proposed Nov 4, 2026 (needs the team's OK), taken from the design canvas: `scale-line` for the gene scale's line, `scale-point` for the empty points (about 3.2:1 on white), and `dashed-border` for the upload panel's outline. The line and the panel outline are decoration only. A missing result's dashed scale uses `no-data-gray` instead, so it stays easy to see.
 
 ### Named Rules
 
