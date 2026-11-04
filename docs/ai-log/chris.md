@@ -161,3 +161,20 @@ Oldest first.
   - Left for the team: the VKORC1 wording about warfarin amounts, whether to show each gene's `plain` text, and the "did not read your file" wording.
   - Tests (229), build and lint pass. Patient B checked at 1440 px. Patients A and E checked at 375 px. Keyboard focus checked. The upload was tested with a simulated file, not the real file picker.
 - **Kept or changed:** to fill in
+
+### 2026-11-04 — Short source locators for the result card
+
+- **Task:** stop the result card from showing reviewer notes with prescriber dose wording
+- **Prompt summary:** the safety review of the medicine check found that the card showed each rule's `where` text. I chose a separate data pull request over showing only the source title and date.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change and opened the CPIC warfarin and clopidogrel guidelines and the Jantoven label.
+- **Result:**
+  - A short `cardWhere` for each of the 40 rule sources in `src/data/rules.json`: the same place in the source with the notes removed. No result type, explanation or verified flag changed.
+  - A test in `src/tests/data-safety.test.ts`: every `cardWhere` exists and has no brackets, no dose words and no genotype codes. The test now also scans the source titles shown on the card.
+  - `docs/design/02-data-design.md` explains `where` and `cardWhere`.
+  - After the review: kept "footnote e" in the warfarin poor-metabolizer locator, and added a `TODO: verify` to the warfarin rule for CYP2C9 normal with VKORC1 A/A, because the CPIC text it cites is about CYP2C9 poor metabolism.
+- **Checked:**
+  - A word diff shows the first commit only adds the 40 `cardWhere` fields.
+  - The review found nothing blocking. It did not open the other CPIC guidelines or the other labels.
+  - Tests and lint pass.
+  - All rules stay unverified until Andrea checks them against the sources.
+- **Kept or changed:** to fill in
