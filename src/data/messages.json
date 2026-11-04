@@ -64,7 +64,8 @@
     "panelHint": "PDF or photo of a lab report.",
     "button": "Upload a report",
     "receivedTitle": "Report received",
-    "receivedNote": "This demo did not read your file. It was not opened, sent or saved, and the results on this page did not change."
+    "receivedNote": "This demo did not read your file. It was not opened, sent or saved, and the results on this page did not change.",
+    "fileLabel": "File:"
   },
   "sourceLine": {
     "sourceLabel": "Source:",
@@ -86,5 +87,14 @@
     "showsLabel": "Shows:",
     "countTemplate": "Results for {count} of {total} genes",
     "memoryNote": "This demo saves nothing and sends nothing."
+  },
+  "patientPage": {
+    "genesHeading": "Gene results",
+    "genesIntro": "From the patient's test report, already on file.",
+    "noResultLabel": "No result",
+    "noResultPlain": "No result was reported for this gene. A missing result is not good news.",
+    "medicineCheckComing": "The medicine check is the next step of the build.",
+    "notFound": "Patient not found.",
+    "backToList": "Back to the patient list"
   }
 }

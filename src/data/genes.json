@@ -8,11 +8,11 @@
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 1 (assignment of predicted CYP2C19 phenotype)" }
     ],
     "terms": [
-      { "id": "poor-metabolizer", "label": "Poor metabolizer", "order": 1, "plain": "Little or no ability to process certain medicines." },
-      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "order": 2, "plain": "Less ability than usual to process certain medicines." },
-      { "id": "normal-metabolizer", "label": "Normal metabolizer", "order": 3, "plain": "A typical ability to process certain medicines." },
-      { "id": "rapid-metabolizer", "label": "Rapid metabolizer", "order": 4, "plain": "A faster than typical ability to process certain medicines." },
-      { "id": "ultrarapid-metabolizer", "label": "Ultrarapid metabolizer", "order": 5, "plain": "A much faster than typical ability to process certain medicines." }
+      { "id": "poor-metabolizer", "label": "Poor metabolizer", "short": "Poor", "order": 1, "plain": "Little or no ability to process certain medicines." },
+      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "short": "Inter\u00ADmediate", "order": 2, "plain": "Less ability than usual to process certain medicines." },
+      { "id": "normal-metabolizer", "label": "Normal metabolizer", "short": "Normal", "order": 3, "plain": "A typical ability to process certain medicines." },
+      { "id": "rapid-metabolizer", "label": "Rapid metabolizer", "short": "Rapid", "order": 4, "plain": "A faster than typical ability to process certain medicines." },
+      { "id": "ultrarapid-metabolizer", "label": "Ultrarapid metabolizer", "short": "Ultra\u00ADrapid", "order": 5, "plain": "A much faster than typical ability to process certain medicines." }
     ],
     "todo": "TODO: verify. Table 1 also lists \"likely intermediate\", \"likely poor\" and \"indeterminate\". They are left out on purpose (see docs/design/02-data-design.md, open questions)."
   },
@@ -25,10 +25,10 @@
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine) and Table 3 (tramadol): phenotype column" }
     ],
     "terms": [
-      { "id": "poor-metabolizer", "label": "Poor metabolizer", "order": 1, "plain": "Little or no ability to process certain medicines." },
-      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "order": 2, "plain": "Less ability than usual to process certain medicines." },
-      { "id": "normal-metabolizer", "label": "Normal metabolizer", "order": 3, "plain": "A typical ability to process certain medicines." },
-      { "id": "ultrarapid-metabolizer", "label": "Ultrarapid metabolizer", "order": 4, "plain": "A much faster than typical ability to process certain medicines." }
+      { "id": "poor-metabolizer", "label": "Poor metabolizer", "short": "Poor", "order": 1, "plain": "Little or no ability to process certain medicines." },
+      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "short": "Inter\u00ADmediate", "order": 2, "plain": "Less ability than usual to process certain medicines." },
+      { "id": "normal-metabolizer", "label": "Normal metabolizer", "short": "Normal", "order": 3, "plain": "A typical ability to process certain medicines." },
+      { "id": "ultrarapid-metabolizer", "label": "Ultrarapid metabolizer", "short": "Ultra\u00ADrapid", "order": 4, "plain": "A much faster than typical ability to process certain medicines." }
     ],
     "todo": "TODO: verify. The tables also list \"indeterminate\". It is left out on purpose."
   },
@@ -41,9 +41,9 @@
       { "sourceId": "cpic-database-gene-results", "where": "gene_result list for CYP2C9: Normal, Intermediate and Poor Metabolizer" }
     ],
     "terms": [
-      { "id": "poor-metabolizer", "label": "Poor metabolizer", "order": 1, "plain": "Little or no ability to process certain medicines." },
-      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "order": 2, "plain": "Less ability than usual to process certain medicines." },
-      { "id": "normal-metabolizer", "label": "Normal metabolizer", "order": 3, "plain": "A typical ability to process certain medicines." }
+      { "id": "poor-metabolizer", "label": "Poor metabolizer", "short": "Poor", "order": 1, "plain": "Little or no ability to process certain medicines." },
+      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "short": "Inter\u00ADmediate", "order": 2, "plain": "Less ability than usual to process certain medicines." },
+      { "id": "normal-metabolizer", "label": "Normal metabolizer", "short": "Normal", "order": 3, "plain": "A typical ability to process certain medicines." }
     ],
     "todo": "TODO: verify these terms against a CPIC guideline table. The 2017 warfarin guideline writes CYP2C9 results as genotypes. The CPIC database maps *1/*1 to normal, *1/*2, *1/*3 and *2/*2 to intermediate, and *2/*3 and *3/*3 to poor. CYP2C9 has no ultrarapid term in the CPIC database."
   },
@@ -57,9 +57,9 @@
       { "sourceId": "cpic-warfarin-2017", "where": "Section \"VKORC1 and warfarin\" (G/G, one or two -1639A) and the text under \"Non-African ancestry recommendation\" (A/A called increased sensitivity)" }
     ],
     "terms": [
-      { "id": "gg", "label": "G/G", "order": 1, "plain": "Neither copy has the A letter." },
-      { "id": "ag", "label": "A/G", "order": 2, "plain": "One copy has the A letter. The guideline links this to needing lower amounts of warfarin than G/G." },
-      { "id": "aa", "label": "A/A", "order": 3, "plain": "Both copies have the A letter. The guideline calls this increased sensitivity to warfarin." }
+      { "id": "gg", "label": "G/G", "short": "G/G", "order": 1, "plain": "Neither copy has the A letter." },
+      { "id": "ag", "label": "A/G", "short": "A/G", "order": 2, "plain": "One copy has the A letter. The guideline links this to needing lower amounts of warfarin than G/G." },
+      { "id": "aa", "label": "A/A", "short": "A/A", "order": 3, "plain": "Both copies have the A letter. The guideline calls this increased sensitivity to warfarin." }
     ],
     "todo": "TODO: verify the notation with the team. The FDA label writes GG, AG, AA for the -1639G>A spot (rs9923231). CPIC writes A/G and A/A. This file uses the CPIC style. The scale is not a speed scale. CPIC's Figure 2 footnote e mentions A/G only together with CYP2C9 poor metabolism, so the term texts rely on the \"VKORC1 and warfarin\" section."
   },
@@ -72,9 +72,9 @@
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2: DPYD normal, intermediate and poor metabolizer" }
     ],
     "terms": [
-      { "id": "poor-metabolizer", "label": "Poor metabolizer", "order": 1, "plain": "Little or no DPD enzyme activity." },
-      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "order": 2, "plain": "Lower than usual DPD enzyme activity." },
-      { "id": "normal-metabolizer", "label": "Normal metabolizer", "order": 3, "plain": "A typical amount of DPD enzyme activity." }
+      { "id": "poor-metabolizer", "label": "Poor metabolizer", "short": "Poor", "order": 1, "plain": "Little or no DPD enzyme activity." },
+      { "id": "intermediate-metabolizer", "label": "Intermediate metabolizer", "short": "Inter\u00ADmediate", "order": 2, "plain": "Lower than usual DPD enzyme activity." },
+      { "id": "normal-metabolizer", "label": "Normal metabolizer", "short": "Normal", "order": 3, "plain": "A typical amount of DPD enzyme activity." }
     ],
     "todo": "TODO: verify against any newer CPIC DPYD update (see sources.json, cpic-dpyd-2017)."
   },
@@ -88,8 +88,8 @@
       { "sourceId": "fda-ziagen-2023", "where": "Boxed Warning and section 5.1: patients who carry the HLA-B*5701 allele" }
     ],
     "terms": [
-      { "id": "negative", "label": "Negative", "order": 1, "plain": "The test did not find this gene version." },
-      { "id": "positive", "label": "Positive", "order": 2, "plain": "The test found this gene version." }
+      { "id": "negative", "label": "Negative", "short": "Negative", "order": 1, "plain": "The test did not find this gene version." },
+      { "id": "positive", "label": "Positive", "short": "Positive", "order": 2, "plain": "The test found this gene version." }
     ],
     "todo": null
   }
