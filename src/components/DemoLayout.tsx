@@ -15,7 +15,7 @@ function DemoLayout() {
     // "on-dark" makes the focus outline white inside the dark header (see index.css).
     <div className="flex min-h-screen flex-col">
       <header className="on-dark bg-pine-deep text-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
           <span className="text-xl font-bold">PGx Result Wallet</span>
           {/* A see-through white pill, as in the mockup. The safety tint is kept for the doctor box only (DESIGN.md). */}
           <span className="rounded-full bg-white/15 px-3 py-1 text-surface">{messages.notices.demoHeader}</span>
@@ -25,12 +25,12 @@ function DemoLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
         <Outlet />
       </main>
 
       <footer className="border-t border-border bg-surface">
-        <p className="mx-auto m-0 max-w-5xl px-4 py-4 text-ink-muted">{messages.notices.studentPrototype}</p>
+        <p className="mx-auto m-0 max-w-7xl px-4 py-4 text-ink-muted">{messages.notices.studentPrototype}</p>
       </footer>
     </div>
   )
