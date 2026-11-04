@@ -142,3 +142,22 @@ Oldest first.
 - **Result:** two rules in `.claude/skills/workspace/SKILL.md` (Git section). Wait until every check has finished and passed before merging. Before merging a stacked PR, point the PRs above it at `main`, because deleting the base branch closed #19 and #20 today.
 - **Checked:** read the diff. Docs only, so there's nothing to test.
 - **Kept or changed:** to fill in
+
+### 2026-11-04 — Gene results and simulated upload on the patient page
+
+- **Task:** the next part of Step 4: the patient page's gene results and the simulated upload
+- **Prompt summary:** continue with the next roadmap phase. Claude proposed a plan, and I said "Yes, build it".
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change twice.
+- **Result:**
+  - Six gene scales with the patient's point in pine. A missing result shows a dashed, empty scale, "No result" and "A missing result is not good news" (`src/demo/GeneScaleView.tsx`, `src/demo/geneScale.ts`).
+  - Upload panel: "Report received", the file name and the honest note. Only the file name is used, and it clears when the patient changes (`src/demo/UploadPanel.tsx`).
+  - Doctor box under the gene results, and a "do not enter your real results" line in the upload panel (`src/demo/PatientPage.tsx`)
+  - New wording in `messages.json` (`patientPage`, `upload.fileLabel`), and a short scale label for each term in `genes.json`, with soft hyphens so "Intermediate" and "Ultrarapid" fit at phone width
+  - Three proposed neutral colors in `src/index.css` and `DESIGN.md`. They need the team's OK.
+  - The demo content area is wider (`DemoLayout.tsx`), so two columns fit
+  - Tests in `src/tests/gene-scale.test.ts`
+- **Checked:**
+  - The first safety review found one blocking issue: no pointer to the doctor on the gene panel. It also found eight smaller issues. The blocking one and seven others were fixed. The second review found nothing blocking.
+  - Left for the team: the VKORC1 wording about warfarin amounts, whether to show each gene's `plain` text, and the "did not read your file" wording.
+  - Tests (229), build and lint pass. Patient B checked at 1440 px. Patients A and E checked at 375 px. Keyboard focus checked. The upload was tested with a simulated file, not the real file picker.
+- **Kept or changed:** to fill in
