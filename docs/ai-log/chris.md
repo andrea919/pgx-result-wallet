@@ -178,3 +178,30 @@ Oldest first.
   - Tests and lint pass.
   - All rules stay unverified until Andrea checks them against the sources.
 - **Kept or changed:** to fill in
+
+### 2026-11-04 — Medicine check and result card
+
+- **Task:** the next part of Step 4: search a medicine and see its result card on the patient page
+- **Prompt summary:** keep working on Step 4 (Step 3 is on hold, because there's no domain yet). Claude proposed a plan, and I said "Yes, build it".
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change twice.
+- **Result:**
+  - Search by name or other name (Plavix, Jantoven…), with no guessing, plus the seven medicine chips (`src/demo/MedicineCheck.tsx`)
+  - Lookup logic: no data, then exactly one rule, else the fail-safe card. Also a tested helper for the not-safe line (`src/demo/checkMedicine.ts`, `src/tests/check-medicine.test.ts`).
+  - One result card for all six states, in the order of `01-ui-design.md`: badge, medicine, "Based on", explanation, not-safe line, doctor box, "Words on this card", source line, draft notice (`src/demo/ResultCard.tsx`)
+  - The doctor box is now a shared component (`src/demo/DoctorBox.tsx`)
+  - On a phone, the check comes before the gene results
+  - New wording in `messages.json` (`medicineCheck`)
+  - A design-check exception for the card's colored left edge, which DESIGN.md requires (`.impeccable/config.json`)
+- **Checked:**
+  - The first review found one blocking issue: the card showed reviewer notes with prescriber dose wording. It was fixed by a separate data pull request (short locators). The review's other findings fixed here: card order, focus after a pick, long text, a not-safe-line helper, and more tests. The second review found nothing blocking.
+  - Tests (271), build and lint pass.
+  - In the browser at 1440 px and 375 px:
+    - Patient B: clopidogrel (relevant), warfarin (caution, two genes), and "aspirin" (not in this demo)
+    - Patient E: warfarin (no data) and abacavir (typical)
+    - Focus after a pick, and a 60-character word at 375 px
+  - The fail-safe card can't be reached by any demo patient. Its double edge was checked with computed styles.
+  - Left for the team:
+    - "this patient" and "you" mixed on one card
+    - medicine names capitalized mid-sentence
+    - recording the draft notice and phone layout decisions in the design docs
+- **Kept or changed:** to fill in
