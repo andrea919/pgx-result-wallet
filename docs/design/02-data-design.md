@@ -1,6 +1,6 @@
 # 2. Data Design
 
-*Status: planned design, written Oct 27, 2026. The data files in `src/data/` exist as drafts and match this section. No app code reads them yet. Bracketed numbers match `docs/research/sources.md`. The primary sources the rules cite are not in that list yet. They are named by their id in `src/data/sources.json` (see "Sources" and the open questions).*
+*Status: planned design, written Oct 27, 2026. The data files in `src/data/` exist as drafts and match this section. The demo screens read them (updated Nov 4, 2026). Bracketed numbers match `docs/research/sources.md`. The primary sources the rules cite are not in that list yet. They are named by their id in `src/data/sources.json` (see "Sources" and the open questions).*
 
 ## Why there is no database
 
@@ -137,8 +137,8 @@ Shape (the codeine ultrarapid rule, as it is in the file):
   "showNotSafeLine": false,
   "doctorPointerId": "doctor-pointer",
   "sources": [
-    { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
-    { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "openedOn": "2026-10-27" }
+    { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "cardWhere": "Table 2, CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
+    { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "cardWhere": "Section 5.6", "openedOn": "2026-10-27" }
   ],
   "verified": false,
   "verifiedBy": null,
@@ -164,7 +164,7 @@ Fields:
 - `doctorPointerId`: the fixed doctor box, `doctorPointer` in `messages.json`.
 - `sources`: at least one entry. The first entry is the main basis. Each entry has the source id, where in the source (table, section or figure), and the date the source was opened.
   - `where` is for reviewers. It can carry notes in brackets that quote the source, including its dose wording, so the card never shows it.
-  - `cardWhere` is what the card shows: the same place in the source, with the notes removed (for example "Section 2.3, Table 1"). A test checks that it has no brackets and no dose words. Added Nov 4, 2026, after the safety review of the result card.
+  - `cardWhere` is what the card shows: the same place in the source, with the notes removed (for example "Section 2.3, Table 1"). A test checks that it has no brackets, no dose words and no genotype codes such as *1/*3. Added Nov 4, 2026, after the safety review of the result card.
 - `todo`: a `TODO: verify` note, or `null`.
 
 ### How the result type is chosen

@@ -315,7 +315,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": null
+    "todo": "TODO: verify with the team (safety review, Nov 4, 2026). The CPIC text cited here names VKORC1 A/A only together with CYP2C9 poor metabolism. It supports calling A/A increased sensitivity, but its advice is not about CYP2C9 normal with A/A. The card shows this place with no word about ancestry, and the demo records none. Decide whether to keep this citation, and how, together with the ancestry question in docs/design/02-data-design.md."
   },
   {
     "id": "warfarin-caution-cyp2c9-intermediate",
@@ -354,7 +354,7 @@
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "cpic-warfarin-2017", "where": "Text under \"Non-African ancestry recommendation\" (CYP2C9 poor metabolism, alone or with VKORC1 A/A); Figure 2 footnote e", "cardWhere": "Text under \"Non-African ancestry recommendation\", and Figure 2", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-warfarin-2017", "where": "Text under \"Non-African ancestry recommendation\" (CYP2C9 poor metabolism, alone or with VKORC1 A/A); Figure 2 footnote e", "cardWhere": "Text under \"Non-African ancestry recommendation\", and Figure 2, footnote e", "openedOn": "2026-10-27" },
       { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (CYP2C9 *2/*3 and *3/*3 with each VKORC1 row)", "cardWhere": "Section 2.3, Table 1", "openedOn": "2026-10-27" }
     ],
     "verified": false,

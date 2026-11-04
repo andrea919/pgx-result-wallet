@@ -164,7 +164,7 @@ describe('every rule has a primary source', () => {
       for (const cited of rule.sources) {
         expect(cited.cardWhere.trim().length, cited.sourceId).toBeGreaterThan(0)
         // "\*\d+\/\*" catches genotype codes such as "*1/*3", but not the gene name "HLA-B*57:01".
-        expect(cited.cardWhere, cited.sourceId).not.toMatch(/dose|dosing|\(|\*\d+\/\*/i)
+        expect(cited.cardWhere, cited.sourceId).not.toMatch(/dose|dosing|[()[\]]|\*\d+\/\*/i)
       }
     })
 
