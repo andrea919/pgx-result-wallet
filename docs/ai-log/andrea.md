@@ -200,3 +200,24 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Changed the rule source cards on the Sources page to one horizontal row each.
   - Named the team on the About page: Andrea and Chris, Monmouth University, CS 492A Senior Project.
   - Kept the rest.
+
+### Nov 9, 2026 — Design and build the doctor summary
+
+- **Task:** design the doctor summary on the canvas, then build it in the demo (this week's roadmap step)
+- **Prompt summary:** design the doctor summary and add it to the design canvas before building it; interview me if anything is unclear; then implement it
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas)
+- **Result:**
+  - Canvas: a new "Doctor summary" row with the preview page, the printed page (Demo Patient B), the fullest case (Demo Patient E, 8 medicines) and the print button states with a phone view.
+  - App: "Checked so far" bar with the print button (`src/demo/CheckedBar.tsx`), the checked list kept in memory across demo pages (`CheckedProvider.tsx`, `checkedContext.ts`), the preview page at `#/demo/patient/<id>/summary` (`SummaryPage.tsx`) and the printed page (`SummarySheet.tsx`), with the row logic in `summary.ts` and tests in `src/tests/summary.test.ts`.
+  - Shared wording helpers moved to `describe.ts` and the result icons to `LookIcon.tsx`, used by the card and the summary.
+  - New summary wording in `src/data/messages.json`. Design notes in `docs/design/01-ui-design.md`.
+- **Checked:**
+  - Tests (283), lint and build pass.
+  - Walked through Demo Patient E in the browser: empty state, all seven medicines plus one not in the demo, preview page, back to the patient page with the list kept, phone width with no sideways scroll, no console errors.
+  - Measured the printed page at letter width: four medicines fit one page (Demo Patient B, 918 of 960 px); the eight-medicine case needs two.
+  - `safety-reviewer` run. Fixed: the notice is back at the top of the page as one bold line; the "Checked so far" bar shows each short text and the not-safe line; the summary's not-safe line says "this patient"; source lines show the year or revision; more tests. Left for the team: dose-direction wording in some `summaryText` ("lower amounts", "lower group", "usual dose") and "Your" in the warfarin `summaryText`.
+  - Not yet checked on a real printer or in each browser's print preview.
+- **Kept or changed:**
+  - Chose: preview page before printing; "not in this demo" and "can't be shown" checks go into the summary; disabled button with a hint when nothing is checked; compact layout.
+  - Changed: replaced the large warning box with one bold line under the title, as the rules require a notice at the top.
+  - About four medicines per page, a longer list continues on page two: to confirm.
