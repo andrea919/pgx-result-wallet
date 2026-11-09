@@ -46,7 +46,7 @@ function PatientPage() {
       </div>
 
       <section aria-labelledby="check-heading" className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <MedicineCheck patientName={patient.name} results={results} />
+        <MedicineCheck patientId={patient.id} patientName={patient.name} results={results} />
       </section>
 
       <section aria-labelledby="genes-heading" className="min-w-0 lg:col-start-1 lg:row-start-2">

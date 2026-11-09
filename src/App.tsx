@@ -4,6 +4,7 @@ import ScrollToTop from './components/ScrollToTop.tsx'
 import SiteLayout from './components/SiteLayout.tsx'
 import ChoosePatientPage from './demo/ChoosePatientPage.tsx'
 import PatientPage from './demo/PatientPage.tsx'
+import SummaryPage from './demo/SummaryPage.tsx'
 import AboutPage from './pages/AboutPage.tsx'
 import HomePage from './pages/HomePage.tsx'
 import IdeaPage from './pages/IdeaPage.tsx'
@@ -33,6 +34,7 @@ function App() {
         <Route element={<DemoLayout />}>
           <Route path="/demo" element={<ChoosePatientPage />} />
           <Route path="/demo/patient/:patientId" element={<PatientPage />} />
+          <Route path="/demo/patient/:patientId/summary" element={<SummaryPage />} />
         </Route>
       </Routes>
     </>

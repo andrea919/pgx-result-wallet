@@ -1,4 +1,3 @@
-import genes from '../data/genes.json'
 import messages from '../data/messages.json'
 import sources from '../data/sources.json'
 import type { Ref } from 'react'
@@ -10,13 +9,12 @@ import {
   type Medicine,
   type Rule,
 } from './checkMedicine.ts'
+import { basedOn, formatDate, geneNames } from './describe.ts'
+import LookIcon, { type Look } from './LookIcon.tsx'
 import DoctorBox from './DoctorBox.tsx'
 import { fillTemplate } from './fillTemplate.ts'
 
 const text = messages.medicineCheck
-
-// The six looks a card can have: the five result types and the fail-safe card.
-type Look = 'relevant' | 'caution' | 'typical' | 'noData' | 'notInDemo' | 'failSafe'
 
 // One color per look, for the badge and the left edge (DESIGN.md, "Result types").
 // Red is only for "relevant". The badge background is the same color, faint.
@@ -98,19 +96,11 @@ function ResultCard({ card, patientName, results, onPick, headingRef }: Props) {
 
 // The part of the card that comes from a rule in rules.json.
 function RuleBody({ medicine, rule, results }: { medicine: Medicine; rule: Rule; results: GeneResults }) {
-  // "Based on CYP2C19: Poor metabolizer". For warfarin, both genes.
-  const basedOn = medicine.geneIds
-    .map((geneId) => {
-      const gene = genes.find((g) => g.id === geneId)!
-      const term = gene.terms.find((t) => t.id === results[geneId])!
-      return `${gene.name}: ${term.label}`
-    })
-    .join(` ${text.basedOnJoin} `)
-
   return (
     <>
+      {/* "Based on CYP2C19: Poor metabolizer". For warfarin, both genes. */}
       <p className="mt-1.5 mb-0 text-[1.125rem] text-ink-muted">
-        {text.basedOnLabel} {basedOn}
+        {text.basedOnLabel} {basedOn(medicine, results)}
       </p>
       {rule.resultType === 'typical' && (
         <p className="mt-4.5 mb-0 text-[1.125rem]">{fillTemplate(messages.typicalCard.lead, { medicine: medicine.name })}</p>
@@ -177,83 +167,6 @@ function SuggestionList({ onPick }: { onPick: (name: string) => void }) {
       ))}
     </div>
   )
-}
-
-// "CYP2C9 and VKORC1": gene names joined with the word from messages.json.
-function geneNames(geneIds: string[]): string {
-  return geneIds.map((id) => genes.find((g) => g.id === id)?.name ?? id).join(` ${text.basedOnJoin} `)
-}
-
-// "2026-10-27" becomes "Oct 27, 2026". UTC, so the date never shifts by a day.
-function formatDate(iso: string): string {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
-
-// One icon per look (from the design canvas). The written label next to it says the same thing.
-function LookIcon({ look }: { look: Look }) {
-  const common = {
-    width: 22,
-    height: 22,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 2,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    'aria-hidden': true,
-  }
-  switch (look) {
-    case 'relevant': // a triangle with an exclamation mark
-      return (
-        <svg {...common}>
-          <path d="M12 3 2 20h20L12 3z" />
-          <line x1="12" y1="9.5" x2="12" y2="14" />
-          <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-        </svg>
-      )
-    case 'caution': // a circle with an exclamation mark
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <line x1="12" y1="7" x2="12" y2="13" />
-          <circle cx="12" cy="16.5" r="0.6" fill="currentColor" />
-        </svg>
-      )
-    case 'typical': // a circle with a level line, never a check mark
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <line x1="7.5" y1="12" x2="16.5" y2="12" />
-        </svg>
-      )
-    case 'noData': // a dashed circle with a question mark
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" strokeDasharray="3 3" />
-          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5" />
-          <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-        </svg>
-      )
-    case 'notInDemo': // a magnifier
-      return (
-        <svg {...common}>
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16" y1="16" x2="21" y2="21" />
-        </svg>
-      )
-    case 'failSafe': // a circle with a slash
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
-        </svg>
-      )
-  }
 }
 
 export default ResultCard

@@ -57,7 +57,8 @@
   "checkedBar": {
     "heading": "Checked so far",
     "hint": "Only these go into the summary.",
-    "emptyHint": "Check a medicine first. Only checked medicines go into the summary."
+    "emptyHint": "Check a medicine first. Only checked medicines go into the summary.",
+    "printButton": "Print summary for the doctor"
   },
   "upload": {
     "panelTitle": "Add a new test report",
@@ -77,6 +78,28 @@
     "intro": "For the doctor of {patient}. Prepared {date}.",
     "genesHeading": "Gene results",
     "medicinesHeading": "Medicines checked",
+    "medicinesNote": "Only the medicines the patient checked, in the order checked",
+    "appName": "PGx Result Wallet",
+    "notSafe": "This does not mean the medicine is safe for this patient. Other medicines and health conditions also matter.",
+    "geneCount": "{count} of {total} genes have a result",
+    "needsLabel": "Needs",
+    "notInDemoBasedOn": "Not one of the seven medicines in this demo",
+    "noSourceNoData": "No rule used: a gene result this medicine depends on is missing.",
+    "noSourceNotInDemo": "No rule used: this medicine is not covered by the demo.",
+    "noSourceFailSafe": "No rule used: no rule matched these gene results.",
+    "sourceKinds": {
+      "cpic-guideline": "CPIC guideline",
+      "cpic-data": "CPIC database",
+      "fda-label": "FDA label"
+    },
+    "openedLabel": "Opened",
+    "previewHeading": "Summary for the doctor",
+    "previewIntro": "Check the page below, then print it and bring it to your doctor. It lists all six gene results and the medicines you checked.",
+    "backTo": "Back to {patient}",
+    "printButton": "Print",
+    "printHint": "Prints in black and white. A long list continues on a second page.",
+    "emptyTitle": "No medicines checked yet",
+    "emptyText": "Check a medicine first. Only checked medicines go into the summary.",
     "footnote": "Gene results are one factor among many. Other medicines and health conditions also matter. A result of \"typical response expected\" does not mean a medicine is safe for the patient. Please review these results with the patient before any change to a medicine. A gene with no result is listed as \"no result\", so the doctor can see what was not tested."
   },
   "choosePatient": {
