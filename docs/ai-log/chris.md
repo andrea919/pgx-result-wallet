@@ -142,3 +142,66 @@ Oldest first.
 - **Result:** two rules in `.claude/skills/workspace/SKILL.md` (Git section). Wait until every check has finished and passed before merging. Before merging a stacked PR, point the PRs above it at `main`, because deleting the base branch closed #19 and #20 today.
 - **Checked:** read the diff. Docs only, so there's nothing to test.
 - **Kept or changed:** to fill in
+
+### 2026-11-04 — Gene results and simulated upload on the patient page
+
+- **Task:** the next part of Step 4: the patient page's gene results and the simulated upload
+- **Prompt summary:** continue with the next roadmap phase. Claude proposed a plan, and I said "Yes, build it".
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change twice.
+- **Result:**
+  - Six gene scales with the patient's point in pine. A missing result shows a dashed, empty scale, "No result" and "A missing result is not good news" (`src/demo/GeneScaleView.tsx`, `src/demo/geneScale.ts`).
+  - Upload panel: "Report received", the file name and the honest note. Only the file name is used, and it clears when the patient changes (`src/demo/UploadPanel.tsx`).
+  - Doctor box under the gene results, and a "do not enter your real results" line in the upload panel (`src/demo/PatientPage.tsx`)
+  - New wording in `messages.json` (`patientPage`, `upload.fileLabel`), and a short scale label for each term in `genes.json`, with soft hyphens so "Intermediate" and "Ultrarapid" fit at phone width
+  - Three proposed neutral colors in `src/index.css` and `DESIGN.md`. They need the team's OK.
+  - The demo content area is wider (`DemoLayout.tsx`), so two columns fit
+  - Tests in `src/tests/gene-scale.test.ts`
+- **Checked:**
+  - The first safety review found one blocking issue: no pointer to the doctor on the gene panel. It also found eight smaller issues. The blocking one and seven others were fixed. The second review found nothing blocking.
+  - Left for the team: the VKORC1 wording about warfarin amounts, whether to show each gene's `plain` text, and the "did not read your file" wording.
+  - Tests (229), build and lint pass. Patient B checked at 1440 px. Patients A and E checked at 375 px. Keyboard focus checked. The upload was tested with a simulated file, not the real file picker.
+- **Kept or changed:** to fill in
+
+### 2026-11-04 — Short source locators for the result card
+
+- **Task:** stop the result card from showing reviewer notes with prescriber dose wording
+- **Prompt summary:** the safety review of the medicine check found that the card showed each rule's `where` text. I chose a separate data pull request over showing only the source title and date.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change and opened the CPIC warfarin and clopidogrel guidelines and the Jantoven label.
+- **Result:**
+  - A short `cardWhere` for each of the 40 rule sources in `src/data/rules.json`: the same place in the source with the notes removed. No result type, explanation or verified flag changed.
+  - A test in `src/tests/data-safety.test.ts`: every `cardWhere` exists and has no brackets, no dose words and no genotype codes. The test now also scans the source titles shown on the card.
+  - `docs/design/02-data-design.md` explains `where` and `cardWhere`.
+  - After the review: kept "footnote e" in the warfarin poor-metabolizer locator, and added a `TODO: verify` to the warfarin rule for CYP2C9 normal with VKORC1 A/A, because the CPIC text it cites is about CYP2C9 poor metabolism.
+- **Checked:**
+  - A word diff shows the first commit only adds the 40 `cardWhere` fields.
+  - The review found nothing blocking. It did not open the other CPIC guidelines or the other labels.
+  - Tests and lint pass.
+  - All rules stay unverified until Andrea checks them against the sources.
+- **Kept or changed:** to fill in
+
+### 2026-11-04 — Medicine check and result card
+
+- **Task:** the next part of Step 4: search a medicine and see its result card on the patient page
+- **Prompt summary:** keep working on Step 4 (Step 3 is on hold, because there's no domain yet). Claude proposed a plan, and I said "Yes, build it".
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change twice.
+- **Result:**
+  - Search by name or other name (Plavix, Jantoven…), with no guessing, plus the seven medicine chips (`src/demo/MedicineCheck.tsx`)
+  - Lookup logic: no data, then exactly one rule, else the fail-safe card. Also a tested helper for the not-safe line (`src/demo/checkMedicine.ts`, `src/tests/check-medicine.test.ts`).
+  - One result card for all six states, in the order of `01-ui-design.md`: badge, medicine, "Based on", explanation, not-safe line, doctor box, "Words on this card", source line, draft notice (`src/demo/ResultCard.tsx`)
+  - The doctor box is now a shared component (`src/demo/DoctorBox.tsx`)
+  - On a phone, the check comes before the gene results
+  - New wording in `messages.json` (`medicineCheck`)
+  - A design-check exception for the card's colored left edge, which DESIGN.md requires (`.impeccable/config.json`)
+- **Checked:**
+  - The first review found one blocking issue: the card showed reviewer notes with prescriber dose wording. It was fixed by a separate data pull request (short locators). The review's other findings fixed here: card order, focus after a pick, long text, a not-safe-line helper, and more tests. The second review found nothing blocking.
+  - Tests (271), build and lint pass.
+  - In the browser at 1440 px and 375 px:
+    - Patient B: clopidogrel (relevant), warfarin (caution, two genes), and "aspirin" (not in this demo)
+    - Patient E: warfarin (no data) and abacavir (typical)
+    - Focus after a pick, and a 60-character word at 375 px
+  - The fail-safe card can't be reached by any demo patient. Its double edge was checked with computed styles.
+  - Left for the team:
+    - "this patient" and "you" mixed on one card
+    - medicine names capitalized mid-sentence
+    - recording the draft notice and phone layout decisions in the design docs
+- **Kept or changed:** to fill in

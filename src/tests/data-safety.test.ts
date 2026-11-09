@@ -46,6 +46,9 @@ const allText = [
   // The website pages and the research source list are read by visitors too.
   ...userFacingStrings(site, 'site'),
   ...userFacingStrings(researchSources, 'researchSources'),
+  // The rule source titles are shown on the result cards. The walker skips every "title" key,
+  // so they are added here one by one.
+  ...sources.map((source, i) => ({ path: `sources[${i}].title`, text: source.title })),
 ]
 
 // ---------- Risk 1: the demo reads as medical advice ----------
@@ -152,6 +155,16 @@ describe('every rule has a primary source', () => {
       for (const cited of rule.sources) {
         expect(cited.where.trim().length).toBeGreaterThan(0)
         expect(cited.openedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      }
+    })
+
+    // The card shows "cardWhere", not "where". "where" holds notes for reviewers, which can quote
+    // the source's dose wording. "cardWhere" is only a place: no notes in brackets, no dose words.
+    test(`${rule.id}: has a short place in the source for the card, with no dose wording`, () => {
+      for (const cited of rule.sources) {
+        expect(cited.cardWhere.trim().length, cited.sourceId).toBeGreaterThan(0)
+        // "\*\d+\/\*" catches genotype codes such as "*1/*3", but not the gene name "HLA-B*57:01".
+        expect(cited.cardWhere, cited.sourceId).not.toMatch(/dose|dosing|[()[\]]|\*\d+\/\*/i)
       }
     })
 

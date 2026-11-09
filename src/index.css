@@ -31,6 +31,12 @@
   --color-ink-muted: #56635c;
   --color-border: #dee1de;
 
+  /* Gene scale and upload panel, from the design canvas. A missing result
+     uses no-data-gray instead, so its dashed outline is easy to see. */
+  --color-scale-line: #c9cfcb;
+  --color-scale-point: #8a938e;
+  --color-dashed-border: #a9b1ac;
+
   /* Plain black and white, for the printed doctor summary */
   --color-black: #000000;
   --color-white: #ffffff;

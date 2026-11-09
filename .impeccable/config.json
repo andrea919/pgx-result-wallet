@@ -13,6 +13,16 @@
       "docs/**"
     ],
     "ignoreRules": [],
-    "ignoreValues": []
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/demo/ResultCard.tsx"
+        ],
+        "createdAt": "2026-11-04T15:56:52.792Z",
+        "reason": "DESIGN.md (Fixed: result card) requires a thick colored left edge in the result type's color; no-data dashed, fail-safe double"
+      }
+    ]
   }
 }
