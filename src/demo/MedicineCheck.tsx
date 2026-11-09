@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import messages from '../data/messages.json'
 import { checkMedicine, findMedicine, medicineNames, type CardInput, type GeneResults } from './checkMedicine.ts'
+import CheckedBar from './CheckedBar.tsx'
+import { useChecked } from './checkedContext.ts'
 import ResultCard from './ResultCard.tsx'
 
 const text = messages.medicineCheck
 
-type Props = { patientName: string; results: GeneResults }
+type Props = { patientId: string; patientName: string; results: GeneResults }
 
-// The right column of the patient page: the search box, the seven suggestions and the result card.
-// Everything lives in memory. The patient page gives each patient a fresh copy, so nothing carries over.
-function MedicineCheck({ patientName, results }: Props) {
-  // What is typed in the box.
-  const [query, setQuery] = useState('')
+// The right column of the patient page: the search box, the seven suggestions, the result card
+// and the "Checked so far" bar. Everything lives in memory, and nothing carries over between patients.
+function MedicineCheck({ patientId, patientName, results }: Props) {
+  // Every medicine checked for this patient, kept while going to the summary page and back.
+  const { names, add } = useChecked(patientId)
+  const lastChecked = names.length > 0 ? names[names.length - 1] : null
+  // What is typed in the box. Coming back from the summary, it shows the last check again.
+  const [query, setQuery] = useState(lastChecked ?? '')
   // The text of the last check, or null before the first one. The card is worked out from it below.
-  const [checked, setChecked] = useState<string | null>(null)
+  const [checked, setChecked] = useState<string | null>(lastChecked)
 
   // A pick from the list inside the "not in this demo" card replaces that card, so the button
   // that had focus disappears. Focus then moves to the new card's heading, so keyboard users
@@ -28,6 +33,7 @@ function MedicineCheck({ patientName, results }: Props) {
     if (name.trim() === '') return
     setQuery(name)
     setChecked(name.trim())
+    add(name.trim())
   }
 
   function pickFromCard(name: string) {
@@ -133,6 +139,8 @@ function MedicineCheck({ patientName, results }: Props) {
           />
         )}
       </div>
+
+      <CheckedBar patientId={patientId} names={names} results={results} />
     </>
   )
 }

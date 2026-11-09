@@ -83,3 +83,16 @@
 .on-dark :focus-visible {
   outline-color: var(--color-surface);
 }
+
+/* Printing the doctor summary: one US letter page with half-inch margins,
+   on plain white paper. The demo header, footer and toolbar use print:hidden. */
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  body {
+    background: var(--color-white);
+  }
+}
