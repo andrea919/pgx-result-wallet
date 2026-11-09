@@ -80,7 +80,7 @@ flowchart TD
 - Why separate states: "not in this demo", "no data" and "typical response expected" must never look alike. Showing "no known interaction" where the truth is "not in this demo" is the edge case `risks.md` ranks highest for the logic (risk 3).
 - Why a missing result is never a good-news card: labs test different variants [28], and most research has studied people of European ancestry [31]. A missing or partial result is not the same as a clear one.
 - The not-safe line goes with a "typical response expected" or "not in this demo" result everywhere it is shown: on the card, in the "checked so far" bar and in the printed summary. A short result label alone never stands in for it. Why: the label "typical response expected" can be read as "fine" once it is separated from its card, and a doctor reading the summary on paper sees only the summary (`risks.md`, risk 1).
-- Whether the "not in this demo" and fail-safe cards join the checked list is an open question.
+- The "not in this demo" and fail-safe cards join the checked list and the summary, like every other check (decided Nov 9, 2026).
 
 ### The doctor summary
 
@@ -257,17 +257,38 @@ Mockup: figure 2.5.
 
 Screenshot: to add.
 
+### Checked so far and the print button
+
+Status: built, Nov 9, 2026. Design canvas: "Summary · print button states and phone".
+
+- **Under the result card.** "Checked so far" lists every medicine checked for this patient, in the order checked, each with its result label in the card's color and its `summaryText`. A "typical response expected" or "not in this demo" entry has the not-safe line under it. "Not in this demo" and "can't be shown" checks join the list too. Why: the doctor should see every medicine the person asked about; leaving one out could read as "no issue".
+- **The same medicine once.** Checking it again, or by another name (Plavix, clopidogrel), does not add it twice.
+- **Nothing checked:** the print button is disabled and the hint says to check a medicine first. Why: a summary with no medicines has nothing to discuss.
+- **Kept in memory only.** Going to the summary and back keeps the list. Another patient, or a reload, starts a new one.
+
+### Doctor summary, preview page
+
+Status: built, Nov 9, 2026. Design canvas: "Summary · preview page before printing".
+
+- **"Print summary for the doctor" opens a preview page** (`#/demo/patient/<id>/summary`): a back link, the heading "Summary for the doctor", a short intro, a Print button and the printed page shown on a gray desk.
+- **Print** opens the browser's own print window. The demo header, footer and toolbar are hidden in print, so only the page is printed.
+- Why: the summary can be shown on a projector before printing, and the person sees exactly what the doctor will get.
+- On a phone the page reflows to one column.
+
+Screenshot: to add.
+
 ### Doctor summary, printed
 
-Mockup: figure 2.6.
+Status: built, Nov 9, 2026. Mockup: figure 2.6. Design canvas: "Summary · printed page" and "Summary · fullest case".
 
-- **Black and white. One page.** It has no color and no buttons.
-- **Title** "Medication check summary". Under it: "For the doctor of Demo Patient B. Prepared [date]."
-- **A box with a clear warning:** made-up data from a student prototype, not medical advice.
-- **Gene results.** A list of all six genes with the result in words. "No result" where one is missing.
-- **Medicines checked.** Only the medicines the person checked. Each has its name, its result type in a pill, the rule's `summaryText` (the app never shortens an explanation itself) and its source line. A "typical response expected" or "not in this demo" row also carries the not-safe line, so the summary never shows that label alone.
+- **Black and white, US letter, half-inch margins.** It has no color and no buttons. Each result type has its own pill border (thick, solid, thin, dashed, double) as well as its icon and label.
+- **Title** "Medication check summary". Under it: "For the doctor of Demo Patient B. Prepared [date]." Then the notice in bold: "Made-up data from a student prototype. Not medical advice." It opens the page, so page one always has it.
+- **Gene results.** All six genes, in two columns, with the result in words and how many have a result. A missing result reads "No result" in italics, with a line saying a missing result is not good news. Other genes get no explanation line: the reader is a doctor.
+- **Medicines checked.** Only the medicines the person checked, in the order checked. Each row: the result pill, the name, what it is based on (or which genes it needs), the rule's `summaryText` (the app never shortens an explanation itself) and its sources with the date opened. A "typical response expected" or "not in this demo" row also carries the not-safe line in bold, worded for the doctor ("safe for this patient"), so the summary never shows that label alone. "No result", "not in this demo" and "can't be shown" rows say why no rule source is shown.
 - **A footnote:** gene results are one factor among many, other medicines and health conditions also matter, and a gene with no result is listed so the doctor can see what was not tested.
-- Why: a doctor reads this on paper with little time, so it fits one page. It uses the browser's own print function, with no PDF library. It lists everything that was and was not tested because the doctor needs to see the gaps.
+- **Footer notice:** "Made-up data from a student prototype. Not medical advice.", plus the draft-wording note while a checked rule is not yet verified. The large warning box from the mockup was replaced by the bold line under the title at Andrea's request (Nov 9, 2026). The notice stays at the top and in the footer because the paper can travel without the app around it (`DESIGN.md`).
+- **One page for about four medicines.** A longer list continues on a second page; a medicine is never split across two pages. Measured at letter width: Demo Patient B with four medicines fills 918 of 960 px. Why: at a readable size, each "typical" row needs room for the full not-safe sentence.
+- Why: a doctor reads this on paper with little time. It uses the browser's own print function, with no PDF library. It lists everything that was and was not tested because the doctor needs to see the gaps.
 
 Screenshot: to add.
 
@@ -275,8 +296,6 @@ Screenshot: to add.
 
 - **Gene scale terms.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", and CYP2C9 and DPYD have no ultrarapid point. VKORC1 is not a metabolizer gene and its terms are letter pairs. The home page says the FDA groups people into four types, which may not match the CPIC terms in `genes.json`. The scale follows the data (`DESIGN.md`). Confirm the home page wording.
 - **VKORC1 on the scale.** How should it look: a scale from G/G to A/A, or plain text?
-- **Checked list.** Do the "not in this demo" and fail-safe cards join the checked list and the summary?
-- **Empty summary.** What happens when the print button is used with nothing checked: a disabled button with a hint, or a summary with only the gene results?
 - **Doctor box wording.** The mockups say "starting, stopping or changing any medicine". The data file says "making any change to your medicines". Confirm the wording.
 - **Draft notice.** Should a card show that its rule is not yet verified (`02-data-design.md`)?
 - **Names on the About page.** Which names and roles appear.
