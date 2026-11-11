@@ -15,7 +15,7 @@ These apply to all screen code, including work done with the Impeccable plugin. 
 - Keep the made-up data, student prototype and not medical advice notices visible on every surface (wording from `src/data/`).
 - Made-up patients only, with fake names and no realistic personal details. No Admera Health name, logo or colors.
 - Nothing loaded from outside the app: no web fonts (Atkinson Hyperlegible is bundled), icon CDNs, analytics, embeds or remote images.
-- No animation or moving content, apart from the short upload confirmation.
+- No animation or moving content in the demo or the summary, apart from the short upload confirmation. Website motion follows `motion.md`.
 - Keyboard works everywhere, with a visible focus outline. Every field has a label. Contrast at least 4.5:1.
 - Keep components small and plain. We must be able to explain every line in the presentation. Comment anything non-obvious.
 - Check at phone and laptop width, and the summary in print preview, before calling a screen done.

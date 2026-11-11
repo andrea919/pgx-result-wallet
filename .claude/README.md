@@ -13,7 +13,7 @@ This folder is shared through git, so Claude Code behaves the same for both of u
   - `data-files.md` applies to `src/data/**`.
   - `design-docs.md` applies to `docs/design/**`.
   - `ui.md` applies to screen code (`src/components/`, `src/pages/`, CSS). It says the project rules win over Impeccable's defaults.
-  - `motion.md` applies to the website pages, CSS and `package.json`: where scroll motion and 3D are allowed (website only), npm-bundled libraries only, reduced-motion and no-WebGL fallbacks. Proposed Nov 11, 2026; `DESIGN.md` must be updated with the team's OK before motion code is merged.
+  - `motion.md` applies to the website pages, CSS and `package.json`: where scroll motion and 3D are allowed (website only), npm-bundled libraries only, reduced-motion and no-WebGL fallbacks. Agreed Nov 11, 2026; `DESIGN.md` and `PRODUCT.md` match it.
 - **`skills/`:** step-by-step procedures Claude loads when a task matches.
   - `add-gene-drug-rule`: source, wording, verification and review for any rule change.
   - `log-ai-use`: how to write an AI log entry. Claude asks you for the "Kept or changed" line.

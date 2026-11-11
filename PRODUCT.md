@@ -91,4 +91,4 @@ One shared view of the case: the gene results and the medicine check sit side by
 - Every control works with the keyboard, with a visible focus outline. Every field has a label.
 - Large, highly legible type (Atkinson Hyperlegible, 17 px body, per the slides), partly because older patients go to the emergency room for drug side effects more often (source 13).
 - Works from phone to laptop width, readable on a projector, and printable in black and white.
-- No moving content, apart from the short confirmation after an upload.
+- No moving content in the demo, apart from the short confirmation after an upload. The website home page tells its story with scroll motion and a 3D helix, with a still version for people who turn motion off (`.claude/rules/motion.md`).

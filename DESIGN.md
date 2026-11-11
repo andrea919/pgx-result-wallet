@@ -46,7 +46,7 @@ Calm, clear and trustworthy: a health tool that explains, never a warning sign a
 
 **How binding this file is.** The mockups are a strong starting point, not a locked spec.
 
-- **Fixed (ask before changing):** the color meanings and palette, Atkinson Hyperlegible, 17 px body text, the gene speed scale, the result card and the order of its contents, "never color alone", the black-and-white summary, no moving content, and the accessibility floor.
+- **Fixed (ask before changing):** the color meanings and palette, Atkinson Hyperlegible, 17 px body text, the gene speed scale, the result card and the order of its contents, "never color alone", the black-and-white summary, no moving content in the demo and the summary, and the accessibility floor. The website may use scroll motion and one 3D object, under `.claude/rules/motion.md` (agreed Nov 11, 2026).
 - **Open to proposals:** layout, spacing, component details, states, and the website's visual impact. Explain the reason for any change, and keep the fixed items.
 
 **One app, three surfaces, three modes:**
@@ -168,7 +168,7 @@ All card text comes from `src/data/`. The card component never writes medical wo
 
 ### Upload panel
 
-- Dashed panel with a secondary button. After a file is picked: "Report received", and an honest note that the file was not read, sent or saved. The short confirmation is the only motion in the app.
+- Dashed panel with a secondary button. After a file is picked: "Report received", and an honest note that the file was not read, sent or saved. The short confirmation is the only motion in the demo.
 
 ## Do's and Don'ts
 
@@ -186,7 +186,7 @@ All card text comes from `src/data/`. The card component never writes medical wo
 - Don't use red for anything except "relevant".
 - Don't show dose numbers, or buttons or wording that tell the user to take, stop or switch a medicine.
 - Don't load anything from another site: no web fonts, icon CDNs, analytics, embeds or images from outside the app.
-- Don't add animation, auto-playing content, parallax or scroll effects.
+- Don't add animation, auto-playing content, parallax or scroll effects to the demo or the summary. On the website, motion follows `.claude/rules/motion.md`: it explains, it has a still version for reduced motion, and every fact is also in the text.
 - Don't invent statistics, testimonials, partner logos or a new logo.
 - Don't use Admera Health's name, logo or colors.
 - Don't write medical wording inside components. It belongs in `src/data/`.

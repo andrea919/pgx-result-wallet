@@ -6,7 +6,7 @@ paths: ["src/pages/**", "src/site/**", "src/components/SiteLayout.tsx", "src/**/
 
 The website may move: a 3D object pinned in the middle while short chapters scroll past (the reference is hq60next.com). The demo and the printed summary stay still. These rules apply with the GSAP and three.js skills in `.claude/skills/`. When a skill and this file disagree, this file wins, then `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`.
 
-Status: proposed Nov 11, 2026. `DESIGN.md` still lists "no animation, parallax or scroll effects" as fixed. It needs the team's OK and an update before any motion code is merged.
+Status: agreed Nov 11, 2026 (Andrea; Chris reviews in the pull request). `DESIGN.md` and `PRODUCT.md` were updated to match.
 
 ## Where motion is allowed
 
@@ -15,14 +15,14 @@ Status: proposed Nov 11, 2026. `DESIGN.md` still lists "no animation, parallax o
 
 ## Libraries
 
-- `three`, `@react-three/fiber`, `@react-three/drei` (only the parts used), `gsap` and `@gsap/react`, installed from npm and bundled with the app.
+- `three` (plain, no React wrapper: fewer parts to explain), `gsap` with ScrollTrigger and `@gsap/react`, installed from npm and bundled with the app.
 - Never load a script, model, texture, environment map or font from another site at runtime. Every 3D asset lives in the repo. The skills' CDN examples do not apply here.
 - Each new dependency gets one line in its pull request saying why it is needed.
 
 ## Everyone can still read it
 
 - All meaning is in normal HTML text: headings, short paragraphs, links. The 3D canvas is decoration for screen readers (`aria-hidden="true"`) and is never the only place a fact appears.
-- `prefers-reduced-motion: reduce`: no scroll-scrubbed or self-running animation. Each chapter shows its finished state, still. Use `gsap.matchMedia()` for this.
+- `prefers-reduced-motion: reduce`: no scroll-scrubbed or self-running animation. Each chapter shows its finished state, still. GSAP only watches the scroll, so this is handled where the motion is: a `prefers-reduced-motion` check for the helix and `motion-reduce:` classes for the panels. If GSAP ever animates something itself, use `gsap.matchMedia()`.
 - No WebGL, or a slow device: show a still picture of the object instead of the canvas. The page works and reads the same without it.
 - Native scrolling only: no scroll-jacking, no forced snapping, no hidden scroll bars. Keyboard users can tab through every link while sections are pinned.
 - Nothing flashes more than three times a second.
