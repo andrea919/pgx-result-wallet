@@ -13,11 +13,15 @@ This folder is shared through git, so Claude Code behaves the same for both of u
   - `data-files.md` applies to `src/data/**`.
   - `design-docs.md` applies to `docs/design/**`.
   - `ui.md` applies to screen code (`src/components/`, `src/pages/`, CSS). It says the project rules win over Impeccable's defaults.
+  - `motion.md` applies to the website pages, CSS and `package.json`: where scroll motion and 3D are allowed (website only), npm-bundled libraries only, reduced-motion and no-WebGL fallbacks. Proposed Nov 11, 2026; `DESIGN.md` must be updated with the team's OK before motion code is merged.
 - **`skills/`:** step-by-step procedures Claude loads when a task matches.
   - `add-gene-drug-rule`: source, wording, verification and review for any rule change.
   - `log-ai-use`: how to write an AI log entry. Claude asks you for the "Kept or changed" line.
   - `workspace`: a one-page map of the repo, the source-of-truth order and the settled design decisions. Load it at the start of a task (`/workspace`) instead of re-reading every reference file. A digest only: when it disagrees with a linked file, the linked file wins.
   - `find-skills`: finds new skills when we need one. Copied from vercel-labs/skills (MIT), with a team note on top: ask first, install at project level, check against `CLAUDE.md`.
+  - **three.js** (`threejs-fundamentals`, `threejs-react-three-fiber`, `threejs-geometry`, `threejs-materials`, `threejs-lighting`, `threejs-animation`, `threejs-performance`): building the 3D object on the website with React Three Fiber. Copied from CloudAI-X/threejs-skills (MIT) on Nov 11, 2026, after reading every file: markdown only, no scripts. The fundamentals skill shows CDN imports in its examples; the team note on top says they don't apply here.
+  - **GSAP** (`gsap-core`, `gsap-scrolltrigger`, `gsap-react`, `gsap-timeline`, `gsap-performance`): the scroll chapters (pinning, scrub, reduced motion with `gsap.matchMedia()`). Copied from the official greensock/gsap-skills (MIT) on Nov 11, 2026, after reading every file: markdown only, no scripts.
+  - Each copied skill has its `LICENSE` and a team note on top pointing to `rules/motion.md`.
 - **`agents/`:** separate reviewers with their own context.
   - `safety-reviewer`: a read-only reviewer for rules and patient-facing wording. It opens the sources and reports problems; it can't edit.
 
