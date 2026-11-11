@@ -43,12 +43,12 @@ One shared view of the case: the gene results and the medicine check sit side by
 
 ## Operating Context
 
-- **Two parts, one app:** the project website (Home, Research, The idea, Roadmap, Sources, About) and the demo. The "Preview the demo" button joins them.
+- **Two parts, one app:** the project website (Home, Research, Sources, About) and the demo. The "Preview the demo" button joins them.
 - **Made-up patients:** clearly fake names ("Demo Patient A" to "E"). No photos, birth dates, ages, addresses, ID numbers or realistic personal details, even as placeholders.
 - **Demo flow:** choose one of five made-up patients, then the patient page (gene results on the left, medicine search and result card on the right), then print the summary.
 - **Where it is seen:** a projector in class, the professor's laptop, classmates' phones, and the printed summary on paper.
 - **Printing:** the browser's own print function. No PDF library.
-- **Memory:** the chosen patient and the medicines checked live only in browser memory. A reload clears them.
+- **Memory:** the medicines checked live only in browser memory, and a reload clears them. The chosen patient is part of the page address (for example `#/demo/patient/demo-patient-b`), so it shows again after a reload and stays in the browser history.
 
 ## Capabilities and Constraints
 

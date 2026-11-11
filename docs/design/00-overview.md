@@ -34,7 +34,7 @@ The PGx Result Wallet and Medication Checker: a small website where a person kee
 
 - No treatment or dose advice. It explains and points to the doctor.
 - No real data. Made-up patients only.
-- Nothing is sent anywhere, and nothing is saved. Everything stays in the browser's memory, and a reload clears it.
+- Nothing is sent anywhere, and nothing is saved. The medicines checked stay in the browser's memory, and a reload clears them. The chosen patient is part of the page address.
 - The upload does not read the report yet. The file is not opened, sent anywhere or kept. Reading reports with an AI agent comes in a later stage.
 - No accounts and no backend.
 - No blood values (kidney function, drug levels, INR).

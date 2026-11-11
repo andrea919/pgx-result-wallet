@@ -13,7 +13,7 @@ The whole project fits in the fall term, from now until the class presentation i
 About ten weeks, five deliverables, always in this order:
 
 - **The research.** The paper is done. It only needs final touches and sign-off.
-- **The project website.** One place that holds the research, the idea, the plan and the sources. Its main feature is a Preview demo button.
+- **The project website.** One place that tells the idea and holds the research and the sources. Its main feature is a Preview demo button.
 - **The demo frontend prototype.** A clickable demo that runs in the browser. Synthetic patients only. No real backend and no real accounts.
 - **The documentation.** What the project is, how to use the demo, how it was built, and where every fact comes from.
 - **The class presentation.** The research findings first, then a live demo.
@@ -56,10 +56,10 @@ The prototype shows how the idea works. It is not a finished product.
 
 - **Home:** what the project is, with the Preview demo button.
 - **Research:** the key findings from the paper.
-- **The idea:** the problem and how the wallet answers it.
-- **Roadmap:** this plan.
 - **Sources:** every reference in one list.
 - **About:** who built it, for which class, and that it is a student prototype.
+
+Update, Nov 11, 2026: the website was redesigned, and the "The idea" and "Roadmap" pages were removed. The home page now tells the idea, and this file stays the plan.
 
 Until the demo is ready, the Preview demo button shows the planned screens. The website and the demo are built as one project, so the button later opens the real demo.
 

@@ -2,13 +2,15 @@
 
 Status: planned design, Nov 2, 2026. Not built yet.
 
+Note, Nov 11, 2026: this folder is a snapshot of the first design (canvas page "Current design"). The redesign (the home page scroll story, the new Research, Sources and About pages, and their iPad and phone versions) is on the canvas page "Website redesign" and is not copied here. The Roadmap and The idea pages shown here were removed from the website.
+
 The screens of the app, made on a Claude design canvas. This folder is a copy of that canvas's files, so the whole team (and Claude Code) can read and build from them.
 
 ## What is here
 
 - `canvas.json`: the index. It lists every screen (artboard), its size and where it sits on the canvas.
 - `Main.dc.html`: website home page. Its menu links to the Roadmap, Sources and About pages.
-- `Roadmap.dc.html`: website, the six steps on a timeline (Oct 14 to Dec 22), one card per step, ground rules and "Not this term". From `docs/roadmap.md`.
+- `Roadmap.dc.html` (historical: the Roadmap page was removed on Nov 11, 2026): website, the six steps on a timeline (Oct 14 to Dec 22), one card per step, ground rules and "Not this term". From `docs/roadmap.md`.
 - `Sources.dc.html`: website, rule sources first (one horizontal row each, with the date opened), then the 39 research sources, then the secondary sources. Company names withheld in sources 15, 17, 18, 19 and 20, with their links removed.
 - `About.dc.html`: website, who built it (Andrea and Chris, Monmouth University, CS 492A Senior Project), what it is not, and privacy.
 - `ChoosePatient.dc.html`: demo, choose one of the five made-up patients.

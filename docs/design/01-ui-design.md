@@ -37,7 +37,7 @@ The whole visit, from the website to the printed summary.
 ```mermaid
 flowchart TD
     A["Website home"] -->|"Preview the demo"| B["Choose a patient"]
-    A -->|"Research, The idea, Roadmap, Sources, About"| W["Other website pages"]
+    A -->|"Research, Sources, About"| W["Other website pages"]
     W -->|"Preview the demo"| B
     B -->|"Choose patient A to E"| C["Patient page: gene results and medicine search"]
     C -->|"Pick or type a medicine"| D["Result card for one medicine"]
@@ -100,13 +100,13 @@ flowchart TD
 
 ## Website pages
 
-The website has six pages. Each shares the header, the footer and the notices. The footer always says student prototype, not medical advice, made-up data only.
+The website has four pages: Home, Research, Sources and About. Each shares the header, the footer and the notices. The footer always says student prototype, not medical advice, made-up data only.
 
 ### Home
 
 Status: built, Nov 11, 2026 (redesign). Design canvas: page "Website redesign". Earlier version: mockup 2.1.
 
-- **Header, white.** Unchanged: the name with its pill icon, the five page links, "Preview the demo".
+- **Header, white.** The name with its pill icon, the three page links (Research, Sources, About), "Preview the demo".
 - **One object, short chapters.** A 3D DNA helix (three.js) stays on screen while eight short chapters scroll past, each one headline and one or two lines. The reference was hq60next.com. Why: the old page had too many words; one object that changes as you read shows the idea faster.
 - **The chapters.** Start (headline, "Preview the demo", "Read the research", the prototype note) · six genes (pick one: its base pairs light up and its medicines show) · faster or slower (pick a point on the CYP2D6 scale) · check a medicine (the codeine card changes with the result) · it points to your doctor (the card adds the doctor box and its source) · what a CPIC guideline is (the guideline's codeine table, and how many guidelines, labels and rules the demo uses) · one page for the doctor (a small picture of the printed summary) · why it matters (the three sourced findings, [12], [14], [26]) · the name, large.
 - **All wording from the data.** The story text is in `site.json` (`home.story`); the card text, sources and counts come from `rules.json`, `genes.json`, `medicines.json` and `sources.json` through the same code as the demo.
@@ -115,51 +115,16 @@ Status: built, Nov 11, 2026 (redesign). Design canvas: page "Website redesign". 
 
 Screenshot: to add.
 
-### Research
+### Research, Sources and About
 
-- **Header and footer** as on every page.
-- **Title and short intro** that say this page summarizes the research paper.
-- **Key findings**, one short block each, with the source number in brackets. They come from the paper and the problem described in `00-overview.md`: how common gene variants are [12], what testing changed in the PREPARE trial [14], and the eight gaps the research found.
-- **A link to the Sources page** at the end.
-- Why: readers can check every claim. Findings are short so they can be read in a few minutes.
+Status: built, Nov 11, 2026 (redesign). Design canvas: page "Website redesign", the row "Research, Sources, About" and the row "iPad and phone".
 
-Screenshot: to add.
-
-### The idea
-
-- **Header and footer** as on every page.
-- **The problem**, in a few sentences: the patient and the doctor rarely share one clear view of a specific case.
-- **The idea**: the PGx Result Wallet and Medication Checker, a small website where a person keeps gene results, checks how a medicine relates to them, and brings a summary to the doctor.
-- **What the prototype does and does not do**, as two short lists taken from `00-overview.md`. The "does not" list includes: no advice, no real data, nothing saved, the upload does not read the report.
-- **A "Preview the demo" button.**
-- Why: a visitor should know what the demo covers before opening it. Saying what it does not do is part of being honest.
-
-Screenshot: to add.
-
-### Roadmap
-
-- **Header and footer** as on every page.
-- **The six steps**, each with its dates and its goal, taken from `docs/roadmap.md`.
-- **Not this term**: the five ideas that are out of scope, shown as next steps.
-- Why: the course asks for a plan, and the professor can see the order of work.
-
-Screenshot: to add.
-
-### Sources
-
-- **Header and footer** as on every page.
-- **Two lists.** The research sources (numbered as in `sources.md`) and the rule sources (the CPIC guidelines and FDA labels, with the date each was opened).
-- **A short note** that rules cite only primary sources: a CPIC guideline or an FDA label.
-- Why: "show the source" is a design principle (`00-overview.md`). Advice changes over time [16], so each source shows its date.
-
-Screenshot: to add.
-
-### About
-
-- **Header and footer** as on every page.
-- **Who built it**, for which class and term, and that it is a student prototype. The two team names: to add.
-- **What it is not**: not medical advice, no real patients, no company name or branding.
-- Why: it tells a visitor who is behind the prototype and what to expect. No company name appears until permission is confirmed (`risks.md`, risk 10).
+- **Same look as the home page, but still.** The same big pine headlines with a small numbered label above each part (01, 02, 03), white panels with soft corners, generous space, a dark band of next steps at the end, then the name, large. Nothing moves: no scroll effects and no 3D. A faint still drawing of the helix opens each page and ties it to the home page. Why: these pages carry the research, the sources and who is behind the project, so they should read as calm and serious.
+- **Research.** "What the research found." 01 the core problem, set large like a quote. 02 the two key findings as big figures, with the same reviewed wording as the home page [12] [14]. 03 three numbered gap panels [28] [27]. Then "See all the sources" and "Preview the demo".
+- **Sources.** "Where every fact comes from." Quick links to the three parts. 01 the rule sources, one row each with its kind, title, publisher, the date it was opened and a link. 02 the 39 research sources, numbered as in `sources.md`, with company names withheld and secondary sources tagged. 03 which sources are secondary. Why: "show the source" is a design principle (`00-overview.md`); advice changes over time [16], so each rule source shows its date.
+- **About.** "A student prototype." 01 who built it: Andrea and Chris, Monmouth University, CS 492A Senior Project (initials, no photos). 02 what it is not: not medical advice, no real patients, no company. 03 your privacy: no accounts, no trackers, nothing sent or kept. No company name appears until permission is confirmed (`risks.md`, risk 10).
+- **iPad and phone keep the laptop layout, resized** (Andrea's decision, Nov 11, 2026). iPad: the same header links, the same columns (two findings, three gaps, About's panels two by two) and the helix drawing beside the headline. Phone (below 640 px): the same sections in the same order, columns that cannot fit stack, the helix drawing stays beside the headline, smaller, and the header shows a menu button that opens Research, Sources, About and "Preview the demo". No page scrolls sideways.
+- **The idea and Roadmap pages were removed** (Nov 11, 2026, Andrea's decision). The menu lists only Research, Sources and About. The plan stays in `docs/roadmap.md`.
 
 Screenshot: to add.
 
