@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import messages from '../data/messages.json'
 
 // The five page links in the header. "to" is the path after the "#".
@@ -25,6 +25,10 @@ function PillIcon() {
 
 // Header, page content and footer for the six website pages.
 function SiteLayout() {
+  // The home page story needs room for the 3D stage beside the text, so its content area is wider.
+  // The header and footer keep the same width on every page.
+  const onHome = useLocation().pathname === '/'
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-border bg-surface">
@@ -60,7 +64,7 @@ function SiteLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className={`mx-auto w-full flex-1 px-4 ${onHome ? 'max-w-7xl py-0' : 'max-w-5xl py-8'}`}>
         <Outlet />
       </main>
 

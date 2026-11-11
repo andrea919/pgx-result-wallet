@@ -1,19 +1,10 @@
 import { Link } from 'react-router'
 import messages from '../data/messages.json'
 import type { GeneResults } from './checkMedicine.ts'
+import { BADGE } from './looks.ts'
 import { medicineRow } from './summary.ts'
 
 const text = messages.checkedBar
-
-// Badge colors per look, as on the result card. The written label always goes with them.
-const BADGE = {
-  relevant: 'text-relevant-red bg-relevant-red/10',
-  caution: 'text-caution-ochre bg-caution-ochre/10',
-  typical: 'text-typical-slate bg-typical-slate/10',
-  noData: 'text-no-data-gray bg-no-data-gray/10',
-  notInDemo: 'text-no-data-gray bg-no-data-gray/10',
-  failSafe: 'text-ink bg-ink/10',
-}
 
 type Props = { patientId: string; names: string[]; results: GeneResults }
 
