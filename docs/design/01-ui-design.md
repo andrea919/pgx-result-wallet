@@ -104,15 +104,14 @@ The website has six pages. Each shares the header, the footer and the notices. T
 
 ### Home
 
-Mockup: figure 2.1.
+Status: built, Nov 11, 2026 (redesign). Design canvas: page "Website redesign". Earlier version: mockup 2.1.
 
-- **Header, white.** The name "PGx Result Wallet" with its small pill icon on the left. Page links in the middle: Research, The idea, Roadmap, Sources, About. A pine button "Preview the demo" on the right.
-- **Top section.** On the left, a large headline about genes changing how a medicine works, one short paragraph, and two buttons: "Preview the demo" (pine) and "Read the research" (outlined). Under them, a small line says this is a student prototype with made-up patients that gives no medical advice.
-- **Gene explainer, on the right.** A white card with a gene scale from slower to faster and a short line for each point. The mockup shows four points. The terms must follow the data files (see open questions).
-- **Why it matters.** Three short findings, each with its source: [12], [14] and [26]. No number appears on the site unless it traces to `sources.md`.
-- **How the demo works.** Three numbered steps: choose a made-up patient, check one of seven medicines and read the result with its source, print a one-page summary.
-- **Footer.** Student prototype for CS 492A at Monmouth University, Fall 2026. Not medical advice. Made-up data only.
-- Why: the home page makes the case in one screen and leads to the demo. The proof is only sourced research. Nothing is invented: no quotes, logos or usage numbers (`PRODUCT.md`).
+- **Header, white.** Unchanged: the name with its pill icon, the five page links, "Preview the demo".
+- **One object, short chapters.** A 3D DNA helix (three.js) stays on screen while eight short chapters scroll past, each one headline and one or two lines. The reference was hq60next.com. Why: the old page had too many words; one object that changes as you read shows the idea faster.
+- **The chapters.** Start (headline, "Preview the demo", "Read the research", the prototype note) · six genes (pick one: its base pairs light up and its medicines show) · faster or slower (pick a point on the CYP2D6 scale) · check a medicine (the codeine card changes with the result) · it points to your doctor (the card adds the doctor box and its source) · what a CPIC guideline is (the guideline's codeine table, and how many guidelines, labels and rules the demo uses) · one page for the doctor (a small picture of the printed summary) · why it matters (the three sourced findings, [12], [14], [26]) · the name, large.
+- **All wording from the data.** The story text is in `site.json` (`home.story`); the card text, sources and counts come from `rules.json`, `genes.json`, `medicines.json` and `sources.json` through the same code as the demo.
+- **Motion, by `.claude/rules/motion.md`.** The page scrolls normally (GSAP ScrollTrigger only watches it). Reduced motion: the helix stands still in each chapter's pose and panels appear without sliding. No 3D: a still drawing of the helix. Phone: each chapter's panel sits under its text, and the helix shows only at the start.
+- **Footer.** Unchanged: student prototype, not medical advice, made-up data only.
 
 Screenshot: to add.
 
@@ -252,7 +251,7 @@ Screenshot: to add.
 Mockup: figure 2.5.
 
 - **Before.** A panel with a dashed border: "Add a new test report", a hint "PDF or photo of a lab report." and an outlined button "Upload a report".
-- **After a file is chosen.** The panel shows "Report received", the file name, and an honest note: the demo did not read the file, it was not opened, sent or saved, and the results on the page did not change. This short message is the only motion in the app.
+- **After a file is chosen.** The panel shows "Report received", the file name, and an honest note: the demo did not read the file, it was not opened, sent or saved, and the results on the page did not change. This short message is the only motion in the demo.
 - Why: the demo is about the idea of keeping results together. Reading a report is a later stage. Being honest about it keeps a visitor from thinking their file was used. A visitor should not enter real results: the FTC rule for health apps [35] and the New Jersey consent rule [37] apply to real data.
 
 Screenshot: to add.
