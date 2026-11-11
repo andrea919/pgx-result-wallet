@@ -6,7 +6,7 @@ import ChoosePatientPage from './demo/ChoosePatientPage.tsx'
 import PatientPage from './demo/PatientPage.tsx'
 import SummaryPage from './demo/SummaryPage.tsx'
 import AboutPage from './pages/AboutPage.tsx'
-import HomePage from './pages/HomePage.tsx'
+import HomeStory from './site/home/HomeStory.tsx'
 import IdeaPage from './pages/IdeaPage.tsx'
 import ResearchPage from './pages/ResearchPage.tsx'
 import RoadmapPage from './pages/RoadmapPage.tsx'
@@ -20,14 +20,14 @@ function App() {
       <Routes>
         {/* Website pages share the site header and footer. */}
         <Route element={<SiteLayout />}>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomeStory />} />
           <Route path="/research" element={<ResearchPage />} />
           <Route path="/idea" element={<IdeaPage />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/about" element={<AboutPage />} />
           {/* Any unknown path shows the home page. */}
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<HomeStory />} />
         </Route>
 
         {/* Demo screens share the dark demo header. */}

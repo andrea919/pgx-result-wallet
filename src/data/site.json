@@ -38,38 +38,34 @@
         }
       ]
     },
-    "how": {
-      "title": "How the demo works",
-      "steps": [
-        "Choose a made-up patient with gene results already on file.",
-        "Check one of seven medicines and read what the result means, with its source.",
-        "Print a one-page summary to bring to the doctor."
-      ]
-    },
-    "promise": {
-      "title": "What every answer does",
-      "items": [
-        {
-          "icon": "message",
-          "lead": "Explains, never advises.",
-          "text": "Plain words, no dose numbers, no “take” or “stop”."
-        },
-        {
-          "icon": "document",
-          "lead": "Shows its source.",
-          "text": "Every gene-drug result names its source: a guideline for doctors (CPIC) or the medicine's FDA label, where in it, and the date it was checked."
-        },
-        {
-          "icon": "person",
-          "lead": "Points to the doctor.",
-          "text": "Every result is one piece of information for that conversation."
-        },
-        {
-          "icon": "missing",
-          "lead": "Never falsely reassuring.",
-          "text": "A missing result is shown as missing, not as good news."
-        }
-      ]
+    "story": {
+      "lead": "Keep your gene results. Check a medicine. Bring one page to your doctor.",
+      "scrollHint": "Scroll to see how it works",
+      "chaptersLabel": "Chapters",
+      "chapters": [
+        { "id": "start", "kicker": "PGx Result Wallet", "title": "Your genes can change how a medicine works." },
+        { "id": "genes", "kicker": "01 · Genes", "title": "Six genes. Seven medicines.", "lead": "Each gene changes how the body handles certain medicines.", "hint": "Pick a gene to light it up" },
+        { "id": "speed", "kicker": "02 · Your result", "title": "Faster or slower.", "lead": "A metabolizer result shows how quickly the body processes a medicine.", "hint": "Pick a point on the scale" },
+        { "id": "medicine", "kicker": "03 · A medicine", "title": "Check a medicine.", "lead": "The same medicine can mean something different for different results.", "hint": "Change the result and watch the card" },
+        { "id": "doctor", "kicker": "04 · Every answer", "title": "It points to your doctor.", "lead": "The demo explains. It never tells anyone to take, stop or change a medicine. Every result that comes from a rule shows its source." },
+        { "id": "cpic", "kicker": "05 · The source", "title": "What is a CPIC guideline?", "lead": "Every rule in this demo comes from a CPIC guideline or a medicine's FDA label, with where in it and the date it was opened.", "hint": "Pick a row of the table" },
+        { "id": "summary", "kicker": "06 · For the doctor", "title": "One page to bring to your doctor.", "lead": "All six genes and the medicines checked, in black and white." },
+        { "id": "why", "kicker": "07 · Why it matters", "title": "Results that stay useful.", "lead": "Three findings from the research behind this project." }
+      ],
+      "pickGene": "Pick a gene",
+      "tryResult": "Try a result",
+      "resultLabel": "result:",
+      "exampleNote": "An example with codeine. Pick a result to see the card change.",
+      "cpicGuideline": "Guideline",
+      "cpicTable": "Table 2 · Codeine",
+      "cpicTableNote": "The guideline's table also has an \"indeterminate\" row. The demo leaves that result out.",
+      "fdaLabelNote": "An FDA label is the official information about a medicine that the U.S. Food and Drug Administration approves.",
+      "cpicColumnResult": "CYP2D6 result",
+      "cpicColumnDemo": "What the demo shows",
+      "countGuidelines": "CPIC guidelines",
+      "countLabels": "FDA labels",
+      "countRules": "rules, each with its place in the source and the date it was opened",
+      "wordmark": "PGx Result Wallet"
     }
   },
   "research": {
