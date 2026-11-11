@@ -7,9 +7,7 @@ import PatientPage from './demo/PatientPage.tsx'
 import SummaryPage from './demo/SummaryPage.tsx'
 import AboutPage from './pages/AboutPage.tsx'
 import HomeStory from './site/home/HomeStory.tsx'
-import IdeaPage from './pages/IdeaPage.tsx'
 import ResearchPage from './pages/ResearchPage.tsx'
-import RoadmapPage from './pages/RoadmapPage.tsx'
 import SourcesPage from './pages/SourcesPage.tsx'
 
 // The list of all routes. Each page lives in its own file, so this file rarely changes.
@@ -22,8 +20,6 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomeStory />} />
           <Route path="/research" element={<ResearchPage />} />
-          <Route path="/idea" element={<IdeaPage />} />
-          <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/sources" element={<SourcesPage />} />
           <Route path="/about" element={<AboutPage />} />
           {/* Any unknown path shows the home page. */}
