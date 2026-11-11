@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PGx Result Wallet · Research</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#1E5B45}a:hover{color:#153F31}
+a:focus-visible{outline:3px solid #1E5B45;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722; background: #F4F6F3; min-height: 100%; {{vars}}">
+
+  <!-- Header: the same as the home page, now with three links. -->
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DEE1DE">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+      <a href="HomeStory.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #153F31; font-weight: 700; font-size: 21px; margin-right: auto">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+        PGx Result Wallet
+      </a>
+      <sc-if value="{{notPhone}}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Website" style="display: flex; gap: 26px">
+        <a href="ResearchV2.dc.html" aria-current="page" style="color: #153F31; font-weight: 700; text-decoration: none; padding: 10px 0 7px; border-bottom: 3px solid #1E5B45">Research</a>
+        <a href="SourcesV2.dc.html" style="color: #1D2722; text-decoration: none; padding: 10px 0">Sources</a>
+        <a href="AboutV2.dc.html" style="color: #1D2722; text-decoration: none; padding: 10px 0">About</a>
+      </nav>
+      <a href="ChoosePatient.dc.html" style="background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 10px">Preview the demo</a>
+      </sc-if>
+      <sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-controls="site-menu" aria-label="Menu" style="width: 44px; height: 44px; border: 1px solid #DEE1DE; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2722" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></sc-if>
+          <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2722" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></sc-if>
+        </button>
+      </sc-if>
+    </div>
+  </header>
+  <!-- Phone: the menu the hamburger button opens. The same three pages and the demo button. -->
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="site-menu" aria-label="Website" style="background: #FFFFFF; border-bottom: 1px solid #DEE1DE; padding: 4px var(--side) 18px">
+      <sc-for list="{{menuLinks}}" as="m" hint-placeholder-count="3"><a href="{{m.href}}" aria-current="{{m.current}}" style="{{m.style}}">{{m.label}}</a></sc-for>
+      <a href="ChoosePatient.dc.html" style="display: block; margin-top: 16px; background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 20px; border-radius: 10px; text-align: center">Preview the demo</a>
+    </nav>
+  </sc-if>
+
+  <!-- Page opening: the same big type as the home page, with a still helix. Nothing moves on this page. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--heroPad) var(--side) 40px; display: flex; align-items: center; gap: var(--heroGap)">
+    <div style="flex: 1 1 0; min-width: 0">
+      <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">Research</p>
+      <h1 style="margin: 14px 0 0; font-size: var(--h1); line-height: 1.04; letter-spacing: -0.02em; color: #153F31">What the research found.</h1>
+      <p style="margin: 20px 0 0; font-size: var(--lead); line-height: 1.45; max-width: 32em">A short summary of the paper <i>Genetic and Blood Tests in Prescribing</i>. Each fact ends with its source number.</p>
+    </div>
+    <svg viewBox="0 0 260 560" aria-hidden="true" style="flex: 0 0 auto; width: var(--helixW); height: auto; opacity: 0.55; transform: rotate(-14deg)">
+      <sc-for list="{{rungs}}" as="r" hint-placeholder-count="30"><line x1="{{r.x1}}" y1="{{r.y}}" x2="{{r.x2}}" y2="{{r.y}}" stroke="#C9CFCB" stroke-width="3" stroke-linecap="round"></line></sc-for>
+      <sc-for list="{{segs}}" as="g" hint-placeholder-count="240"><line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="#1E5B45" stroke-width="{{g.w}}" stroke-linecap="round" opacity="{{g.o}}"></line></sc-for>
+    </svg>
+  </section>
+
+  <!-- 01 · The core problem, set large like a quote. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 32px var(--side) 56px">
+    <div style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 22px; padding: var(--padPanel); box-shadow: 0 24px 60px rgba(21,63,49,0.08)">
+      <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #56635C">01 · The core problem</p>
+      <p style="margin: 18px 0 0; font-size: var(--quote); line-height: 1.25; font-weight: 700; color: #153F31; max-width: 26em">Most of the gaps the research found come back to one problem: the patient and the doctor rarely share one clear view of a specific case.</p>
+    </div>
+  </section>
+
+  <!-- 02 · Key findings: the figure large, the sentence under it, the source last. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--side) var(--side) 56px">
+    <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">02 · Key findings</p>
+    <h2 style="margin: 12px 0 0; font-size: var(--h2); line-height: 1.1; color: #153F31">Gene results matter, and testing helps.</h2>
+    <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); gap: 32px">
+      <div style="border-top: 3px solid #1E5B45; padding-top: 20px">
+        <p style="margin: 0; font-size: var(--stat); line-height: 1.05; font-weight: 700; color: #1E5B45">More than 90 percent</p>
+        <p style="margin: 14px 0 0; font-size: 19px">of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.</p>
+        <p style="margin: 10px 0 0; font-size: 15px; color: #56635C"><a href="SourcesV2.dc.html#source-12">Source 12</a>: Vanderbilt news, 2021</p>
+      </div>
+      <div style="border-top: 3px solid #1E5B45; padding-top: 20px">
+        <p style="margin: 0; font-size: var(--stat); line-height: 1.05; font-weight: 700; color: #1E5B45">About 30 percent lower risk</p>
+        <p style="margin: 14px 0 0; font-size: 19px">of side effects that mattered for care, in a large study called PREPARE, for people whose test found a gene result that applied to their medicine, when doctors used the result.</p>
+        <p style="margin: 10px 0 0; font-size: 15px; color: #56635C"><a href="SourcesV2.dc.html#source-14">Source 14</a>: Pharmaceutical Journal, 2023 (PREPARE trial)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Gaps in everyday care: three numbered panels. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--side) var(--side) 64px">
+    <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">03 · Gaps in everyday care</p>
+    <h2 style="margin: 12px 0 0; font-size: var(--h2); line-height: 1.1; color: #153F31">Testing is not yet part of everyday care.</h2>
+    <p style="margin: 14px 0 0; font-size: 19px; max-width: 36em">The research found eight gaps. Three of the biggest:</p>
+    <ol style="list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--c3), minmax(0, 1fr)); gap: 20px">
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 40px; line-height: 1; font-weight: 700; color: #C9CFCB">01</span>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">Results get lost after the first test.</p>
+      </li>
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 40px; line-height: 1; font-weight: 700; color: #C9CFCB">02</span>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">Some doctors are not sure how to act on the results.</p>
+        <p style="margin: auto 0 0; font-size: 15px; color: #56635C"><a href="SourcesV2.dc.html#source-28">Source 28</a>: CAP Today, 2024</p>
+      </li>
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 40px; line-height: 1; font-weight: 700; color: #C9CFCB">03</span>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">Patients often find the reports hard to understand.</p>
+        <p style="margin: auto 0 0; font-size: 15px; color: #56635C"><a href="SourcesV2.dc.html#source-27">Source 27</a>: Amato and others, 2025</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Next steps: the sources, or the demo. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 8px var(--side) 64px">
+    <div style="background: #153F31; color: #FFFFFF; border-radius: 22px; padding: var(--padBand); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px">
+      <p style="margin: 0; flex: 1 1 min(100%, 420px); font-size: var(--cta); font-weight: 700; line-height: 1.25">Every fact on this site traces to a numbered source.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="SourcesV2.dc.html" style="background: #FFFFFF; color: #153F31; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 24px; border-radius: 10px">See all the sources</a>
+        <a href="ChoosePatient.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 12px 22px; border-radius: 10px; border: 2px solid #FFFFFF">Preview the demo</a>
+      </div>
+    </div>
+  </section>
+
+  <p aria-hidden="true" style="max-width: 1240px; margin: 0 auto; padding: 0 var(--side); box-sizing: border-box; font-size: var(--wm); line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; color: #153F31; white-space: nowrap; overflow: hidden">PGx Result Wallet</p>
+  <footer style="border-top: 1px solid #DEE1DE; background: #FFFFFF; margin-top: 24px">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; color: #56635C; font-size: 16px">
+      <p style="margin: 0">Student prototype. Not medical advice. Made-up data only.</p>
+      <p style="margin: 0">CS 492A, Monmouth University, Fall 2026.</p>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["laptop","tablet","phone"],"default":"laptop"},"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false };
+  }
+
+  // Sizes for each device. The layout is the laptop's on every device, only resized.
+  layout(page) {
+    const device = this.props.device || 'laptop';
+    const sizes = {
+      laptop: { h1: '64px', h2: '44px', stat: '48px', wm: '132px', heroPad: '72px', padPanel: '48px 56px', padBand: '40px 48px', quote: '36px', h2s: '36px', cta: '28px', lead: '21px', h3s: '32px', padNote: '30px 32px', helixW: '220px', side: '24px', c2: '2', c3: '3', heroGap: '40px' },
+      tablet: { h1: '52px', h2: '38px', stat: '40px', wm: '84px', heroPad: '56px', padPanel: '36px 40px', padBand: '32px 36px', quote: '30px', h2s: '32px', cta: '24px', lead: '20px', h3s: '28px', padNote: '24px 26px', helixW: '160px', side: '32px', c2: '2', c3: '3', heroGap: '28px' },
+      phone: { h1: '38px', h2: '30px', stat: '32px', wm: '42px', heroPad: '32px', padPanel: '24px 20px', padBand: '24px 20px', quote: '23px', h2s: '26px', cta: '21px', lead: '18px', h3s: '24px', padNote: '20px 18px', helixW: '84px', side: '16px', c2: '1', c3: '1', heroGap: '12px' }
+    }[device] || {};
+    const vars = Object.entries(sizes).map(([k, v]) => '--' + k + ': ' + v).join('; ');
+    const open = this.state.menuOpen && device === 'phone';
+    const pages = [['Research', 'ResearchV2.dc.html', 'research'], ['Sources', 'SourcesV2.dc.html', 'sources'], ['About', 'AboutV2.dc.html', 'about']];
+    return {
+      vars, isPhone: device === 'phone', notPhone: device !== 'phone', menuOpen: open, menuClosed: !open, menuExpanded: open ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      menuLinks: pages.map(([label, href, id]) => ({ label, href, current: id === page ? 'page' : 'false',
+        style: 'display: block; padding: 14px 4px; border-bottom: 1px solid #E8EBE8; text-decoration: none; font-size: 19px; ' + (id === page ? 'color: #153F31; font-weight: 700' : 'color: #1D2722') }))
+    };
+  }
+
+  renderVals() {
+    // A still helix, drawn as short lines so the far side looks fainter. Nothing moves.
+    const W = 260, H = 560, R = 80, T = 2.3;
+    const at = (t, ph) => { const a = t * T * Math.PI * 2 + ph; return { x: W / 2 + Math.cos(a) * R, y: 10 + t * (H - 20), d: Math.sin(a) }; };
+    const segs = [];
+    [0, Math.PI].forEach((ph) => { for (let i = 0; i < 120; i++) { const p = at(i / 120, ph), q = at((i + 1) / 120, ph), d = (p.d + q.d) / 2;
+      segs.push({ x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: q.x.toFixed(1), y2: q.y.toFixed(1), w: (7 + 3 * d).toFixed(1), o: (0.35 + 0.65 * (d + 1) / 2).toFixed(2) }); } });
+    const rungs = Array.from({ length: 30 }, (_, k) => { const t = (k + 0.5) / 30, a = at(t, 0), b = at(t, Math.PI); return { x1: a.x.toFixed(1), x2: b.x.toFixed(1), y: a.y.toFixed(1) }; });
+    return Object.assign({ segs, rungs }, this.layout('research'));
+  }
+}
+</script>
+</body>
+</html>
