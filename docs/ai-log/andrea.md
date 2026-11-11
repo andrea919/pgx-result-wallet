@@ -221,3 +221,24 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Chose: preview page before printing; "not in this demo" and "can't be shown" checks go into the summary; disabled button with a hint when nothing is checked; compact layout.
   - Changed: replaced the large warning box with one bold line under the title, as the rules require a notice at the top.
   - About four medicines per page, a longer list continues on page two: to confirm.
+
+### Nov 11, 2026 — Redesign the website home page as a scroll story with a 3D helix
+
+- **Task:** make the website less static and wordy: a scroll story around one 3D object, like hq60next.com, designed on the canvas first, then built
+- **Prompt summary:** the website is too static and has too many words; I want it to scroll like hq60next.com with a main object that shows the purpose; add the skills we need (three.js and anything else), then the canvas, then build it; later: more interactive, better DNA, and a chapter on what a CPIC guideline is
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas)
+- **Result:**
+  - Skills: three.js (7, CloudAI-X, MIT) and GSAP (5, official, MIT) in `.claude/skills/`, read in full before copying; a new `.claude/rules/motion.md`.
+  - Rules: `DESIGN.md`, `PRODUCT.md` and `.claude/rules/ui.md` now allow scroll motion and one 3D object on the website only; the demo and the summary stay still.
+  - Canvas: a "Website redesign" page with the scroll story, one frame per chapter and a phone view.
+  - App: the new home page in `src/site/home/` (`HomeStory.tsx`, `Helix.tsx`, `HelixStill.tsx`, `StoryPanels.tsx`, `storyData.ts`, `useMedia.ts`), wording in `site.json` (`home.story`), the badge colors shared in `src/demo/looks.ts`. Old `src/pages/HomePage.tsx` removed. New dependencies: `three`, `gsap`, `@gsap/react`, `@types/three`.
+- **Checked:**
+  - Tests (286), lint and build pass. The 3D code loads only on the home page (126 KB compressed).
+  - In the browser at laptop and phone width: every chapter, the gene picker, the scale and the codeine card (Normal shows the not-safe line), the CPIC table, no sideways scroll, no console errors. Fixed: beads poking through the strands, the helix not fading, the wordmark cut off.
+  - The three statistics use Chris's reviewed wording from `site.json`, not the shorter canvas text.
+  - `safety-reviewer` run. Fixed its three blocking points: the not-safe line under the CPIC table, the doctor box on every example card, and the panels moved into their chapters so keyboard and screen reader order matches the page. Also fixed: draft notice on the example card, "every answer shows its source" reworded, FDA labels counted only when a rule cites them (7, not 8), a note on the guideline's left-out "indeterminate" row, icons on every badge, the safety tint kept for the doctor box only, a fallback when the 3D drawing is lost, a lighter helix on phones. New tests in `src/tests/home-story.test.ts` (293 pass).
+  - Not yet checked: reduced motion on a real device, VoiceOver, Safari and Firefox, a slow phone.
+- **Kept or changed:**
+  - Kept the header as it is.
+  - Asked for: more interactive pictures, a better-looking 3D DNA, and a chapter on CPIC guidelines.
+  - Chose the helix → card → summary story and all three skill groups.
