@@ -242,3 +242,12 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Kept the header as it is.
   - Asked for: more interactive pictures, a better-looking 3D DNA, and a chapter on CPIC guidelines.
   - Chose the helix → card → summary story and all three skill groups.
+
+### Nov 11, 2026 — Copy the redesigned canvas into the design folder
+
+- **Task:** put the current design canvas in `docs/design/canvas/`, so the redesign is in the project and not only on claude.ai
+- **Prompt summary:** did you upload the redesign in the design folder in docs? Yes, copy it
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** all 33 canvas files downloaded into `docs/design/canvas/` (the doctor summary boards, the home page scroll story and its frames, the new Research, Sources and About pages, their iPad and phone boards, and the updated demo boards). The README now groups them as redesign, demo and summary, and historical. The three.js file the canvas uses was not copied (the app takes `three` from npm).
+- **Checked:** the file list matches the canvas's own index (`canvas.json`); diff read.
+- **Kept or changed:** asked for the copy after noticing the folder was out of date.

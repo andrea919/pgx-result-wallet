@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · scroll story on a phone</title>
+<script src="./support.js"></script>
+<script src="/_blob/5db604ac5eba3fcc515f028d9ae005e6"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<!-- Three moments of the same story at phone width: the text sits above the object, the dots run along the bottom. -->
+<div style="width: 1300px; height: 900px; box-sizing: border-box; padding: 28px 40px; background: #E4E8E5; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; display: flex; justify-content: space-between">
+  <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #C9CFCB; background: #F4F6F3">
+    <dc-import name="HomeStory" chapter="0" compact="true" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #C9CFCB; background: #F4F6F3">
+    <dc-import name="HomeStory" chapter="3" compact="true" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; border: 1px solid #C9CFCB; background: #F4F6F3">
+    <dc-import name="HomeStory" chapter="6" compact="true" hint-size="390px,844px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
