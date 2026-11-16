@@ -99,7 +99,7 @@ Each result type has exactly one color, used for its badge and its card edge:
 
 ## Layout
 
-- **Website pages:** a header with the name, page links and "Preview the demo". Home has a headline with one short paragraph next to the "one gene, four speeds" explainer, then "Why it matters" (three sourced findings) and "How the demo works". The other pages share one text layout.
+- **Website pages:** Home, Research, Sources and About. A header with the name, the three page links and "Preview the demo". Home tells the idea as a scroll story around a 3D helix (`.claude/rules/motion.md`). Research, Sources and About share its look (big headlines, numbered sections, white panels, the large name at the end) but stand still. Details in `docs/design/01-ui-design.md`.
 - **Choose a patient:** the five made-up patients as rows, not a grid of boxes, so they are easy to compare. Each row says what the patient shows, plus a gene count.
 - **Patient page (laptop):** two columns. Left: the patient, six gene results on speed scales, and the upload panel. Right: the medicine search with suggestions, the result card, then the medicines checked so far and the print button. The card always sits next to the gene results it comes from.
 - **Phone:** one column. The search and the card come first; the gene results move to their own view with the same scales.

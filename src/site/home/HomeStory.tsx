@@ -223,10 +223,6 @@ function HomeStory() {
         )}
       </div>
 
-      {/* The ending: the name, large, like a signature. The site footer below keeps the notice. */}
-      <p aria-hidden="true" className="m-0 mt-10 overflow-hidden text-[clamp(2.4rem,9.4vw,8.4rem)] leading-[0.9] font-bold tracking-[-0.04em] whitespace-nowrap text-pine-deep">
-        {story.wordmark}
-      </p>
     </>
   )
 }

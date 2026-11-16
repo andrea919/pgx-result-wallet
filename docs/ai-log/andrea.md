@@ -243,6 +243,25 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Asked for: more interactive pictures, a better-looking 3D DNA, and a chapter on CPIC guidelines.
   - Chose the helix → card → summary story and all three skill groups.
 
+### Nov 11, 2026 — Redesign Research, Sources and About; remove The idea and Roadmap
+
+- **Task:** a three-link menu (Research, Sources, About), with the three pages in the home page's look but still, and working well on iPad and phone; designed on the canvas first
+- **Prompt summary:** list only Research, Sources and About in the menu, as three pages that respect the landing page's design but stay static and serious; make sure iPad and phone work before building, design them on the canvas, then build
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas)
+- **Result:**
+  - Canvas: the three pages on the "Website redesign" page, plus an iPad and a phone board for each and an iPad view of the home story.
+  - App: `ResearchPage.tsx`, `SourcesPage.tsx`, `AboutPage.tsx` rebuilt with new shared parts in `PageParts.tsx` (page opening with a still helix, numbered sections, panels, a dark band of next steps); the large name moved into `SiteLayout.tsx` for every website page; `IdeaPage.tsx` and `RoadmapPage.tsx` removed; wording in `site.json`; new `src/tests/website-pages.test.ts`.
+  - Docs: `DESIGN.md`, `PRODUCT.md`, `docs/roadmap.md`, `docs/design/00-overview.md`, `docs/design/01-ui-design.md`, the canvas README.
+- **Checked:**
+  - Tests (297), lint and build pass.
+  - In the browser at 1440, 820 and 375 px: no sideways scroll on any page (fixed a tilted helix drawing that stuck out at iPad width), the menu fits on a phone, source tags jump to their entry, no console errors.
+  - `safety-reviewer` run. Fixed: a false privacy claim (the chosen patient is in the page address, so a reload does not clear it; also corrected in `PRODUCT.md` and the overview), a fourth "What it is not" item on the demo's limits (from the removed Idea page), "every fact has a source" softened, safety tests now cover the About headlines, quick links move keyboard focus.
+  - Left for the team: older roadmap lines (documentation published on the website, "confirm whether a teammate joins", upload listed as out of scope).
+- **Kept or changed:**
+  - Chose to delete The idea and Roadmap (not fold them in) and to design on the canvas first.
+  - Asked for iPad and phone versions to be designed and checked before building.
+  - Andrea's review: the first iPad and phone designs were wrong. Redone so iPad and phone keep the laptop layout, resized; the phone gets a hamburger menu. Canvas pages now take a laptop, iPad or phone setting instead of the screen width.
+
 ### Nov 11, 2026 — Copy the redesigned canvas into the design folder
 
 - **Task:** put the current design canvas in `docs/design/canvas/`, so the redesign is in the project and not only on claude.ai

@@ -1,7 +1,9 @@
 {
   "buttons": {
     "previewDemo": "Preview the demo",
-    "readResearch": "Read the research"
+    "readResearch": "Read the research",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   },
   "home": {
     "eyebrow": "Gene results · medicines · your doctor",
@@ -43,14 +45,57 @@
       "scrollHint": "Scroll to see how it works",
       "chaptersLabel": "Chapters",
       "chapters": [
-        { "id": "start", "kicker": "PGx Result Wallet", "title": "Your genes can change how a medicine works." },
-        { "id": "genes", "kicker": "01 · Genes", "title": "Six genes. Seven medicines.", "lead": "Each gene changes how the body handles certain medicines.", "hint": "Pick a gene to light it up" },
-        { "id": "speed", "kicker": "02 · Your result", "title": "Faster or slower.", "lead": "A metabolizer result shows how quickly the body processes a medicine.", "hint": "Pick a point on the scale" },
-        { "id": "medicine", "kicker": "03 · A medicine", "title": "Check a medicine.", "lead": "The same medicine can mean something different for different results.", "hint": "Change the result and watch the card" },
-        { "id": "doctor", "kicker": "04 · Every answer", "title": "It points to your doctor.", "lead": "The demo explains. It never tells anyone to take, stop or change a medicine. Every result that comes from a rule shows its source." },
-        { "id": "cpic", "kicker": "05 · The source", "title": "What is a CPIC guideline?", "lead": "Every rule in this demo comes from a CPIC guideline or a medicine's FDA label, with where in it and the date it was opened.", "hint": "Pick a row of the table" },
-        { "id": "summary", "kicker": "06 · For the doctor", "title": "One page to bring to your doctor.", "lead": "All six genes and the medicines checked, in black and white." },
-        { "id": "why", "kicker": "07 · Why it matters", "title": "Results that stay useful.", "lead": "Three findings from the research behind this project." }
+        {
+          "id": "start",
+          "kicker": "PGx Result Wallet",
+          "title": "Your genes can change how a medicine works."
+        },
+        {
+          "id": "genes",
+          "kicker": "01 · Genes",
+          "title": "Six genes. Seven medicines.",
+          "lead": "Each gene changes how the body handles certain medicines.",
+          "hint": "Pick a gene to light it up"
+        },
+        {
+          "id": "speed",
+          "kicker": "02 · Your result",
+          "title": "Faster or slower.",
+          "lead": "A metabolizer result shows how quickly the body processes a medicine.",
+          "hint": "Pick a point on the scale"
+        },
+        {
+          "id": "medicine",
+          "kicker": "03 · A medicine",
+          "title": "Check a medicine.",
+          "lead": "The same medicine can mean something different for different results.",
+          "hint": "Change the result and watch the card"
+        },
+        {
+          "id": "doctor",
+          "kicker": "04 · Every answer",
+          "title": "It points to your doctor.",
+          "lead": "The demo explains. It never tells anyone to take, stop or change a medicine. Every result that comes from a rule shows its source."
+        },
+        {
+          "id": "cpic",
+          "kicker": "05 · The source",
+          "title": "What is a CPIC guideline?",
+          "lead": "Every rule in this demo comes from a CPIC guideline or a medicine's FDA label, with where in it and the date it was opened.",
+          "hint": "Pick a row of the table"
+        },
+        {
+          "id": "summary",
+          "kicker": "06 · For the doctor",
+          "title": "One page to bring to your doctor.",
+          "lead": "All six genes and the medicines checked, in black and white."
+        },
+        {
+          "id": "why",
+          "kicker": "07 · Why it matters",
+          "title": "Results that stay useful.",
+          "lead": "Three findings from the research behind this project."
+        }
       ],
       "pickGene": "Pick a gene",
       "tryResult": "Try a result",
@@ -70,24 +115,15 @@
   },
   "research": {
     "title": "Research",
-    "intro": "This page summarizes the research paper Genetic and Blood Tests in Prescribing. Each fact ends with a source number. It links to the Sources page.",
+    "headline": "What the research found.",
+    "intro": "A short summary of the research paper Genetic and Blood Tests in Prescribing. Facts from a source end with its number.",
     "problemTitle": "The core problem",
     "problem": "Most of the gaps the research found come back to one problem: the patient and the doctor rarely share one clear view of a specific case.",
     "findingsTitle": "Key findings",
-    "findings": [
-      {
-        "text": "More than 90 percent of people are estimated to carry at least one gene variant that can change how a medicine should be prescribed.",
-        "sourceNumber": 12,
-        "sourceLabel": "Vanderbilt news, 2021"
-      },
-      {
-        "text": "Testing helps. In a large study called PREPARE, people whose test found a gene result that applied to their medicine had about 30 percent lower risk of side effects that mattered for care, when doctors used the result.",
-        "sourceNumber": 14,
-        "sourceLabel": "Pharmaceutical Journal, 2023 (PREPARE trial)"
-      }
-    ],
+    "findingsHeadline": "Gene results matter, and testing helps.",
     "gapsTitle": "Gaps in everyday care",
-    "gapsIntro": "Testing is not yet part of everyday care. The research found eight gaps. Three of the biggest:",
+    "gapsHeadline": "Testing is not yet part of everyday care.",
+    "gapsIntro": "The research found eight gaps. Three of the biggest:",
     "gaps": [
       {
         "text": "Results get lost after the first test."
@@ -103,92 +139,8 @@
         "sourceLabel": "Amato and others, 2025"
       }
     ],
+    "ctaText": "Check the numbered sources behind the research and the rules.",
     "sourcesLink": "See all the sources"
-  },
-  "idea": {
-    "title": "The idea",
-    "problemTitle": "The problem",
-    "problem": [
-      "Gene results can change how a medicine works for a person. But the patient and the doctor rarely share one clear view of a specific case.",
-      "Results get lost after the first test. Some doctors are not sure how to act on them. Patients often find the reports hard to understand."
-    ],
-    "ideaTitle": "The idea",
-    "idea": "The PGx Result Wallet and Medication Checker is a small website. PGx is short for pharmacogenomics, which is how genes affect medicines. A person keeps their gene results, checks how a medicine relates to them, and brings a summary to their doctor.",
-    "doesTitle": "What the demo does",
-    "does": [
-      "Lets you pick a made-up patient.",
-      "Shows that patient's gene results for six genes. The results are already on file and cannot be edited.",
-      "Lets you pick a test report to upload. The page says \"Report received\". The file is never opened, sent or kept, and the results stay the same.",
-      "Lets you search one of seven medicines.",
-      "Shows how the medicine relates to the results: a result type, a plain explanation, the source of the rule, and a message that points to the doctor.",
-      "Prints a one-page summary for the doctor."
-    ],
-    "doesNotTitle": "What the demo does not do",
-    "doesNot": [
-      "Give treatment or dose advice. It explains and points to the doctor.",
-      "Say a medicine is safe. A typical result never means a medicine is safe.",
-      "Use real data. Only made-up patients are used.",
-      "Send or save anything. Everything stays in the browser's memory, and a reload clears it.",
-      "Read the uploaded report. Reading reports comes in a later stage, not this term.",
-      "Have accounts or a server behind it.",
-      "Use blood values, such as kidney function, drug levels or INR (a blood clotting test).",
-      "Check one medicine against another."
-    ]
-  },
-  "roadmap": {
-    "title": "Roadmap",
-    "intro": "Six steps in order, from Oct 14 to Dec 22, 2026. The dates follow Monmouth's Fall 2026 registrar calendar. The presentation date is set by the professor.",
-    "stepsTitle": "The six steps",
-    "whenLabel": "When:",
-    "goalLabel": "Goal:",
-    "checkpointLabel": "Checkpoint:",
-    "steps": [
-      {
-        "title": "Step 1. Wrap up the research and lock the scope",
-        "when": "Oct 14 to Oct 20",
-        "goal": "Close the research and agree on exactly what the demo will cover.",
-        "checkpoint": "The professor signs off on the research and the scope."
-      },
-      {
-        "title": "Step 2. Design the demo",
-        "when": "Oct 21 to Nov 1",
-        "goal": "Decide what the demo looks like and what it says, before writing any code.",
-        "checkpoint": "Screens and content agreed."
-      },
-      {
-        "title": "Step 3. Build the project website",
-        "when": "Oct 26 to Nov 8, overlapping the end of design",
-        "goal": "A live website that holds everything about the project.",
-        "checkpoint": "The site is live by Nov 8."
-      },
-      {
-        "title": "Step 4. Build the demo frontend prototype",
-        "when": "Nov 2 to Dec 4, with a pause for Thanksgiving break (Nov 25 to Nov 29)",
-        "goal": "A demo that works from start to finish in the browser.",
-        "checkpoint": "The demo works end to end by Dec 4."
-      },
-      {
-        "title": "Step 5. Write the documentation",
-        "when": "Nov 16 to Dec 9, written alongside the build",
-        "goal": "Anyone can understand the project, use the demo, and check the facts.",
-        "checkpoint": "Documentation complete by Dec 9."
-      },
-      {
-        "title": "Step 6. Prepare and give the class presentation",
-        "when": "Prep: Dec 5 to Dec 11. Presentation: Dec 14 to Dec 22, on the date the professor sets",
-        "goal": "Present the research findings first, then a live demo.",
-        "checkpoint": null
-      }
-    ],
-    "laterTitle": "Not this term",
-    "laterIntro": "These ideas stay out of scope. They go under next steps in the presentation.",
-    "later": [
-      "A real backend with real accounts and logins",
-      "Reading an uploaded lab report",
-      "The blood-value layer (kidney function, drug levels, INR)",
-      "Checks between two or more drugs",
-      "Doctor accounts and alerts"
-    ]
   },
   "sources": {
     "title": "Sources",
@@ -238,22 +190,61 @@
     ],
     "rulesTitle": "Rule sources",
     "rulesIntro": "The gene-drug rules in the demo cite only primary sources: CPIC guidelines or FDA labels. News articles and summaries are not enough.",
-    "openedLabel": "Opened"
+    "openedLabel": "Opened",
+    "headline": "Where every fact comes from.",
+    "rulesKicker": "The rules",
+    "researchKicker": "The research",
+    "secondaryKicker": "A note on the sources",
+    "onThisPage": "On this page",
+    "openSource": "Open source"
   },
   "about": {
     "title": "About",
+    "headline": "A student prototype.",
+    "intro": "The PGx Result Wallet was built for CS 492A at Monmouth University, in Fall 2026, by a team of two.",
     "builtTitle": "Who built it",
-    "built": [
-      "The PGx Result Wallet was built for CS 492A at Monmouth University, in Fall 2026.",
-      "It is a student prototype made by a team of two."
+    "team": [
+      {
+        "name": "Andrea",
+        "detail": "Monmouth University · CS 492A Senior Project"
+      },
+      {
+        "name": "Chris",
+        "detail": "Monmouth University · CS 492A Senior Project"
+      }
     ],
-    "teamNamesTodo": "TODO: names to add",
-    "teamNamesShown": "Team names: to add",
     "notTitle": "What it is not",
+    "notHeadline": "Read this before you use the demo.",
     "not": [
-      "It is not medical advice. Talk to your doctor about your medicines.",
-      "It has no real patients and no real test results. Every patient is made up.",
-      "It is not tied to any company and shows no company branding."
-    ]
+      {
+        "icon": "person",
+        "headline": "It is not medical advice.",
+        "text": "Talk to your doctor about your medicines."
+      },
+      {
+        "icon": "document",
+        "headline": "It has no real patients and no real test results.",
+        "text": "Every patient is made up."
+      },
+      {
+        "icon": "building",
+        "headline": "It is not tied to any company.",
+        "text": "It shows no company branding."
+      },
+      {
+        "icon": "search",
+        "headline": "It covers only six genes and seven medicines.",
+        "text": "A medicine that is not listed may still interact with a person's genes. The demo does not check medicines against each other."
+      }
+    ],
+    "privacyTitle": "Your privacy",
+    "privacyHeadline": "This app sends and keeps nothing you do here.",
+    "privacy": [
+      "No accounts and no sign-in.",
+      "No analytics, trackers, or outside fonts and scripts.",
+      "The medicines you check stay in this browser tab, and reloading the page clears them. The patient you choose shows in the page address.",
+      "An uploaded report is never opened, sent or saved."
+    ],
+    "ctaText": "Choose a made-up patient, check a medicine, and print a summary for the doctor."
   }
 }
