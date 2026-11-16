@@ -34,7 +34,7 @@ const POSES: HelixPose[] = [
 const PHONE_POSE: HelixPose = { x: 0, y: 0, scale: 0.85, opacity: 1, tilt: -0.3 }
 
 // Where each panel sits beside its chapter's text on a laptop.
-const PANEL_PLACE = ['', 'lg:w-[340px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[470px] lg:justify-self-end', 'lg:justify-self-center', 'lg:w-[460px] lg:justify-self-end']
+const PANEL_PLACE = ['', 'lg:w-[340px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[460px] lg:justify-self-end', 'lg:w-[470px] lg:justify-self-end', 'lg:w-[340px] lg:justify-self-end lg:mr-6', 'lg:w-[460px] lg:justify-self-end']
 
 // The home page: one object (a DNA helix) and short chapters that scroll past it (.claude/rules/motion.md).
 // Each chapter holds its text and its panel, in reading order, so keyboard and screen reader users meet
