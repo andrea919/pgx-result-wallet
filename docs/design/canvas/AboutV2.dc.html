@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PGx Result Wallet · About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#1E5B45}a:hover{color:#153F31}
+a:focus-visible{outline:3px solid #1E5B45;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722; background: #F4F6F3; min-height: 100%; {{vars}}">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DEE1DE">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+      <a href="HomeStory.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #153F31; font-weight: 700; font-size: 21px; margin-right: auto">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="5.5" y1="12" x2="8.5" y2="12"></line></svg>
+        PGx Result Wallet
+      </a>
+      <sc-if value="{{notPhone}}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Website" style="display: flex; gap: 26px">
+        <a href="ResearchV2.dc.html" style="color: #1D2722; text-decoration: none; padding: 10px 0">Research</a>
+        <a href="SourcesV2.dc.html" style="color: #1D2722; text-decoration: none; padding: 10px 0">Sources</a>
+        <a href="AboutV2.dc.html" aria-current="page" style="color: #153F31; font-weight: 700; text-decoration: none; padding: 10px 0 7px; border-bottom: 3px solid #1E5B45">About</a>
+      </nav>
+      <a href="ChoosePatient.dc.html" style="background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 10px">Preview the demo</a>
+      </sc-if>
+      <sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuExpanded}}" aria-controls="site-menu" aria-label="Menu" style="width: 44px; height: 44px; border: 1px solid #DEE1DE; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2722" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></sc-if>
+          <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D2722" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></sc-if>
+        </button>
+      </sc-if>
+    </div>
+  </header>
+  <!-- Phone: the menu the hamburger button opens. The same three pages and the demo button. -->
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="site-menu" aria-label="Website" style="background: #FFFFFF; border-bottom: 1px solid #DEE1DE; padding: 4px var(--side) 18px">
+      <sc-for list="{{menuLinks}}" as="m" hint-placeholder-count="3"><a href="{{m.href}}" aria-current="{{m.current}}" style="{{m.style}}">{{m.label}}</a></sc-for>
+      <a href="ChoosePatient.dc.html" style="display: block; margin-top: 16px; background: #1E5B45; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 20px; border-radius: 10px; text-align: center">Preview the demo</a>
+    </nav>
+  </sc-if>
+
+  <!-- Page opening: the home page's type, with a still helix. Nothing moves on this page. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--heroPad) var(--side) 32px; display: flex; align-items: center; gap: var(--heroGap)">
+    <div style="flex: 1 1 0; min-width: 0">
+      <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">About</p>
+      <h1 style="margin: 14px 0 0; font-size: var(--h1); line-height: 1.04; letter-spacing: -0.02em; color: #153F31">A student prototype.</h1>
+      <p style="margin: 20px 0 0; font-size: var(--lead); line-height: 1.45; max-width: 32em">The PGx Result Wallet was built for CS 492A at Monmouth University, in Fall 2026, by a team of two.</p>
+    </div>
+    <svg viewBox="0 0 260 560" aria-hidden="true" style="flex: 0 0 auto; width: var(--helixW); height: auto; opacity: 0.55; transform: rotate(-14deg)">
+      <sc-for list="{{rungs}}" as="r" hint-placeholder-count="30"><line x1="{{r.x1}}" y1="{{r.y}}" x2="{{r.x2}}" y2="{{r.y}}" stroke="#C9CFCB" stroke-width="3" stroke-linecap="round"></line></sc-for>
+      <sc-for list="{{segs}}" as="g" hint-placeholder-count="240"><line x1="{{g.x1}}" y1="{{g.y1}}" x2="{{g.x2}}" y2="{{g.y2}}" stroke="#1E5B45" stroke-width="{{g.w}}" stroke-linecap="round" opacity="{{g.o}}"></line></sc-for>
+    </svg>
+  </section>
+
+  <!-- 01 · Who built it. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 32px var(--side) 48px">
+    <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">01 · Who built it</p>
+    <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); gap: 20px">
+      <div style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; align-items: center; gap: 18px; box-shadow: 0 24px 60px rgba(21,63,49,0.06)">
+        <span aria-hidden="true" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #1E5B45; color: #153F31; font-weight: 700; font-size: 26px; display: flex; align-items: center; justify-content: center">A</span>
+        <span><b style="font-size: 24px">Andrea</b><br><span style="color: #56635C">Monmouth University · CS 492A Senior Project</span></span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; align-items: center; gap: 18px; box-shadow: 0 24px 60px rgba(21,63,49,0.06)">
+        <span aria-hidden="true" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #1E5B45; color: #153F31; font-weight: 700; font-size: 26px; display: flex; align-items: center; justify-content: center">C</span>
+        <span><b style="font-size: 24px">Chris</b><br><span style="color: #56635C">Monmouth University · CS 492A Senior Project</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · What it is not: the three promises, large and plain. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--side) var(--side) 56px">
+    <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">02 · What it is not</p>
+    <h2 style="margin: 12px 0 0; font-size: var(--h2); line-height: 1.1; color: #153F31">Read this before you use the demo.</h2>
+    <ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); gap: 20px">
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">It is not medical advice.</p>
+        <p style="margin: 0; color: #56635C">Talk to your doctor about your medicines.</p>
+      </li>
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">It has no real patients and no real test results.</p>
+        <p style="margin: 0; color: #56635C">Every patient is made up.</p>
+      </li>
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V8l7-4 7 4v13"></path><line x1="9" y1="21" x2="9" y2="13"></line><line x1="15" y1="21" x2="15" y2="13"></line></svg>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">It is not tied to any company.</p>
+        <p style="margin: 0; color: #56635C">It shows no company branding.</p>
+      </li>
+      <li style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+        <p style="margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3">It covers only six genes and seven medicines.</p>
+        <p style="margin: 0; color: #56635C">A medicine that is not listed may still interact with a person's genes. The demo does not check medicines against each other.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 03 · Your privacy, plainly. -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: var(--side) var(--side) 56px">
+    <div style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 22px; padding: var(--padBand); display: flex; flex-wrap: wrap; gap: 24px 56px">
+      <div style="flex: 1 1 min(100%, 300px)">
+        <p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1E5B45">03 · Your privacy</p>
+        <h2 style="margin: 12px 0 0; font-size: var(--h2s); line-height: 1.15; color: #153F31">This app sends and keeps nothing you do here.</h2>
+      </div>
+      <ul style="flex: 1 1 min(100%, 420px); margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 19px">
+        <li>No accounts and no sign-in.</li>
+        <li>No analytics, trackers, or outside fonts and scripts.</li>
+        <li>The medicines you check stay in this browser tab, and reloading the page clears them. The patient you choose shows in the page address.</li>
+        <li>An uploaded report is never opened, sent or saved.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="max-width: 1240px; margin: 0 auto; padding: 8px var(--side) 64px">
+    <div style="background: #153F31; color: #FFFFFF; border-radius: 22px; padding: var(--padBand); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px">
+      <p style="margin: 0; flex: 1 1 min(100%, 420px); font-size: var(--cta); font-weight: 700; line-height: 1.25">Choose a made-up patient, check a medicine, and print a summary for the doctor.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="ChoosePatient.dc.html" style="background: #FFFFFF; color: #153F31; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 24px; border-radius: 10px">Preview the demo</a>
+        <a href="ResearchV2.dc.html" style="color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 12px 22px; border-radius: 10px; border: 2px solid #FFFFFF">Read the research</a>
+      </div>
+    </div>
+  </section>
+
+  <p aria-hidden="true" style="max-width: 1240px; margin: 0 auto; padding: 0 var(--side); box-sizing: border-box; font-size: var(--wm); line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; color: #153F31; white-space: nowrap; overflow: hidden">PGx Result Wallet</p>
+  <footer style="border-top: 1px solid #DEE1DE; background: #FFFFFF; margin-top: 24px">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; color: #56635C; font-size: 16px">
+      <p style="margin: 0">Student prototype. Not medical advice. Made-up data only.</p>
+      <p style="margin: 0">CS 492A, Monmouth University, Fall 2026.</p>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"device":{"editor":"enum","options":["laptop","tablet","phone"],"default":"laptop"},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false };
+  }
+
+  // Sizes for each device. The layout is the laptop's on every device, only resized.
+  layout(page) {
+    const device = this.props.device || 'laptop';
+    const sizes = {
+      laptop: { h1: '64px', h2: '44px', stat: '48px', wm: '132px', heroPad: '72px', padPanel: '48px 56px', padBand: '40px 48px', quote: '36px', h2s: '36px', cta: '28px', lead: '21px', h3s: '32px', padNote: '30px 32px', helixW: '220px', side: '24px', c2: '2', c3: '3', heroGap: '40px' },
+      tablet: { h1: '52px', h2: '38px', stat: '40px', wm: '84px', heroPad: '56px', padPanel: '36px 40px', padBand: '32px 36px', quote: '30px', h2s: '32px', cta: '24px', lead: '20px', h3s: '28px', padNote: '24px 26px', helixW: '160px', side: '32px', c2: '2', c3: '3', heroGap: '28px' },
+      phone: { h1: '38px', h2: '30px', stat: '32px', wm: '42px', heroPad: '32px', padPanel: '24px 20px', padBand: '24px 20px', quote: '23px', h2s: '26px', cta: '21px', lead: '18px', h3s: '24px', padNote: '20px 18px', helixW: '84px', side: '16px', c2: '1', c3: '1', heroGap: '12px' }
+    }[device] || {};
+    const vars = Object.entries(sizes).map(([k, v]) => '--' + k + ': ' + v).join('; ');
+    const open = this.state.menuOpen && device === 'phone';
+    const pages = [['Research', 'ResearchV2.dc.html', 'research'], ['Sources', 'SourcesV2.dc.html', 'sources'], ['About', 'AboutV2.dc.html', 'about']];
+    return {
+      vars, isPhone: device === 'phone', notPhone: device !== 'phone', menuOpen: open, menuClosed: !open, menuExpanded: open ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      menuLinks: pages.map(([label, href, id]) => ({ label, href, current: id === page ? 'page' : 'false',
+        style: 'display: block; padding: 14px 4px; border-bottom: 1px solid #E8EBE8; text-decoration: none; font-size: 19px; ' + (id === page ? 'color: #153F31; font-weight: 700' : 'color: #1D2722') }))
+    };
+  }
+
+  renderVals() {
+    // A still helix, drawn as short lines so the far side looks fainter. Nothing moves.
+    const W = 260, H = 560, R = 80, T = 2.3;
+    const at = (t, ph) => { const a = t * T * Math.PI * 2 + ph; return { x: W / 2 + Math.cos(a) * R, y: 10 + t * (H - 20), d: Math.sin(a) }; };
+    const segs = [];
+    [0, Math.PI].forEach((ph) => { for (let i = 0; i < 120; i++) { const p = at(i / 120, ph), q = at((i + 1) / 120, ph), d = (p.d + q.d) / 2;
+      segs.push({ x1: p.x.toFixed(1), y1: p.y.toFixed(1), x2: q.x.toFixed(1), y2: q.y.toFixed(1), w: (7 + 3 * d).toFixed(1), o: (0.35 + 0.65 * (d + 1) / 2).toFixed(2) }); } });
+    const rungs = Array.from({ length: 30 }, (_, k) => { const t = (k + 0.5) / 30, a = at(t, 0), b = at(t, Math.PI); return { x1: a.x.toFixed(1), x2: b.x.toFixed(1), y: a.y.toFixed(1) }; });
+    return Object.assign({ segs, rungs }, this.layout('about'));
+  }
+}
+</script>
+</body>
+</html>
