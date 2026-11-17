@@ -270,3 +270,14 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Result:** all 33 canvas files downloaded into `docs/design/canvas/` (the doctor summary boards, the home page scroll story and its frames, the new Research, Sources and About pages, their iPad and phone boards, and the updated demo boards). The README now groups them as redesign, demo and summary, and historical. The three.js file the canvas uses was not copied (the app takes `three` from npm).
 - **Checked:** the file list matches the canvas's own index (`canvas.json`); diff read.
 - **Kept or changed:** asked for the copy after noticing the folder was out of date.
+
+### Nov 16, 2026 — Bring the README and the roadmap up to date
+
+- **Task:** check where the project sits against the roadmap, then update the README status and the roadmap to match what is built
+- **Prompt summary:** check the roadmap and tell me where we sit and what to do this week; then update both the README and the roadmap
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - `README.md`: new status (website and demo built, 0 of 26 rules verified, what is still to do), a "How it's built" section with the page addresses, the `src/` folders, and the test command.
+  - `docs/roadmap.md`: a "Where we are (Nov 16, 2026)" section with this week's tasks; Step 4 items marked built with their dates, gene results as view only with the simulated upload, the five result types, and a new "Verify the rules" item; the Preview demo button now opens the demo; "Reading an uploaded lab report" in place of "Uploading a lab report" under Not this term; the teammate item ticked.
+- **Checked:** build dates taken from the merged pull requests (#20, #23, #25, #27); rule count read from `src/data/rules.json` (none verified); page addresses read from `src/App.tsx`; diff read. Not checked: whether the site is live on Vercel (left as "to confirm").
+- **Kept or changed:** to fill in
