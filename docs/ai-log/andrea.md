@@ -270,3 +270,15 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Result:** all 33 canvas files downloaded into `docs/design/canvas/` (the doctor summary boards, the home page scroll story and its frames, the new Research, Sources and About pages, their iPad and phone boards, and the updated demo boards). The README now groups them as redesign, demo and summary, and historical. The three.js file the canvas uses was not copied (the app takes `three` from npm).
 - **Checked:** the file list matches the canvas's own index (`canvas.json`); diff read.
 - **Kept or changed:** asked for the copy after noticing the folder was out of date.
+
+### Nov 18, 2026 — Prepare a check sheet for verifying the gene-drug rules
+
+- **Task:** start verifying the 26 gene-drug rules against their CPIC guidelines and FDA labels
+- **Prompt summary:** what is this week's roadmap; then: start verifying the rules
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** `docs/research/rule-check.md`, a check sheet for the 21 rules that are not warfarin. For each rule it names the place in the source to read and what the AI found there. Groups: 7 ready to check, 3 whose `todo` the source answers (the team agrees first), 2 needing one phrase found in a label, 3 waiting on a team decision about the result type, 6 DPYD rules waiting on whether a newer CPIC DPYD guideline exists. The 5 warfarin rules were not checked (blocked by the ancestry decision). No rule was marked verified: Chris drafted them, so Andrea verifies.
+- **Checked:**
+  - The AI opened all ten sources (five CPIC guidelines, five FDA labels). Some label sections were only read in summary; the sheet marks those "check in the label".
+  - The newer CPIC DPYD guideline question could not be answered: the CPIC page redirects to ClinPGx, which did not load without a browser.
+  - Tests (297) pass. `safety-reviewer` run on the sheet. Fixed: a wrong note about the Plavix label's section 5.1 (removed), two `todo`s wrongly called answered, team decisions worded as Andrea's alone, the sheet overstating how closely the AI read the sources, a missing lead that a 2024 CPIC DPYD update exists, and the open source `todo`s on the codeine and tramadol labels.
+- **Kept or changed:** to fill in
