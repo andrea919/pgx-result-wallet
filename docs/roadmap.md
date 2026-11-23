@@ -20,6 +20,14 @@ About ten weeks, five deliverables, always in this order:
 
 The prototype shows how the idea works. It is not a finished product.
 
+## Where we are (Nov 16, 2026)
+
+- **Steps 1 and 2:** the research and the design are done.
+- **Step 3, the website:** Home, Research, Sources and About are built and merged. To confirm: that the site is live on Vercel.
+- **Step 4, the demo:** every piece below is built and merged, ahead of the Dec 4 checkpoint. Still to do: verify the 26 gene-drug rules against their sources (none are verified yet), then check the demo end to end.
+- **Step 5, the documentation:** starts this week.
+- **This week (Nov 16 to Nov 22):** start the user guide, bring the design notes up to date, and verify as many rules as possible before Thanksgiving break.
+
 ## Step 1. Wrap up the research and lock the scope
 
 **When:** Oct 14 to Oct 20
@@ -61,7 +69,7 @@ The prototype shows how the idea works. It is not a finished product.
 
 Update, Nov 11, 2026: the website was redesigned, and the "The idea" and "Roadmap" pages were removed. The home page now tells the idea, and this file stays the plan.
 
-Until the demo is ready, the Preview demo button shows the planned screens. The website and the demo are built as one project, so the button later opens the real demo.
+The website and the demo are built as one project. The Preview demo button now opens the real demo.
 
 **Checkpoint:** the site is live by Nov 8.
 
@@ -73,11 +81,12 @@ Until the demo is ready, the Preview demo button shows the planned screens. The 
 
 Build it in this order, so there is always something working to show:
 
-- **Patient profile.** Choose one of the synthetic patients.
-- **Gene results.** Enter or view the results for the chosen genes.
-- **Medication check.** Search a drug and see a clear result (normal, caution, or relevant), a plain-language explanation, and the source.
-- **Doctor summary.** A one-page summary to download or print.
-- **Connect the button.** The website's Preview demo button now opens the real demo.
+- **Patient profile.** Choose one of the synthetic patients. Built, Nov 2.
+- **Gene results.** View the results for the chosen genes. They are pre-loaded and cannot be edited. A simulated upload shows "Report received" without opening the file. Built, Nov 4.
+- **Medication check.** Search a drug and see a clear result, a plain-language explanation, and the source. The result types are typical response expected, caution, relevant, no data and not in this demo. Built, Nov 4.
+- **Doctor summary.** A one-page summary to print. Built, Nov 9.
+- **Connect the button.** The website's Preview demo button opens the real demo. Done.
+- **Verify the rules.** Check each gene-drug rule against its CPIC guideline or FDA label, then mark it verified. 0 of 26 verified so far.
 
 Front end only. All data lives in the browser and nothing is saved anywhere.
 
@@ -128,7 +137,7 @@ These apply to the website, the demo, the documentation and the slides.
 These ideas stay out of scope and go under next steps in the presentation:
 
 - A real backend with real accounts and logins
-- Uploading a lab report
+- Reading an uploaded lab report. The demo only simulates the upload: the file is never opened, sent or saved.
 - The blood-value layer (kidney function, drug levels, INR)
 - Checks between two or more drugs
 - Doctor accounts and alerts
@@ -143,6 +152,6 @@ These ideas stay out of scope and go under next steps in the presentation:
 ## Open items
 
 - [ ] Confirm the presentation date
-- [ ] Confirm whether a teammate joins
+- [x] Confirm whether a teammate joins: Chris joined the team
 - [ ] Confirm whether Admera Health's name can be used
 - [ ] Confirm any required format for the documentation
