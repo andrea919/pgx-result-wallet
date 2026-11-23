@@ -40,10 +40,27 @@ describe('home page story', () => {
   test('the counts only include sources a rule cites', () => {
     const cited = new Set(rules.flatMap((r) => r.sources.map((s) => s.sourceId)))
     const fdaCited = sources.filter((s) => s.kind === 'fda-label' && cited.has(s.id)).length
-    const cpicCited = sources.filter((s) => s.kind === 'cpic-guideline' && cited.has(s.id)).length
+    const cpicCited = sources.filter((s) => s.kind === 'cpic-guideline' && cited.has(s.id) && !('updateOf' in s)).length
     expect(counts.labels).toBe(fdaCited)
     expect(counts.guidelines).toBe(cpicCited)
     expect(counts.rules).toBe(rules.length)
+  })
+
+  test('an online update is not counted as a separate guideline', () => {
+    const updates = sources.filter((s) => 'updateOf' in s)
+    for (const update of updates) {
+      // It must point to a guideline that exists, and the count must skip it.
+      const parent = sources.find((s) => s.id === (update as { updateOf: string }).updateOf)
+      expect(parent?.kind, update.id).toBe('cpic-guideline')
+    }
+    // Count each cited guideline once, folding an update into the guideline it updates.
+    const cited = new Set(rules.flatMap((r) => r.sources.map((s) => s.sourceId)))
+    const guidelines = new Set(
+      sources
+        .filter((s) => s.kind === 'cpic-guideline' && cited.has(s.id))
+        .map((s) => ('updateOf' in s ? (s as { updateOf: string }).updateOf : s.id)),
+    )
+    expect(counts.guidelines).toBe(guidelines.size)
   })
 
   test('the picture of the summary lists all six genes', () => {

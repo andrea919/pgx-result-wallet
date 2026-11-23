@@ -100,7 +100,7 @@ function SourcesPage() {
                 <span className="shrink-0 text-[0.9375rem] whitespace-nowrap">
                   <b>{sources.openedLabel}</b> {formatDate(source.openedOn)}
                 </span>
-                {/* Fourteen links say the same words, so each one's full name includes its source's title. */}
+                {/* Every source link says the same words, so each one's full name includes its source's title. */}
                 <a href={source.url} aria-label={`${sources.openSource}: ${source.title}`} className="inline-flex shrink-0 items-center gap-1 py-2 text-[0.9375rem] whitespace-nowrap">
                   {sources.openSource}
                   <OutIcon />

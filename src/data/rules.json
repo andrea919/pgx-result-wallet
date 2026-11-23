@@ -395,12 +395,13 @@
     "doctorPointerId": "doctor-pointer",
     "sources": [
       { "sourceId": "fda-xeloda-2026", "where": "Section 5.1 (patients with partial DPD activity); section 2.1; section 12.5 (partial DPD deficiency)", "cardWhere": "Sections 5.1, 2.1 and 12.5", "openedOn": "2026-10-27" },
-      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" }
+      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-dpyd-update-2018", "where": "\"Online updates to guideline materials since publication\", November 2018 entry: revised advice for all DPYD intermediate metabolizers (a lower starting dose, then titration)", "cardWhere": "Online update, November 2018", "openedOn": "2026-11-23" }
     ],
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team call on the wording \"may change the first dose\". The CPIC direction is a lower first dose, rated Strong at the lower activity score and Moderate at the higher one. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "TODO: team call on the wording \"may change the first dose\". Since the Nov 2018 online update (cpic-dpyd-update-2018), CPIC advises a lower starting dose for all intermediate metabolizers, then titration, so \"may change\" is softer than the source. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
   },
   {
     "id": "capecitabine-dpyd-poor",
@@ -455,12 +456,13 @@
     "doctorPointerId": "doctor-pointer",
     "sources": [
       { "sourceId": "fda-fluorouracil-fresenius-2026", "where": "Section 5.1 (patients with partial DPD activity); section 2.1; section 12.5 (partial DPD deficiency)", "cardWhere": "Sections 5.1, 2.1 and 12.5", "openedOn": "2026-10-27" },
-      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" }
+      { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" },
+      { "sourceId": "cpic-dpyd-update-2018", "where": "\"Online updates to guideline materials since publication\", November 2018 entry: revised advice for all DPYD intermediate metabolizers (a lower starting dose, then titration)", "cardWhere": "Online update, November 2018", "openedOn": "2026-11-23" }
     ],
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team call on the wording \"may change the first dose\". The CPIC direction is a lower first dose, rated Strong at the lower activity score and Moderate at the higher one. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "TODO: team call on the wording \"may change the first dose\". Since the Nov 2018 online update (cpic-dpyd-update-2018), CPIC advises a lower starting dose for all intermediate metabolizers, then titration, so \"may change\" is softer than the source. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
   },
   {
     "id": "fluorouracil-dpyd-poor",

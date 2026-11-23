@@ -32,8 +32,10 @@ export const exampleGuideline = sources.find((s) => s.id === 'cpic-opioids-2021'
 
 // How many guidelines and labels the rules actually cite, and how many rules there are.
 // Only sources a rule cites are counted (a label used only for a brand name is not).
+// An online update to a guideline ("updateOf") is part of that guideline, so it is not counted again.
 const cited = new Set(rules.flatMap((rule) => rule.sources.map((s) => s.sourceId)))
-const citedOfKind = (kind: string) => sources.filter((s) => s.kind === kind && cited.has(s.id)).length
+const citedOfKind = (kind: string) =>
+  sources.filter((s) => s.kind === kind && cited.has(s.id) && !('updateOf' in s)).length
 export const counts = {
   guidelines: citedOfKind('cpic-guideline'),
   labels: citedOfKind('fda-label'),
