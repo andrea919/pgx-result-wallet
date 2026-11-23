@@ -1,6 +1,6 @@
 # 2. Data Design
 
-*Status: planned design, written Oct 27, 2026. The data files in `src/data/` exist as drafts and match this section. The demo screens read them (updated Nov 4, 2026). Bracketed numbers match `docs/research/sources.md`. The primary sources the rules cite are not in that list yet. They are named by their id in `src/data/sources.json` (see "Sources" and the open questions).*
+*Status: planned design, written Oct 27, 2026. The data files in `src/data/` exist as drafts and match this section. The demo screens read them (updated Nov 4, 2026). Bracketed numbers match `docs/research/sources.md`. The primary sources the rules cite are not in that list yet. They are named by their id in `src/data/sources.json` (see "Sources" and the open questions). Team decisions added to the open questions on Nov 23, 2026.*
 
 ## Why there is no database
 
@@ -284,26 +284,47 @@ Planned: will be replaced by real code. The automated tests are part of Section 
 ## Open questions
 
 - **Blocking: warfarin and ancestry.** CPIC gives separate advice for African and non-African ancestry. For CYP2C9 poor metabolism the wording differs: "might be considered" or "should be considered". The demo records no ancestry by design. The poor-metabolizer rule cites the non-African text and says the guideline words its advice differently for different ancestry groups. The team must decide how to handle this before the warfarin rules can be verified.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** the demo still records no ancestry. The poor-metabolizer card keeps saying that the guideline words its advice differently for different ancestry groups, and points to the doctor. No longer blocking: the warfarin rules can now be checked against their sources.
 - **sources.md needs these entries.** The rules cite sources that are not in `docs/research/sources.md`: the five CPIC guidelines and the FDA labels listed in `sources.json`. They need numbers so the design documents can cite them as `[n]`. Until then they are named by id.
 - **Warfarin mapping.** The FDA table uses CYP2C9 genotypes (such as *1/*3). The demo uses CPIC metabolizer terms. The intermediate term covers genotypes that sit in different groups of the FDA table, so the intermediate rule is a simplification. Is caution right for all three VKORC1 results?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep caution for CYP2C9 intermediate with all three VKORC1 results. To do: say in the rule's note that the demo term is a simplification of the FDA table's genotypes.
 - **Warfarin and CPIC's general advice.** CPIC advises a genotype-based dosing algorithm for everyone. Can "typical response expected" be shown for warfarin at all, even with normal CYP2C9 and VKORC1 G/G? The team decides.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep "typical response expected" for CYP2C9 normal with VKORC1 G/G, because the FDA table puts this combination in its first group. The card keeps the not-safe line and keeps saying that age, weight, other medicines and health conditions also matter.
 - **Warfarin with CYP2C9 normal and VKORC1 A/G.** CPIC's background text says one A letter means lower amounts than G/G. The FDA table keeps this combination in its first group. The card uses caution and shows both. Confirm.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** confirmed. The card stays caution and shows both the CPIC text and the FDA table.
 - **VKORC1 notation.** CPIC writes A/G and A/A. The FDA table writes AG and AA. The scale in `DESIGN.md` has no good fit for a gene that is not a metabolizer gene.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep CPIC's A/G and A/A. The VKORC1 note in `src/data/genes.json` already says the FDA table writes AG and AA.
 - **DPYD intermediate wording.** The cards say a doctor "may change the first dose". The CPIC direction is a lower first dose, rated Strong at one activity score and Moderate at the other. Should the card say more?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** change both cards to "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." No numbers. Since the November 2018 online update, CPIC gives this advice for every intermediate metabolizer. To do: change the wording in `src/data/rules.json` once pull request #36 is merged, and recheck the strength rating in the 2017 guideline and the 2018 note.
 - **CYP2C9 terms.** They come from the CPIC database, not from a guideline table. The 2017 warfarin guideline writes CYP2C9 by genotype.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep the CPIC database terms. See "A source that is not a guideline or a label".
 - **Result type criterion.** The draft criterion above needs the team and Section 3 to confirm it. Check CYP2C19 intermediate, DPYD intermediate, codeine and tramadol intermediate, and the warfarin caution cases.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** confirmed for the cards listed. CYP2C19 intermediate stays relevant (CPIC rates it Strong for acute coronary syndrome or a heart procedure). Codeine intermediate stays caution (Moderate). Tramadol intermediate stays caution: CPIC rates it only Optional, but caution matches codeine and the source still suggests another opioid if tramadol does not work. DPYD intermediate stays relevant. The warfarin cases are as decided above. Section 3 still has to write the full definition.
 - **Clopidogrel depends on the condition.** CPIC gives different advice for acute coronary syndrome or a heart procedure, for other heart and blood vessel conditions, and for stroke-related conditions. Some of those say "no recommendation". The rules use the first column. The intermediate, rapid and ultrarapid cards say the advice depends on the use. The poor card does not, because CPIC and the label both address it.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep the first column (acute coronary syndrome or a heart procedure) and keep the poor card as it is. The rule check sheet (group B) shows the source answers the notes on the poor, rapid and ultrarapid rules, so they are cleared when those rules are verified. The CYP2C19 scale has a rapid point, because the scale follows the data.
 - **A source that is not a guideline or a label.** `cpic-database-gene-results` (kind `cpic-data`) is used only for the allowed CYP2C9 terms, not for a rule. `CLAUDE.md` allows only CPIC guidelines and FDA labels, so this is an exception to confirm, or to replace with a guideline table.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep `cpic-database-gene-results` as an exception. It only names the CYP2C9 results and backs no rule. Every rule still cites a CPIC guideline or an FDA label.
 - **Plain language.** Rule explanations now run about 57 to 89 words, and a few sentences have 21 to 23 words. The glossary defines the harder words. The team should still read each card aloud and shorten it further if it is too dense. Reading level has not been measured.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep the cards as they are for now. To do before Dec 4: read each card aloud together and shorten any that feel dense.
 - **Search text on the "not in this demo" card.** The text the person typed is shown back to them. The app must show it as plain text only.
+  - **Answered Nov 23, 2026:** the card shows the typed text as plain text only. React never reads it as code (`src/demo/ResultCard.tsx`).
 - **Simulated upload and scope.** `CLAUDE.md` lists lab report upload as out of scope. The Part A decisions allow a simulated upload that reads nothing. Confirm that this is in scope.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** confirmed in scope. `CLAUDE.md` now allows the simulated upload, and `docs/roadmap.md` lists only reading an uploaded report as out of scope.
 - **Doctor box on every non-rule card.** `noData`, `notInDemo` and `failSafe` carry a `doctorPointerId`, and `notInDemo` also carries `showNotSafeLine`. A test should check that every card has the doctor box.
 - **Terms left out.** "Likely poor", "likely intermediate" and "indeterminate" are not allowed terms. A patient with one of those would reach the fail-safe card. Should the demo cover them?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep them out this term. A patient with one of these results gets the "can't be shown" card, which points to the doctor.
 - **Gene scale.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", CYP2C9 has three points and VKORC1 has three letter pairs. `DESIGN.md` already says the scale follows the data.
+  - **Answered Nov 23, 2026:** the scale follows the data, as `DESIGN.md` says. CYP2C19 shows five points, CYP2C9 three and VKORC1 three letter pairs.
 - **DPYD update.** `sources.md` item 7 mentions a 2024 CPIC guideline. The searches run for this task found only the 2017 update. The 2026 FDA labels are cited for the main statements. Check for a newer CPIC update.
+  - **Answered Nov 23, 2026:** no newer CPIC DPYD guideline is published. CPIC's guideline page on ClinPGx says an update is expected in fall 2026. Its January 2024 entry was an update to the allele tables only, which is probably what item 7 means (still to verify). The November 2018 online update is now cited by the intermediate rules (pull requests #35 and #36). Recheck the page before the presentation.
 - **Which labels.** The codeine, tramadol and fluorouracil labels are from one maker each (Lannett, Rising, Fresenius Kabi). Many makers have labels. The warfarin label (Jantoven) is dated 2017. The Coumadin PDF listed as item 5 could not be read.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep the Lannett (codeine), Rising (tramadol), Fresenius Kabi (fluorouracil) and Jantoven (warfarin) labels. For codeine and tramadol, Andrea still finds the two phrases in section 5.6 that the rule check sheet names (group C).
 - **Brand names left out.** Ultram, Coumadin, Adrucil and "5-FU" were not found in an opened label. Add them only after a label is opened.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep them out until a label that names them is opened.
 - **Doctor box wording.** It says "making any change to your medicines" instead of the mockup's "starting, stopping or changing". Is that wording acceptable?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep "making any change to your medicines".
 - **Doctor sentence twice.** Each explanation ends with "Your doctor can explain what this means for you." The card also shows the doctor box. Keep both?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep both.
 - **Show the draft notice?** Should the demo show `draftRule` while rules are unverified, or only the repo?
+  - **Decided Nov 23, 2026 (Andrea and Chris):** keep showing it in the demo. It disappears from a card once its rule is verified.
 - **Section 3, to write.** The exact logic for each state, the full definition of each result type, and the tests.
