@@ -388,7 +388,7 @@
     "conditions": [{ "geneId": "DPYD", "termIds": ["intermediate-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "dose-may-change",
-    "explanation": "DPYD gives instructions for an enzyme called DPD. With an intermediate metabolizer result, DPD works less than usual. The FDA label for capecitabine calls this partial DPD deficiency. It says the risk of serious or fatal side effects may be higher, and that the plan is chosen for each person. The CPIC guideline says doctors may change the first dose, then adjust it based on side effects. Your doctor can explain what this means for you.",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With an intermediate metabolizer result, DPD works less than usual. The FDA label for capecitabine calls this partial DPD deficiency. It says the risk of serious or fatal side effects may be higher, and that the plan is chosen for each person. The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects. Your doctor can explain what this means for you.",
     "summaryText": "DPD works less than usual, which the FDA label calls partial DPD deficiency. The risk of serious side effects may be higher.",
     "glossaryTerms": ["metabolizer", "enzyme", "dpdDeficiency", "cpic"],
     "showNotSafeLine": false,
@@ -401,7 +401,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team call on the wording \"may change the first dose\". Since the Nov 2018 online update (cpic-dpyd-update-2018), CPIC advises a lower starting dose for all intermediate metabolizers, then titration, so \"may change\" is softer than the source. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
   },
   {
     "id": "capecitabine-dpyd-poor",
@@ -449,7 +449,7 @@
     "conditions": [{ "geneId": "DPYD", "termIds": ["intermediate-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "dose-may-change",
-    "explanation": "DPYD gives instructions for an enzyme called DPD. With an intermediate metabolizer result, DPD works less than usual. The FDA label for fluorouracil calls this partial DPD deficiency. It says the risk of serious or fatal side effects may be higher, and that the plan is chosen for each person. The CPIC guideline says doctors may change the first dose, then adjust it based on side effects. Your doctor can explain what this means for you.",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With an intermediate metabolizer result, DPD works less than usual. The FDA label for fluorouracil calls this partial DPD deficiency. It says the risk of serious or fatal side effects may be higher, and that the plan is chosen for each person. The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects. Your doctor can explain what this means for you.",
     "summaryText": "DPD works less than usual, which the FDA label calls partial DPD deficiency. The risk of serious side effects may be higher.",
     "glossaryTerms": ["metabolizer", "enzyme", "dpdDeficiency", "cpic"],
     "showNotSafeLine": false,
@@ -462,7 +462,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team call on the wording \"may change the first dose\". Since the Nov 2018 online update (cpic-dpyd-update-2018), CPIC advises a lower starting dose for all intermediate metabolizers, then titration, so \"may change\" is softer than the source. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. Also verify the result type (relevant or caution) and the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
   },
   {
     "id": "fluorouracil-dpyd-poor",
