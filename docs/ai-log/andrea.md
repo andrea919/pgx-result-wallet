@@ -281,3 +281,15 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `docs/roadmap.md`: a "Where we are (Nov 16, 2026)" section with this week's tasks; Step 4 items marked built with their dates, gene results as view only with the simulated upload, the five result types, and a new "Verify the rules" item; the Preview demo button now opens the demo; "Reading an uploaded lab report" in place of "Uploading a lab report" under Not this term; the teammate item ticked.
 - **Checked:** build dates taken from the merged pull requests (#20, #23, #25, #27); rule count read from `src/data/rules.json` (none verified); page addresses read from `src/App.tsx`; diff read. Not checked: whether the site is live on Vercel (left as "to confirm").
 - **Kept or changed:** to fill in
+
+### Nov 18, 2026 — Prepare a check sheet for verifying the gene-drug rules
+
+- **Task:** start verifying the 26 gene-drug rules against their CPIC guidelines and FDA labels
+- **Prompt summary:** what is this week's roadmap; then: start verifying the rules
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** `docs/research/rule-check.md`, a check sheet for the 21 rules that are not warfarin. For each rule it names the place in the source to read and what the AI found there. Groups: 7 ready to check, 3 whose `todo` the source answers (the team agrees first), 2 needing one phrase found in a label, 3 waiting on a team decision about the result type, 6 DPYD rules waiting on whether a newer CPIC DPYD guideline exists. The 5 warfarin rules were not checked (blocked by the ancestry decision). No rule was marked verified: Chris drafted them, so Andrea verifies.
+- **Checked:**
+  - The AI opened all ten sources (five CPIC guidelines, five FDA labels). Some label sections were only read in summary; the sheet marks those "check in the label".
+  - The newer CPIC DPYD guideline question could not be answered: the CPIC page redirects to ClinPGx, which did not load without a browser.
+  - Tests (297) pass. `safety-reviewer` run on the sheet. Fixed: a wrong note about the Plavix label's section 5.1 (removed), two `todo`s wrongly called answered, team decisions worded as Andrea's alone, the sheet overstating how closely the AI read the sources, a missing lead that a 2024 CPIC DPYD update exists, and the open source `todo`s on the codeine and tramadol labels.
+- **Kept or changed:** to fill in
