@@ -56,6 +56,14 @@ The facts on these cards match the source. What is open is the label on the card
 
 All six DPYD rules (capecitabine and fluorouracil) depend on the `cpic-dpyd-2017` source, which has an open `todo`: is there a newer CPIC DPYD guideline? The AI could not answer it. The CPIC page now redirects to ClinPGx (`https://www.clinpgx.org/guideline/PA166251462`), which did not load without a browser. **Open that page in a browser first.** There is a strong lead that a newer one exists: the UK handbook page (`docs/research/sources.md`, item 7, a secondary source) cites the CPIC DPYD guideline as a January 2024 update, edited March 2024. If a newer guideline exists, the rules must be checked against it instead, and some may change.
 
+**Answered Nov 23, 2026.** Andrea opened the ClinPGx page in a browser. No newer CPIC DPYD guideline is published; the page says it is being updated, with the update expected in fall 2026. So the 2017 guideline is still current. The page's "Online updates to guideline materials since publication" section lists, in summary (dose figures left out on purpose):
+
+- **November 2018:** after a new evidence review, CPIC revised its advice for DPYD intermediate metabolizers. All of them should get a reduced starting dose, whatever their activity score, followed by dose titration based on clinical judgement and, ideally, drug level monitoring. This is now its own source, `cpic-dpyd-update-2018`, cited by the two intermediate rules.
+- **January 2024:** CPIC updated the allele definition and functionality tables for one haplotype and one variant. Not a new guideline. The UK handbook's "January 2024 update" probably means this (still to verify).
+- **July 2026:** interim advice for one variant (c.1129-5923C>G), until the updated guideline is published. The demo does not name variants, but a real intermediate result can come from this variant.
+
+Recheck the page before the presentation: the updated guideline may replace this section.
+
 What the 2017 guideline and the 2026 labels say, for when that is settled:
 
 - **Normal (capecitabine and fluorouracil).** CPIC 2017, Table 2: use the label's dosing. Strong. Both labels, section 5.1: serious side effects can still happen when no DPYD variant is found. AI reading: matches.

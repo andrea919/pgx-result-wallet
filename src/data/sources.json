@@ -45,7 +45,20 @@
     "published": "2017",
     "openedOn": "2026-10-27",
     "primary": true,
-    "todo": "Checked Nov 23, 2026 by Andrea on ClinPGx (https://www.clinpgx.org/guideline/PA166251462): no newer CPIC DPYD guideline is published. The page says the guideline is being updated and expects the update to be finalized in fall 2026. Online updates since 2017: Nov 2018 (revised advice for intermediate metabolizers: a lower starting dose for all of them, then titration), Jan 2024 (allele tables only, not a new guideline) and Jul 2026 (interim advice for one variant, c.1129-5923C>G). The demo does not name variants, but a real intermediate metabolizer result can come from this variant, so the Jul 2026 advice may apply to the intermediate cards. TODO: verify what docs/research/sources.md item 7 means by \"2024 guideline\"; it is probably the Jan 2024 table update. TODO: the intermediate metabolizer rules must cite the Nov 2018 update as well as Table 2. Recheck this page before the presentation in case the updated guideline is published."
+    "todo": "Checked Nov 23, 2026 by Andrea on ClinPGx (https://www.clinpgx.org/guideline/PA166251462): no newer CPIC DPYD guideline is published. The page says the guideline is being updated and expects the update to be finalized in fall 2026. Online updates since 2017: Nov 2018 (revised advice for intermediate metabolizers: a lower starting dose for all of them, then titration), Jan 2024 (allele tables only, not a new guideline) and Jul 2026 (interim advice for one variant, c.1129-5923C>G). The demo does not name variants, but a real intermediate metabolizer result can come from this variant, so the Jul 2026 advice may apply to the intermediate cards. TODO: verify what docs/research/sources.md item 7 means by \"2024 guideline\"; it is probably the Jan 2024 table update. The Nov 2018 update now has its own entry (cpic-dpyd-update-2018), cited by the intermediate metabolizer rules. Recheck this page before the presentation in case the updated guideline is published."
+  },
+  {
+    "id": "cpic-dpyd-update-2018",
+    "kind": "cpic-guideline",
+    "updateOf": "cpic-dpyd-2017",
+    "title": "CPIC guideline for DPYD and fluoropyrimidines, online updates section of the guideline page",
+    "publisher": "Clinical Pharmacogenetics Implementation Consortium (CPIC), on the ClinPGx guideline page",
+    "url": "https://www.clinpgx.org/guideline/PA166251462",
+    "doi": null,
+    "published": "2017",
+    "openedOn": "2026-11-23",
+    "primary": true,
+    "todo": "An online update to cpic-dpyd-2017, not a separate guideline, so the home page does not count it as one (updateOf). The title is the team's description of the page section, not a quoted document title. \"published\" is 2017 because the update belongs to the 2017 guideline; the doctor summary shows that year. What the entry says is recorded in docs/research/rule-check.md, group E, in case the page changes. Read by Andrea on Nov 23, 2026 in the page's \"Online updates to guideline materials since publication\" section: CPIC revised its advice so that all DPYD intermediate metabolizers get a lower starting dose, then titration, whatever their activity score. TODO: replace with the final guideline once CPIC publishes the updated DPYD guideline (expected fall 2026)."
   },
   {
     "id": "cpic-abacavir-2012",
