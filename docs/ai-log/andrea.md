@@ -316,3 +316,15 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `src/pages/SourcesPage.tsx`: an out-of-date comment ("Fourteen links").
 - **Checked:** tests (298), lint, types and build pass. In the browser: the capecitabine card for Demo Patient C shows the new source line and the draft notice; the summary reads "CPIC guideline (2017), Online update, November 2018"; the Sources page lists the new entry (15 rule sources). `safety-reviewer` run: nothing blocking, but it could not open the JavaScript page, so the 2018 entry is checked only against Andrea's screenshot. Fixed its points: the summary no longer says a 2018 guideline exists, the title is marked as the team's description, a written record of the entry was added, the stale comment fixed. Left for the team: whether the card should say "should start with a lower dose" instead of "may change the first dose".
 - **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Bring the 2018 DPYD source to main and change the intermediate card wording
+
+- **Task:** after pull request #36 merged, change the DPYD intermediate card wording to the team's decision
+- **Prompt summary:** go ahead, #36 has merged
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Found that #36 merged into #35's branch, four minutes after #35 had merged into `main`, so its changes never reached `main`. The new branch `data/dpyd-intermediate-2018` brings #36's commits to `main` (no stacking).
+  - `src/data/rules.json`: `capecitabine-dpyd-intermediate` and `fluorouracil-dpyd-intermediate` now say "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." Their notes record the decision and keep three TODOs (strength rating, the Jul 2026 variant advice, intermediate against partial DPD deficiency). Both stay unverified.
+  - `docs/research/rule-check.md`, group E: the wording question marked as settled.
+- **Checked:** tests (298), lint and types pass. In the browser, both cards for Demo Patient C show the new sentence and the 2018 source, with no console errors. `safety-reviewer` run: nothing blocking; it read the November 2018 entry through the ClinPGx data service and confirmed the new sentence matches it, with no numbers. Its notes: the decision itself is in pull request #37 (not merged yet); "based on side effects" leaves out the drug level monitoring the source also names (left for the team).
+- **Kept or changed:** to fill in
