@@ -33,7 +33,7 @@
     "published": "2017",
     "openedOn": "2026-10-27",
     "primary": true,
-    "todo": "TODO: verify whether CPIC has published a newer warfarin guideline than the 2017 update."
+    "todo": "Checked Nov 23, 2026 by Andrea on ClinPGx (warfarin guideline page): the 2017 update is still the latest published CPIC warfarin guideline. TODO: confirm that the page's \"Online updates to guideline materials since publication\" section lists nothing that changes the warfarin rules."
   },
   {
     "id": "cpic-dpyd-2017",
@@ -45,7 +45,7 @@
     "published": "2017",
     "openedOn": "2026-10-27",
     "primary": true,
-    "todo": "TODO: verify whether a 2024 or newer CPIC DPYD update exists. docs/research/sources.md item 7 mentions a 2024 guideline, but the CPIC database and Europe PMC searches run for this task found only the 2017 update."
+    "todo": "Checked Nov 23, 2026 by Andrea on ClinPGx (https://www.clinpgx.org/guideline/PA166251462): no newer CPIC DPYD guideline is published. The page says the guideline is being updated and expects the update to be finalized in fall 2026. Online updates since 2017: Nov 2018 (revised advice for intermediate metabolizers: a lower starting dose for all of them, then titration), Jan 2024 (allele tables only, not a new guideline) and Jul 2026 (interim advice for one variant, c.1129-5923C>G). The demo does not name variants, but a real intermediate metabolizer result can come from this variant, so the Jul 2026 advice may apply to the intermediate cards. TODO: verify what docs/research/sources.md item 7 means by \"2024 guideline\"; it is probably the Jan 2024 table update. TODO: the intermediate metabolizer rules must cite the Nov 2018 update as well as Table 2. Recheck this page before the presentation in case the updated guideline is published."
   },
   {
     "id": "cpic-abacavir-2012",

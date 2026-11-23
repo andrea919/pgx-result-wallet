@@ -293,3 +293,12 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The newer CPIC DPYD guideline question could not be answered: the CPIC page redirects to ClinPGx, which did not load without a browser.
   - Tests (297) pass. `safety-reviewer` run on the sheet. Fixed: a wrong note about the Plavix label's section 5.1 (removed), two `todo`s wrongly called answered, team decisions worded as Andrea's alone, the sheet overstating how closely the AI read the sources, a missing lead that a 2024 CPIC DPYD update exists, and the open source `todo`s on the codeine and tramadol labels.
 - **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Record the DPYD and warfarin guideline checks in sources.json
+
+- **Task:** answer the open source questions for `cpic-dpyd-2017` and `cpic-warfarin-2017` (is there a newer CPIC guideline?) and record the answer
+- **Prompt summary:** which DPYD file to download and what to check in it; is 2017 the latest warfarin guideline; then update the `sources.json` todos for DPYD and warfarin
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** `src/data/sources.json`: the two `todo` notes now record Andrea's check on ClinPGx. DPYD: no newer guideline yet (an update is in progress, expected fall 2026); online updates from Nov 2018, Jan 2024 and Jul 2026; the 2024 date in `docs/research/sources.md` item 7 is the table update, not a new guideline; the intermediate metabolizer rules must also cite the Nov 2018 update; recheck before the presentation. Warfarin: 2017 is still the latest; the page's online updates still to confirm.
+- **Checked:** Andrea opened the ClinPGx DPYD page and shared a screenshot of its online updates; the warfarin answer is what Andrea saw on ClinPGx. JSON is valid; tests pass (297). `safety-reviewer` run: nothing blocking; fixed its wording points (a guess about the 2024 date marked as TODO, "revised" not "new", the Jul 2026 variant may apply to intermediate results, which page was checked for warfarin). Left for the team: the intermediate rules in `rules.json` still cite only Table 2 and need the Nov 2018 update, and `researchSources.json` and `docs/research/sources.md` item 7 still say "2024 CPIC guideline".
+- **Kept or changed:** to fill in
