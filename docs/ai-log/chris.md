@@ -205,3 +205,27 @@ Oldest first.
     - medicine names capitalized mid-sentence
     - recording the draft notice and phone layout decisions in the design docs
 - **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Merge Andrea's README and roadmap update
+
+- **Task:** review and merge Andrea's pull request #32 (README status and roadmap brought up to date)
+- **Prompt summary:** merge what Andrea made and check off the reviewer boxes that I read it
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - #32 had a merge conflict in `docs/ai-log/andrea.md`: #33 had added an entry at the same place. Both entries kept, oldest first. No other file conflicted.
+  - Reviewer boxes ticked in the pull request (the second as "no rules changed"), approved and merged.
+- **Checked:** diff of the conflict fix read; Tests, Build and Lint passed on the new commit before the merge. The Vercel check failed with "Deployment was blocked", likely because the pushed commit is not from a member of Andrea's Vercel team. Not fixed, since publishing the site is on hold.
+- **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Write the user guide
+
+- **Task:** start Step 5 (documentation) with the user guide: how to walk through the demo, step by step
+- **Prompt summary:** work on the next phase of the roadmap; Claude proposed starting with the user guide, written from the running demo, and I said "Yes, build it"
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the guide.
+- **Result:** `docs/user-guide.md`: open the demo, choose a patient, read the gene results, the simulated upload, check a medicine, read the card and the five result types, the checked list, print the summary, a short walk-through for the presentation, and what the demo does not do. Text only, no screenshots.
+- **Checked:**
+  - Every step tried in the running demo (`npm run dev`): all seven medicines for all five patients (35 cards), a brand name (Plavix), a partial name ("warf") and a medicine outside the demo (aspirin), the upload, the summary preview, going back, switching patients and a reload.
+  - Tests (297), build and lint pass.
+  - `safety-reviewer` run. Fixed: the not-safe line was missing wherever the guide named a typical or not-in-this-demo result (patient list, checked list, summary, walk-through); a wrong claim that each patient keeps their own checked list (checking a medicine for another patient clears it); a "Choose" button that is only read out to screen readers (you click the row); which cards have a source; CPIC, FDA label and INR explained. Re-checked in the demo before fixing. One reviewer claim was wrong and not used: the printed summary has no draft notice (now an open question).
+  - Found while testing, left as open questions in the guide: the summary says "No result" where the card says "No data"; the README lists page addresses without the `#` the app uses; the printed summary has no draft notice.
+- **Kept or changed:** to fill in
