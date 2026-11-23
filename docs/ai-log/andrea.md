@@ -293,3 +293,12 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The newer CPIC DPYD guideline question could not be answered: the CPIC page redirects to ClinPGx, which did not load without a browser.
   - Tests (297) pass. `safety-reviewer` run on the sheet. Fixed: a wrong note about the Plavix label's section 5.1 (removed), two `todo`s wrongly called answered, team decisions worded as Andrea's alone, the sheet overstating how closely the AI read the sources, a missing lead that a 2024 CPIC DPYD update exists, and the open source `todo`s on the codeine and tramadol labels.
 - **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Record the team decisions in the data design
+
+- **Task:** list the decisions the team still had to take, then record them under "Open questions" in `docs/design/02-data-design.md`
+- **Prompt summary:** tell me which decisions to take with the team and where to answer them; then write the decisions in the file using the recommended option, and ask about anything ambiguous
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** `docs/design/02-data-design.md`: a "Decided Nov 23, 2026 (Andrea and Chris)" or "Answered Nov 23, 2026" line under 21 open questions, and a note in the status line. Main decisions: warfarin keeps no ancestry and is no longer blocked; warfarin can show "typical response expected" for CYP2C9 normal with VKORC1 G/G; the DPYD intermediate cards will say doctors "should start with a lower dose" (to do after pull request #36); tramadol intermediate stays caution; the CPIC database source stays as an exception; the current labels, doctor box wording and draft notice stay.
+- **Checked:** three choices were asked, not assumed (who decided: Andrea and Chris; warfarin typical: keep; CPIC database: keep as an exception). Each claim about the app or data was checked against the files (the rapid point in `genes.json`, plain-text search in `ResultCard.tsx`, the draft notice in `ResultCard.tsx`, the VKORC1 note in `genes.json`, the warfarin card text in `rules.json`); three were corrected. Diff read.
+- **Kept or changed:** to fill in
