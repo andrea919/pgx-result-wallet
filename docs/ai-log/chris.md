@@ -229,3 +229,21 @@ Oldest first.
   - `safety-reviewer` run. Fixed: the not-safe line was missing wherever the guide named a typical or not-in-this-demo result (patient list, checked list, summary, walk-through); a wrong claim that each patient keeps their own checked list (checking a medicine for another patient clears it); a "Choose" button that is only read out to screen readers (you click the row); which cards have a source; CPIC, FDA label and INR explained. Re-checked in the demo before fixing. One reviewer claim was wrong and not used: the printed summary has no draft notice (now an open question).
   - Found while testing, left as open questions in the guide: the summary says "No result" where the card says "No data"; the README lists page addresses without the `#` the app uses; the printed summary has no draft notice.
 - **Kept or changed:** to fill in
+
+### Nov 30, 2026 — Prepare the gene-drug rules for verification
+
+- **Task:** clear what stands in the way of Andrea verifying the 26 rules. I drafted them, so I can't verify them myself (`docs/design/02-data-design.md`, "Verification").
+- **Prompt summary:** "I need to work on verifying the rules"; from Claude's options I picked all four: update the `todo` notes from the Nov 23 decisions, pre-check the warfarin rules, refresh the check sheet, recheck the DPYD page.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:**
+  - `src/data/rules.json`: 13 `todo` notes rewritten. Each one the Nov 23 decisions answer now says so and ends "Set this note to null when the rule is verified". Still open: warfarin A/A (which CPIC sentence to cite), warfarin intermediate (where the simplification note lives), warfarin poor (strength grade of the African-ancestry sentence), and the DPYD intermediate and poor notes. No `verified` field and no card wording changed.
+  - `src/data/sources.json`: 6 source notes updated (label choices, fluorouracil dates, warfarin and DPYD ClinPGx rechecks, Jantoven).
+  - `docs/research/rule-check.md`: "Update Nov 30, 2026" section, summary table refreshed, group F (warfarin) checklist written, group E recheck added.
+  - `docs/design/02-data-design.md`: the "Warfarin mapping" to-do marked done.
+  - Found: the Jantoven label on DailyMed has a new version (Oct 28, 2026), one day after the warfarin rules were opened. The parts cited still match; Andrea decides about `openedOn`.
+- **Checked:**
+  - Claude read the ClinPGx DPYD and warfarin pages, CPIC warfarin 2017 and Jantoven section 2.3 and Table 1 as full text in the built-in browser. These are AI readings, not verifications.
+  - Diff checked: only `todo` fields changed in the data files.
+  - Tests, build and lint pass.
+  - `safety-reviewer`: nothing blocking. Fixed: a "Moderate" grade the source does not give for the African-ancestry sentence; a "keep this note" instruction the team never decided; two notes that showed an AI reading or an unnamed answer as a team decision; one stale line in the check sheet.
+- **Kept or changed:** to fill in
