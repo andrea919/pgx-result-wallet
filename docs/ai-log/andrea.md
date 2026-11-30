@@ -335,3 +335,19 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `docs/research/rule-check.md`, group E: the wording question marked as settled.
 - **Checked:** tests (298), lint and types pass. In the browser, both cards for Demo Patient C show the new sentence and the 2018 source, with no console errors. `safety-reviewer` run: nothing blocking; it read the November 2018 entry through the ClinPGx data service and confirmed the new sentence matches it, with no numbers. Its notes: the decision itself is in pull request #37 (not merged yet); "based on side effects" leaves out the drug level monitoring the source also names (left for the team).
 - **Kept or changed:** to fill in
+
+### Nov 30, 2026 — Verify the first 13 gene-drug rules
+
+- **Task:** verify the clopidogrel, codeine and tramadol rules (13 of 26) against their sources; Chris takes the other 13
+- **Prompt summary:** go through the rules one by one; for each, bring back the part of the source that matters, I edit `rules.json` myself, then the AI proofreads it
+- **Tool:** Claude Code, Claude Opus 5.5 (the in-app browser for the CPIC guidelines, a web-fetch helper for the DailyMed labels, the `safety-reviewer` agent)
+- **Result:**
+  - `src/data/rules.json`: rules 1 to 13 marked verified by Andrea on Nov 30, 2026. TODO notes cleared where the source or the Nov 23 team decisions (pull request #37) answer them.
+  - `clopidogrel-cyp2c19-poor`: the card now says the CPIC guideline names prasugrel and ticagrelor. A first edit credited the FDA label with these names; the label does not name them, so the names moved to the CPIC sentence. After the safety review, the names were limited to heart and blood vessel conditions: CPIC Table 2 names them for those uses, while Table 3 (stroke-related uses) says prasugrel must not be used after a stroke and names other medicines. Because Andrea wrote this sentence, Chris approves it in the pull request review.
+  - `src/tests/summary.test.ts`: the draft-note test now picks its medicines from the data, because it assumed clopidogrel was still a draft.
+  - Branch `data/verify-rules-andrea`.
+- **Checked:**
+  - Each card compared with its source: CPIC clopidogrel 2022 Table 2, CPIC opioids 2021 Tables 2 and 3 (read in the browser), the Plavix Boxed Warning, and section 5.6 of the Lannett codeine and Rising tramadol labels. Both "even at labeled dosage" and "should not use" were found in both labels.
+  - A wrong claim by the AI was caught: it first said the opioid guideline's main text links intermediate results to weaker pain relief without having read it. On reading, the text says to watch intermediate metabolizers for a weaker response, and cites a study where they still got pain relief. The card's "may not relieve pain as well" was kept.
+  - Tests (298), build and lint pass. `safety-reviewer` run.
+- **Kept or changed:** to fill in
