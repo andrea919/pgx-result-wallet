@@ -174,7 +174,7 @@ This is a draft criterion for the team to confirm. The full definition of each r
 - `typical`: the source points to the usual use for this result.
 - `caution`: the source says this result may change how the medicine works or how it is used, but does not say to consider not using it.
 - `relevant`: the source says a different medicine may be considered, says the medicine is not recommended, or flags a risk of serious harm.
-- The unclear cases are marked `TODO: verify` in the rules: CYP2C19 intermediate, DPYD intermediate, warfarin (all but one rule), and the intermediate results for codeine and tramadol.
+- The unclear cases were marked `TODO: verify` in the rules: CYP2C19 intermediate, DPYD intermediate, warfarin (all but one rule), and the intermediate results for codeine and tramadol. The team settled the CYP2C19, codeine and tramadol cases on Nov 23, 2026, and those notes were cleared when the rules were verified on Nov 30, 2026. DPYD intermediate and warfarin are still open.
 
 ### Warfarin: two genes in one rule
 
