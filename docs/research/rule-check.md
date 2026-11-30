@@ -16,6 +16,28 @@ Prepared with AI help in Chris's session (see `docs/ai-log/chris.md`). This time
 - Group E: the ClinPGx DPYD page was rechecked. Nothing changed since Nov 23.
 - Group C: both labels are now settled ("Which labels"). Finding the two phrases is still to do.
 
+## Second full-text check, Nov 30, 2026: tramadol, warfarin, DPYD, abacavir
+
+Prepared with AI help in Chris's session (see `docs/ai-log/chris.md`). The AI opened each source in a browser and pulled out the cited table rows and paragraphs word for word. It covers the 17 rules for tramadol, warfarin, capecitabine, fluorouracil and abacavir. It is an AI reading, not a verdict: Andrea still verifies, as the "Verification" section asks. No rule was changed or verified. Dose ranges and percentages are left out on purpose.
+
+- **Tramadol (4 rules). AI reading: all match.**
+  - CPIC 2021, Table 3 ("Tramadol therapy recommendations based on CYP2D6 phenotype"): ultrarapid: avoid tramadol (possible toxicity), consider an opioid other than codeine, Strong. Normal: label dosing, Strong. Intermediate: label dosing; if no response, consider an opioid other than codeine, Optional. Poor: avoid tramadol (reduced pain relief), consider an opioid other than codeine, Strong.
+  - Rising label (still "Revised: 10/2026"), section 5.6, paragraph "CYP2D6 Genetic Variability: Ultra-rapid Metabolizer": both phrases are there, "Even at labeled dosage regimens" and "should not use". This answers the tramadol item in group C. The label also says these people convert tramadol "more rapidly and completely", which matches the card's "faster and more fully".
+- **Abacavir (2 rules). AI reading: both match.**
+  - CPIC 2012, Table 2: noncarrier: "Low or reduced risk", use per standard dosing, Strong. Carrier: "Abacavir is not recommended", Strong.
+  - Ziagen label (still "Revised: 9/2023"): section 4 lists people who have the HLA-B*5701 allele as contraindicated. Section 5.1 and the Boxed Warning say reactions have happened in people without the allele. Section 2.1 says to screen before starting.
+- **Capecitabine and fluorouracil (6 rules). AI reading: all match.**
+  - CPIC 2017, Table 2: normal: no reason to change dose or therapy, label dosing, Strong. Intermediate: reduce the starting dose, then titrate by side effects or drug levels; Strong at activity score 1, Moderate at 1.5. Poor: avoid fluorouracil and its prodrugs, Strong (with the activity score 0.5 special case the `todo` leaves out).
+  - Both labels (Xeloda "Revised: 2/2026"; fluorouracil "Revised: 2/2026", DailyMed "Updated July 15, 2026"): Boxed Warning and section 5.1 say to avoid use with variants that cause complete DPD deficiency; partial deficiency "may also have increased risk of serious or fatal" reactions; "individualize the dosage"; serious reactions "may still occur even if no DPYD variants are identified". Section 2.1 says to test before starting. Xeloda section 12.1: capecitabine "is metabolized to fluorouracil".
+  - **The intermediate cards' `todo` "verify the match between CPIC intermediate and the label's partial DPD deficiency": the sources answer it.** Label section 12.5 defines partial deficiency as two decreased function variants, or one normal plus one decreased or no function variant. It defines complete deficiency as two no function variants, or one no function plus one decreased function variant. CPIC 2017 Table 1 defines intermediate (activity score 1 or 1.5) and poor (0 or 0.5) with the same allele combinations. So intermediate matches partial, and poor matches complete.
+  - ClinPGx page, November 2018 entry: all intermediate metabolizers get a reduced starting dose, whatever the activity score, then titration. It gives no strength grade, so the strength `todo` stays open.
+  - ClinPGx page, July 2026 entry: one variant (c.1129-5923C>G), which 2017 Table 1 lists under intermediate, gets a new value. The advice for carriers is still a reduced first dose, then a careful increase based on how it is tolerated. That points the same way as the intermediate cards. The page says the change will not reach the website or database until the new guideline is published. Whether the cards need a note is still the team's call.
+- **Warfarin (5 rules). AI reading: four match; A/A is still open.**
+  - Jantoven label: printed "Revised: 9/2017", DailyMed "Updated October 28, 2026". Table 1 group placements are the same as listed in group F. Section 2.3 lists age, race, body weight, sex, other medicines and other health conditions as clinical factors, and says "If the patient's CYP2C9 and/or VKORC1 genotype are known, consider these ranges in choosing the initial dose."
+  - CPIC 2017, "VKORC1 and warfarin": -1639A is linked to "warfarin sensitivity", and one or two A copies need "progressively lower" doses than G/G. This matches the A/G card.
+  - CPIC 2017, "Non-African ancestry recommendation": with CYP2C9 poor metabolism, alone or with A/A, "an alternative oral anticoagulant might be considered", Strong. "African ancestry recommendation": "should be considered", Moderate. Figure 2, footnote e: consider an alternative agent. This matches the poor card.
+  - **A/A card, still open:** both ancestry paragraphs use "increased sensitivity" for A/A only together with CYP2C9 poor metabolism. The AI found no CPIC sentence that calls A/A alone "increased sensitivity". The team decides before this rule is verified (see group F).
+
 ## Summary
 
 | Group | Rules | What is needed |
