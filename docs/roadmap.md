@@ -85,6 +85,7 @@ Build it in this order, so there is always something working to show:
 - **Gene results.** View the results for the chosen genes. They are pre-loaded and cannot be edited. A simulated upload shows "Report received" without opening the file. Built, Nov 4.
 - **Medication check.** Search a drug and see a clear result, a plain-language explanation, and the source. The result types are typical response expected, caution, relevant, no data and not in this demo. Built, Nov 4.
 - **Doctor summary.** A one-page summary to print. Built, Nov 9.
+- **Questions for your doctor.** A second page right after the gene results. For each gene, a short list of suggested questions the patient can ask their doctor. Questions only: no advice, and no "take", "stop" or "switch to". The wording goes in `src/data/` and gets a safety review. Added Nov 30. Not started.
 - **Connect the button.** The website's Preview demo button opens the real demo. Done.
 - **Verify the rules.** Check each gene-drug rule against its CPIC guideline or FDA label, then mark it verified. 0 of 26 verified so far.
 
