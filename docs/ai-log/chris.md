@@ -247,3 +247,16 @@ Oldest first.
   - Tests, build and lint pass.
   - `safety-reviewer`: nothing blocking. Fixed: a "Moderate" grade the source does not give for the African-ancestry sentence; a "keep this note" instruction the team never decided; two notes that showed an AI reading or an unnamed answer as a team decision; one stale line in the check sheet.
 - **Kept or changed:** to fill in
+
+### Nov 30, 2026 — Check 17 rules against their sources
+
+- **Task:** check the 17 rules for tramadol, warfarin, capecitabine, fluorouracil and abacavir against their CPIC guidelines and FDA labels
+- **Prompt summary:** first asked Claude to check my table of rule counts per medicine, then to "pull the cpic and fda rules and verify", saying I would verify them instead of Andrea. Claude pointed out that the drafter can't verify (`docs/design/02-data-design.md`, "Verification"). I chose: Claude checks the sources now, and Andrea signs off.
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Rule counts: all five rows of my table match `src/data/rules.json`, and every combination of results matches exactly one rule (26 in all).
+  - `docs/research/rule-check.md`: new section "Second full-text check, Nov 30, 2026". AI reading: 16 rules match their sources; warfarin A/A is still open (CPIC says "increased sensitivity" for A/A only together with CYP2C9 poor metabolism).
+  - Found: the tramadol label has both phrases group C asked about. The label's partial and complete DPD deficiency match CPIC's intermediate and poor groups (CPIC Table 1, label section 12.5), which answers one `todo` on the two DPYD intermediate rules.
+  - No change to `src/data/`, no rule verified.
+- **Checked:** Claude read CPIC opioids 2021 (Table 3), CPIC DPYD 2017 (Tables 1 and 2), CPIC warfarin 2017, CPIC abacavir 2012 (Table 2), the ClinPGx DPYD page, and the tramadol, Jantoven, Xeloda, fluorouracil and Ziagen labels as full text in the built-in browser. These are AI readings, not verifications. Andrea verifies.
+- **Kept or changed:** Kept the full findings section as written. Changed my plan to verify the rules myself: Andrea signs off, because I drafted them.
