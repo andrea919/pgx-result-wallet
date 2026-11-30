@@ -295,7 +295,7 @@ Planned: will be replaced by real code. The automated tests are part of Section 
 - **VKORC1 notation.** CPIC writes A/G and A/A. The FDA table writes AG and AA. The scale in `DESIGN.md` has no good fit for a gene that is not a metabolizer gene.
   - **Decided Nov 23, 2026 (Andrea and Chris):** keep CPIC's A/G and A/A. The VKORC1 note in `src/data/genes.json` already says the FDA table writes AG and AA.
 - **DPYD intermediate wording.** The cards say a doctor "may change the first dose". The CPIC direction is a lower first dose, rated Strong at one activity score and Moderate at the other. Should the card say more?
-  - **Decided Nov 23, 2026 (Andrea and Chris):** change both cards to "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." No numbers. Since the November 2018 online update, CPIC gives this advice for every intermediate metabolizer. To do: change the wording in `src/data/rules.json` once pull request #36 is merged, and recheck the strength rating in the 2017 guideline and the 2018 note.
+  - **Decided Nov 23, 2026 (Andrea and Chris):** change both cards to "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." No numbers. Since the November 2018 online update, CPIC gives this advice for every intermediate metabolizer. To do: change the wording in `src/data/rules.json` once pull request #36 is merged, and recheck the strength rating in the 2017 guideline and the 2018 note. Both done by Nov 30, 2026 (see "Rule check, Nov 30, 2026").
 - **CYP2C9 terms.** They come from the CPIC database, not from a guideline table. The 2017 warfarin guideline writes CYP2C9 by genotype.
   - **Decided Nov 23, 2026 (Andrea and Chris):** keep the CPIC database terms. See "A source that is not a guideline or a label".
 - **Result type criterion.** The draft criterion above needs the team and Section 3 to confirm it. Check CYP2C19 intermediate, DPYD intermediate, codeine and tramadol intermediate, and the warfarin caution cases.
@@ -327,4 +327,16 @@ Planned: will be replaced by real code. The automated tests are part of Section 
   - **Decided Nov 23, 2026 (Andrea and Chris):** keep both.
 - **Show the draft notice?** Should the demo show `draftRule` while rules are unverified, or only the repo?
   - **Decided Nov 23, 2026 (Andrea and Chris):** keep showing it in the demo. It disappears from a card once its rule is verified.
+- **Rule check, Nov 30, 2026.** Chris went through the 17 tramadol, abacavir, DPYD and warfarin rules one by one against their sources (`docs/research/rule-check.md`, "Second full-text check").
+  - **Decided Nov 30, 2026 (Chris; Andrea to confirm in review):**
+    - **Verified by Chris.** All 17 rules are marked `verified` by Chris on 2026-11-30. This departs from "Verification" above, which says the person who drafted a rule must not verify it. Andrea confirms or reverses this in the pull request review.
+    - **DPYD intermediate strength.** The cards show no grade. CPIC 2017 Table 2 grades the advice Strong at activity score 1 and Moderate at 1.5. The Nov 2018 update changed the advice at 1.5 and gave no new grade, so these are the 2017 grades.
+    - **DPYD intermediate and the Jul 2026 interim advice.** The cards follow it: a lower first dose, then changes based on how it is tolerated. They already say this, so the wording is unchanged.
+    - **DPYD intermediate and partial deficiency.** The labels' partial DPD deficiency is the same as CPIC intermediate, and complete deficiency the same as CPIC poor (CPIC 2017 Table 1, label section 12.5).
+    - **DPYD poor.** The special case at activity score 0.5 stays out of the cards. Both poor cards now say the label and CPIC say "doctors should avoid giving" the medicine, using the sources' own word, instead of "warns against" and "not recommended". The safety review asked that the sentence name the doctor, so a patient does not read it as an instruction to stop.
+    - **Warfarin A/A.** The card now cites "VKORC1 and warfarin" instead of the non-African ancestry text, which names A/A only together with CYP2C9 poor metabolism. The card now says the guideline "links the A letter to warfarin sensitivity" and that people with A letters need lower amounts than G/G.
+    - **Warfarin poor strength grade.** No grade sits next to CPIC's African-ancestry "should be considered" sentence. The card shows no grade, so the question does not affect it. The note is cleared.
+    - **Warfarin intermediate note.** The simplification note stays in the rule's `todo` after verification, as a record.
+    - **VKORC1 A/A gene text.** `genes.json` now says the guideline links A/A to warfarin sensitivity and to lower amounts than G/G, citing "VKORC1 and warfarin", to match the A/A card.
+    - **Jantoven date.** DailyMed updated the label page on Oct 28, 2026. Section 2.3 and Table 1 still match, so `openedOn` is now 2026-11-30 for the label in the five warfarin rules and in `sources.json`.
 - **Section 3, to write.** The exact logic for each state, the full definition of each result type, and the tests.
