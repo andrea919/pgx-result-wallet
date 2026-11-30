@@ -301,4 +301,37 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Tool:** Claude Code, Claude Opus 5.5
 - **Result:** `docs/design/02-data-design.md`: a "Decided Nov 23, 2026 (Andrea and Chris)" or "Answered Nov 23, 2026" line under 21 open questions, and a note in the status line. Main decisions: warfarin keeps no ancestry and is no longer blocked; warfarin can show "typical response expected" for CYP2C9 normal with VKORC1 G/G; the DPYD intermediate cards will say doctors "should start with a lower dose" (to do after pull request #36); tramadol intermediate stays caution; the CPIC database source stays as an exception; the current labels, doctor box wording and draft notice stay.
 - **Checked:** three choices were asked, not assumed (who decided: Andrea and Chris; warfarin typical: keep; CPIC database: keep as an exception). Each claim about the app or data was checked against the files (the rapid point in `genes.json`, plain-text search in `ResultCard.tsx`, the draft notice in `ResultCard.tsx`, the VKORC1 note in `genes.json`, the warfarin card text in `rules.json`); three were corrected. Diff read.
+### Nov 23, 2026 — Record the DPYD and warfarin guideline checks in sources.json
+
+- **Task:** answer the open source questions for `cpic-dpyd-2017` and `cpic-warfarin-2017` (is there a newer CPIC guideline?) and record the answer
+- **Prompt summary:** which DPYD file to download and what to check in it; is 2017 the latest warfarin guideline; then update the `sources.json` todos for DPYD and warfarin
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** `src/data/sources.json`: the two `todo` notes now record Andrea's check on ClinPGx. DPYD: no newer guideline yet (an update is in progress, expected fall 2026); online updates from Nov 2018, Jan 2024 and Jul 2026; the 2024 date in `docs/research/sources.md` item 7 is the table update, not a new guideline; the intermediate metabolizer rules must also cite the Nov 2018 update; recheck before the presentation. Warfarin: 2017 is still the latest; the page's online updates still to confirm.
+- **Checked:** Andrea opened the ClinPGx DPYD page and shared a screenshot of its online updates; the warfarin answer is what Andrea saw on ClinPGx. JSON is valid; tests pass (297). `safety-reviewer` run: nothing blocking; fixed its wording points (a guess about the 2024 date marked as TODO, "revised" not "new", the Jul 2026 variant may apply to intermediate results, which page was checked for warfarin). Left for the team: the intermediate rules in `rules.json` still cite only Table 2 and need the Nov 2018 update, and `researchSources.json` and `docs/research/sources.md` item 7 still say "2024 CPIC guideline".
+- **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Cite the November 2018 DPYD update in the intermediate rules
+
+- **Task:** add CPIC's November 2018 online update to the DPYD guideline as a source for `capecitabine-dpyd-intermediate` and `fluorouracil-dpyd-intermediate`
+- **Prompt summary:** yes, add the Nov 2018 DPYD update as a source for the two intermediate rules (after approving a plan: new source entry, keep the home page guideline count at 5, stacked pull request)
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - `src/data/sources.json`: new source `cpic-dpyd-update-2018` (the online updates section of the ClinPGx guideline page, `updateOf: "cpic-dpyd-2017"`, opened Nov 23, 2026); the `cpic-dpyd-2017` note says the update now has its own entry.
+  - `src/data/rules.json`: both intermediate rules cite it as a third source ("Online update, November 2018"); their notes now flag the wording gap ("may change" against CPIC's lower starting dose for all), the strength rating to recheck and the Jul 2026 variant advice. Card wording unchanged; both stay unverified.
+  - `src/site/home/storyData.ts` and `src/tests/home-story.test.ts`: the home page's guideline count skips updates, so it stays at 5; a new test checks it.
+  - `docs/research/rule-check.md`, group E: what the page's online updates say (no dose figures), in case the page changes.
+  - `src/pages/SourcesPage.tsx`: an out-of-date comment ("Fourteen links").
+- **Checked:** tests (298), lint, types and build pass. In the browser: the capecitabine card for Demo Patient C shows the new source line and the draft notice; the summary reads "CPIC guideline (2017), Online update, November 2018"; the Sources page lists the new entry (15 rule sources). `safety-reviewer` run: nothing blocking, but it could not open the JavaScript page, so the 2018 entry is checked only against Andrea's screenshot. Fixed its points: the summary no longer says a 2018 guideline exists, the title is marked as the team's description, a written record of the entry was added, the stale comment fixed. Left for the team: whether the card should say "should start with a lower dose" instead of "may change the first dose".
+- **Kept or changed:** to fill in
+
+### Nov 23, 2026 — Bring the 2018 DPYD source to main and change the intermediate card wording
+
+- **Task:** after pull request #36 merged, change the DPYD intermediate card wording to the team's decision
+- **Prompt summary:** go ahead, #36 has merged
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Found that #36 merged into #35's branch, four minutes after #35 had merged into `main`, so its changes never reached `main`. The new branch `data/dpyd-intermediate-2018` brings #36's commits to `main` (no stacking).
+  - `src/data/rules.json`: `capecitabine-dpyd-intermediate` and `fluorouracil-dpyd-intermediate` now say "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." Their notes record the decision and keep three TODOs (strength rating, the Jul 2026 variant advice, intermediate against partial DPD deficiency). Both stay unverified.
+  - `docs/research/rule-check.md`, group E: the wording question marked as settled.
+- **Checked:** tests (298), lint and types pass. In the browser, both cards for Demo Patient C show the new sentence and the 2018 source, with no console errors. `safety-reviewer` run: nothing blocking; it read the November 2018 entry through the ClinPGx data service and confirmed the new sentence matches it, with no numbers. Its notes: the decision itself is in pull request #37 (not merged yet); "based on side effects" leaves out the drug level monitoring the source also names (left for the team).
 - **Kept or changed:** to fill in
