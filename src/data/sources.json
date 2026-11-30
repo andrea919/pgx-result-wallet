@@ -106,7 +106,7 @@
     "published": "Revised 1/2026",
     "openedOn": "2026-10-27",
     "primary": true,
-    "todo": "TODO: verify this is the label the team wants to cite. Many makers have a codeine label."
+    "todo": null
   },
   {
     "id": "fda-tramadol-rising-2026",
@@ -118,7 +118,7 @@
     "published": "Revised 10/2026",
     "openedOn": "2026-10-27",
     "primary": true,
-    "todo": "TODO: verify this is the label the team wants to cite. Many makers have a tramadol label."
+    "todo": null
   },
   {
     "id": "fda-jantoven-2017",

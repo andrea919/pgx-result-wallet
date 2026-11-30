@@ -5,7 +5,7 @@
     "conditions": [{ "geneId": "CYP2C19", "termIds": ["poor-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "alternative-may-be-considered",
-    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible and names other medicines of this type. Your doctor can explain what this means for you.",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible. For heart and blood vessel conditions, it names prasugrel and ticagrelor as other medicines of this type. Your doctor can explain what this means for you.",
     "summaryText": "Clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type.",
     "glossaryTerms": ["metabolizer", "cpic"],
     "showNotSafeLine": false,
@@ -14,10 +14,10 @@
       { "sourceId": "fda-plavix-2025", "where": "Boxed Warning (diminished antiplatelet effect in patients with two loss-of-function alleles of the CYP2C19 gene)", "cardWhere": "Boxed Warning", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 poor metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the wording \"advises against ... when possible\" with the team. CPIC rates this Strong for ACS and/or PCI and Moderate for non-ACS, non-PCI uses. The label's boxed warning only says \"consider\"."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-intermediate",
@@ -33,10 +33,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 intermediate metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this Strong for ACS and/or PCI but gives no recommendation for non-ACS, non-PCI uses. The source's wording involves the usual dose, so the card says \"the usual dose\" and gives no number. The FDA label boxed warning is written for poor metabolizers only."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-normal",
@@ -52,9 +52,9 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 normal metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -71,10 +71,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 rapid metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 rapid metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row. The mockup gene scale has no rapid point."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-ultrarapid",
@@ -90,10 +90,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 ultrarapid metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 ultrarapid metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "codeine-cyp2d6-ultrarapid",
@@ -110,9 +110,9 @@
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "cardWhere": "Table 2, CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "cardWhere": "Section 5.6", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -129,9 +129,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 poor metabolizer row", "cardWhere": "Table 2, CYP2D6 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -146,12 +146,12 @@
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 intermediate metabolizer row", "cardWhere": "Table 2, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 intermediate metabolizer row; text under \"Therapeutic Recommendation\", \"CYP2D6\", \"Codeine and Tramadol\" (intermediate metabolizers are monitored for a less than optimal response)", "cardWhere": "Table 2, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team (caution or typical response expected)."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "codeine-cyp2d6-normal",
@@ -167,9 +167,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 normal metabolizer row", "cardWhere": "Table 2, CYP2D6 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -187,9 +187,9 @@
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 ultrarapid metabolizer row", "cardWhere": "Table 3, CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "fda-tramadol-rising-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-rapid Metabolizer\"", "cardWhere": "Section 5.6", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -206,9 +206,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 poor metabolizer row", "cardWhere": "Table 3, CYP2D6 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -223,12 +223,12 @@
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 intermediate metabolizer row", "cardWhere": "Table 3, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
+      { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 intermediate metabolizer row; text under \"Therapeutic Recommendation\", \"CYP2D6\", \"Codeine and Tramadol\" (intermediate metabolizers are monitored for a less than optimal response)", "cardWhere": "Table 3, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this recommendation Optional for tramadol, but Moderate for codeine."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "tramadol-cyp2d6-normal",
@@ -244,9 +244,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 normal metabolizer row", "cardWhere": "Table 3, CYP2D6 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
