@@ -260,3 +260,20 @@ Oldest first.
   - No change to `src/data/`, no rule verified.
 - **Checked:** Claude read CPIC opioids 2021 (Table 3), CPIC DPYD 2017 (Tables 1 and 2), CPIC warfarin 2017, CPIC abacavir 2012 (Table 2), the ClinPGx DPYD page, and the tramadol, Jantoven, Xeloda, fluorouracil and Ziagen labels as full text in the built-in browser. These are AI readings, not verifications. Andrea verifies.
 - **Kept or changed:** Kept the full findings section as written. Changed my plan to verify the rules myself: Andrea signs off, because I drafted them.
+
+### Nov 30, 2026 — Go through 17 rules one by one and verify them
+
+- **Task:** check the 17 tramadol, abacavir, capecitabine, fluorouracil and warfarin rules against their sources myself, one at a time, and mark them verified
+- **Prompt summary:** "pull up all the sources and let me go through it one by one"; later "mark everything we talked about as verified by me (chris)". Claude pointed out that `02-data-design.md` ("Verification") says the drafter must not verify; I chose to mark them verified anyway.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:**
+  - Claude opened the 9 sources in browser tabs and showed each card next to the source text it cites. I answered each rule.
+  - `src/data/rules.json`: 17 rules set `verified` by Chris on 2026-11-30, answered `todo` notes cleared (warfarin intermediate keeps its note). DPYD poor cards now say the label and CPIC say "doctors should avoid giving" the medicine. Warfarin A/A now cites CPIC "VKORC1 and warfarin" and says the guideline links the A letter to warfarin sensitivity. Jantoven `openedOn` is now 2026-11-30 in the five warfarin rules.
+  - `src/data/genes.json`: the VKORC1 A/A text and citation match the A/A card. `src/data/sources.json`: Jantoven date and note.
+  - `docs/design/02-data-design.md`: "Rule check, Nov 30, 2026" records each decision and the departure from "Verification". `docs/research/rule-check.md`: boxes ticked, outdated "still open" lines updated.
+- **Checked:**
+  - I read each card against the open source in the browser.
+  - Tests (298), build and lint pass.
+  - `safety-reviewer`: two blocking findings, both fixed. Plain "says to avoid" named no one, so it now names the doctor. Warfarin intermediate was verified with an open question in its note; I decided the note stays. It also found two of Claude's mistakes, both now resolved: an open grade question on warfarin poor was cleared without a decision (I decided it doesn't affect the card), and the A/A gene text still used the old claim (aligned). The follow-up fixes were not reviewed again.
+  - Still open: the `cpic-warfarin-2017` source note (a person confirms the ClinPGx page), and the reviewer could not open the ClinPGx DPYD page.
+- **Kept or changed:** Kept the AI readings for all 17 rules. Changed: DPYD poor cards to 'doctors should avoid giving' (I first chose plain 'avoid'; changed after the safety review), warfarin A/A to cite 'VKORC1 and warfarin', Jantoven openedOn to Nov 30. Verified the 17 rules myself instead of waiting for Andrea; she confirms in review.
