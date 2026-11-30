@@ -6,16 +6,26 @@ This sheet does not verify any rule. Chris drafted all 26 rules, so Andrea verif
 
 The AI read every page through a tool that returns part of the page word for word and summarizes the rest. So nothing here was read word for word with certainty. "AI reading: matches" means the AI found no problem; it is not a verdict. Places marked "check in the label" are the ones the AI is least sure of.
 
+## Update Nov 30, 2026
+
+Prepared with AI help in Chris's session (see `docs/ai-log/chris.md`). This time the AI read each page as full text in a browser, not through a summary. It is still an AI reading, not a verdict. No rule was verified.
+
+- The Nov 23 team decisions (`02-data-design.md`, "Open questions") answer the `todo`s in groups B and D and four of the five warfarin rules. Each of those `todo`s now starts "Answered Nov 23, 2026" and ends "Set this note to null when the rule is verified". Clearing the note is the verifier's step, done in the same change that sets `verified`, `verifiedBy` and `verifiedOn`.
+- `warfarin-caution-cyp2c9-intermediate` now has the simplification note the "Warfarin mapping" decision asked for. Whether that note stays after verification is not decided yet (see group F).
+- Group F is no longer blocked. The checklist is below.
+- Group E: the ClinPGx DPYD page was rechecked. Nothing changed since Nov 23.
+- Group C: both labels are now settled ("Which labels"). Finding the two phrases is still to do.
+
 ## Summary
 
 | Group | Rules | What is needed |
 |---|---|---|
 | A. Ready to check | 7 | Open the source and confirm |
-| B. Source answers the `todo` | 3 | Team agrees the `todo` is answered, then confirm |
-| C. One phrase to find in the label | 2 | Find the phrase in section 5.6, and settle which label to cite |
-| D. Team decision on the result type | 3 | Facts match; the team picks caution or typical |
-| E. DPYD: source question first | 6 | Find out whether CPIC has a DPYD update newer than 2017 |
-| F. Warfarin: blocked | 5 | Ancestry decision first (`02-data-design.md`) |
+| B. Source answers the `todo` | 3 | Decided Nov 23. Open the source, confirm, clear the `todo` |
+| C. One phrase to find in the label | 2 | Find the phrase in section 5.6. Labels settled Nov 23 |
+| D. Team decision on the result type | 3 | Decided Nov 23. Open the source, confirm, clear the `todo` |
+| E. DPYD | 6 | Normal: ready. Intermediate and poor: open `todo`s remain |
+| F. Warfarin | 5 | Two ready (typical, A/G); A/A, intermediate and poor each have one open question |
 
 ## A. Ready to check (no `todo`, no problem found)
 
@@ -39,7 +49,7 @@ The source check answers the factual part of each `todo`. Some `todo`s ask for t
 
 AI reading: the CPIC part of both cards matches (Table 2 and Table 3, ultrarapid rows: avoid, because of possible serious harm; Strong). The label part was only read in summary.
 
-Both labels also carry a source `todo` in `sources.json`: "verify this is the label the team wants to cite" (many makers have one). Settle that before verifying these two rules.
+Both labels used to carry a source `todo` in `sources.json`: "verify this is the label the team wants to cite" (many makers have one). Settled Nov 23, 2026 (`02-data-design.md`, "Which labels"): keep the Lannett and Rising labels.
 
 - [ ] **codeine-cyp2d6-ultrarapid.** The card says the label says breathing problems "can occur even at labeled doses" and that codeine "is not for ultra-rapid metabolizers". Check in the label: open section 5.6 of the Lannett codeine label (revised Jan 2026), paragraph "CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers". Look for the words "even at labeled dosage" and "should not use". If either is missing, the card needs a change before it can be verified. Note: ultra-rapid metabolizers are a warning in section 5.6, not a contraindication in section 4. The card does not say "contraindicated", so that is fine.
 - [ ] **tramadol-cyp2d6-ultrarapid.** Same check in the Rising tramadol label (revised Oct 2026), section 5.6, paragraph "CYP2D6 Genetic Variability: Ultra-rapid Metabolizer".
@@ -71,9 +81,29 @@ What the 2017 guideline and the 2026 labels say, for when that is settled:
 - **Poor.** CPIC 2017, Table 2: avoid fluorouracil and medicines the body turns into it. Strong. Both labels, Boxed Warning: avoid use with DPYD variants that cause complete DPD deficiency. AI reading: matches "not recommended" and "warns against". CPIC's special case (activity score 0.5, when no other medicine is suitable) is left out on purpose, as the `todo` says.
 - **Label dates.** Xeloda: revised Feb 2026. Fluorouracil (Fresenius Kabi): Highlights say revised Feb 2026, and DailyMed shows "Updated July 15, 2026". The first is the label's revision; the second is when DailyMed last updated the page. That answers the source's `todo` about two dates.
 
-## F. Warfarin: blocked
+**Rechecked Nov 30, 2026 (AI reading).** The ClinPGx page still says the guideline is being updated. It lists the same three online updates (Nov 2018, Jan 2024, Jul 2026). The Nov 2018 text gives no strength grade, so the intermediate cards' strength `todo` stays open. The DPYD poor cards also keep their `todo` (the special case left out on purpose), which still needs the team's OK.
 
-The five warfarin rules wait for the ancestry decision marked blocking in `02-data-design.md`, "Open questions". They were not checked today.
+## F. Warfarin
+
+No longer blocked: on Nov 23 the team decided that the demo records no ancestry (`02-data-design.md`, "Blocking: warfarin and ancestry"). AI reading on Nov 30, 2026, full text, of CPIC 2017 (PMC5546947) and the Jantoven label on DailyMed. This sheet names the table groups only (first, middle, lowest) and leaves the dose ranges out on purpose.
+
+**Before you start: the Jantoven label changed.** DailyMed now shows version 14, dated Oct 28, 2026. The warfarin rules were opened on Oct 27, the day before. The printed label still says revised 09/2017, and the AI reading found section 2.3 and Table 1 still match every card below. Check Table 1 in the current version yourself, then decide whether to update `openedOn` in the five rules and in `fda-jantoven-2017`.
+
+**Jantoven section 2.3, Table 1**, by group. Rows are VKORC1; the genotypes are CYP2C9:
+
+- GG: first group for *1/*1 and *1/*2; middle group for *1/*3, *2/*2 and *2/*3; lowest group for *3/*3.
+- AG: first group for *1/*1; middle group for *1/*2, *1/*3 and *2/*2; lowest group for *2/*3 and *3/*3.
+- AA: middle group for *1/*1 and *1/*2; lowest group for the rest.
+
+The demo's CYP2C9 terms (from the CPIC database): normal is *1/*1; intermediate is *1/*2, *1/*3 and *2/*2; poor is *2/*3 and *3/*3.
+
+- [ ] **warfarin-typical** (CYP2C9 normal, VKORC1 G/G). Table 1: first group. Section 2.3 lists clinical factors that also affect the first dose (age, race, body weight, sex, other medicines, other health conditions). The card names age, weight, other medicines and health conditions. AI reading: matches. The `todo` is answered ("Warfarin and CPIC's general advice"). Context only: CPIC's text also says genetics-based algorithms predict the dose better than the FDA label table. The Nov 23 decision keeps typical anyway, because of the table's first group.
+- [ ] **warfarin-caution-cyp2c9-normal-vkorc1-ag.** CPIC, section "VKORC1 and warfarin": patients with one or two -1639A need progressively lower doses than G/G. Table 1: *1/*1 with AG is in the first group. The card shows both. AI reading: matches. The `todo` is answered ("Warfarin with CYP2C9 normal and VKORC1 A/G").
+- [ ] **warfarin-caution-cyp2c9-normal-vkorc1-aa.** Table 1: *1/*1 with AA is in the middle group, so "a lower group than the first" matches. Section 2.3: if the genotype is known, consider these ranges when choosing the first dose. That matches "doctors can use gene results when they plan the first dose". **Still open, team question:** the cited CPIC sentence ("Non-African ancestry recommendation") names A/A ("increased sensitivity") only together with CYP2C9 poor metabolism. No Nov 23 decision covers this. One option is to cite the "VKORC1 and warfarin" section instead. That section says "warfarin sensitivity", not "increased sensitivity", so the card's wording would need a check too. Decide before verifying.
+- [ ] **warfarin-caution-cyp2c9-intermediate.** Table 1 placements as listed above: with GG, one genotype is in the first group and two in the middle; with AG, all three in the middle; with AA, one in the middle and two in the lowest. So "can place people with your results in a lower group than the first" matches. AI reading: matches. **Still open, team question:** the `todo` now holds the simplification note the "Warfarin mapping" decision asked for. Since a rule with a `todo` stays unverified, decide whether the note stays there after verification or moves to the Jantoven source's `where` in this rule.
+- [ ] **warfarin-relevant-cyp2c9-poor.** CPIC, "Non-African ancestry recommendation": in people with CYP2C9 poor metabolism (alone or with VKORC1 A/A), "an alternative oral anticoagulant might be considered". Strong. "African ancestry recommendation": "should be considered". No strength grade sits next to that sentence: the "MODERATE" line just before it covers the dose steps. Check Figure 2 and the supplement for its grade. Figure 2, footnote e: consider an alternative agent. Table 1: middle group for *2/*3 with GG, lowest group otherwise, so "lower groups" matches. AI reading: matches. The ancestry part of the `todo` is answered ("Blocking: warfarin and ancestry"); the grade is a new `TODO: verify`.
+
+The `cpic-warfarin-2017` source `todo` asked whether the ClinPGx page lists online updates. AI reading, Nov 30: the page (https://www.clinpgx.org/guideline/PA166251465) has no online updates section, and 2017 is still the latest guideline. A person confirms, then sets that note to null.
 
 ## Other things found
 

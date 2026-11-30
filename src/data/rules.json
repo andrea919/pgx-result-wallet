@@ -17,7 +17,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify the wording \"advises against ... when possible\" with the team. CPIC rates this Strong for ACS and/or PCI and Moderate for non-ACS, non-PCI uses. The label's boxed warning only says \"consider\"."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Clopidogrel depends on the condition\"): keep the first column (ACS and/or PCI) and keep this card as it is. Rule check sheet, group B: CPIC 2022 Table 2, ACS and/or PCI column, says to avoid clopidogrel if possible (Strong), so \"advises against clopidogrel when possible\" is a fair plain version. The Plavix boxed warning says \"consider\", which the card's \"may consider\" matches. Set this note to null when the rule is verified."
   },
   {
     "id": "clopidogrel-cyp2c19-intermediate",
@@ -36,7 +36,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this Strong for ACS and/or PCI but gives no recommendation for non-ACS, non-PCI uses. The source's wording involves the usual dose, so the card says \"the usual dose\" and gives no number. The FDA label boxed warning is written for poor metabolizers only."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Result type criterion\" and \"Clopidogrel depends on the condition\"): the result type stays relevant, because CPIC rates the ACS and/or PCI advice Strong. Rule check sheet, group D (AI reading): the card says the advice depends on why the medicine is used, which covers the \"no recommendation\" for non-ACS, non-PCI uses. Set this note to null when the rule is verified."
   },
   {
     "id": "clopidogrel-cyp2c19-normal",
@@ -74,7 +74,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row. The mockup gene scale has no rapid point."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Clopidogrel depends on the condition\"; see also \"Gene scale\"): the card already says that for some other uses CPIC gives no advice, and the app's CYP2C19 scale has a rapid point because the scale follows the data. Rule check sheet, group B. Set this note to null when the rule is verified."
   },
   {
     "id": "clopidogrel-cyp2c19-ultrarapid",
@@ -93,7 +93,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Clopidogrel depends on the condition\"): the card already says that for some other uses CPIC gives no advice. Rule check sheet, group B. Set this note to null when the rule is verified."
   },
   {
     "id": "codeine-cyp2d6-ultrarapid",
@@ -151,7 +151,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team (caution or typical response expected)."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Result type criterion\"): the result type stays caution, because CPIC 2021 Table 2 rates this advice Moderate. Set this note to null when the rule is verified."
   },
   {
     "id": "codeine-cyp2d6-normal",
@@ -228,7 +228,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this recommendation Optional for tramadol, but Moderate for codeine."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Result type criterion\"): the result type stays caution. CPIC 2021 Table 3 rates this advice only Optional, but caution matches codeine and the source still suggests another opioid if tramadol does not work. Set this note to null when the rule is verified."
   },
   {
     "id": "tramadol-cyp2d6-normal",
@@ -269,7 +269,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team decision. CPIC's general advice for warfarin is to use a genotype-based dosing algorithm for everyone, with no \"usual\" path (text under \"Pharmacogenetic algorithm-based warfarin dosing\"). That may affect what \"typical response expected\" can honestly mean for warfarin. Also check the ancestry point (see warfarin-relevant-cyp2c9-poor)."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Warfarin and CPIC's general advice\" and \"Blocking: warfarin and ancestry\"): keep typical response expected, because the FDA table puts CYP2C9 *1/*1 with VKORC1 GG in its first group. The card keeps the not-safe line and says that age, weight, other medicines and health conditions also matter. The demo records no ancestry. Set this note to null when the rule is verified."
   },
   {
     "id": "warfarin-caution-cyp2c9-normal-vkorc1-ag",
@@ -292,7 +292,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team decision. The two sources point different ways for this combination: CPIC's background text says one A letter means lower doses than G/G, while the FDA table keeps it in the first group. The card shows both and uses caution. Also, the CPIC Figure 2 footnote that mentions A/G applies only together with CYP2C9 poor metabolism, so it is not cited here."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Warfarin with CYP2C9 normal and VKORC1 A/G\"): confirmed. The card stays caution and shows both the CPIC text and the FDA table. The CPIC Figure 2 footnote that mentions A/G applies only together with CYP2C9 poor metabolism, so it is still not cited here. Set this note to null when the rule is verified."
   },
   {
     "id": "warfarin-caution-cyp2c9-normal-vkorc1-aa",
@@ -315,7 +315,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify with the team (safety review, Nov 4, 2026). The CPIC text cited here names VKORC1 A/A only together with CYP2C9 poor metabolism. It supports calling A/A increased sensitivity, but its advice is not about CYP2C9 normal with A/A. The card shows this place with no word about ancestry, and the demo records none. Decide whether to keep this citation, and how, together with the ancestry question in docs/design/02-data-design.md."
+    "todo": "TODO: verify with the team (safety review, Nov 4, 2026). The CPIC text cited here names VKORC1 A/A only together with CYP2C9 poor metabolism. It supports calling A/A increased sensitivity, but its advice is not about CYP2C9 normal with A/A. The card shows this place with no word about ancestry, and the demo records none. Decide whether to keep this citation, and how, together with the ancestry question in docs/design/02-data-design.md. Not covered by the Nov 23, 2026 decisions, so still open. AI reading, Nov 30, 2026: the section \"VKORC1 and warfarin\" links the -1639A variant to warfarin sensitivity and to lower doses than G/G, without tying it to CYP2C9 poor metabolism or to ancestry. It is one option to cite instead, but it says \"warfarin sensitivity\", not \"increased sensitivity\", so the card's wording would need a check too."
   },
   {
     "id": "warfarin-caution-cyp2c9-intermediate",
@@ -337,7 +337,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: verify the grouping. This CPIC term covers genotypes that sit in different groups of the FDA table. With VKORC1 GG, *1/*2 is in the first group and *1/*3 and *2/*2 are in the middle group. With VKORC1 AA, *1/*2 is in the middle group and *1/*3 and *2/*2 are in the lowest group. Team decision on whether caution is right for all three VKORC1 results."
+    "todo": "Decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Warfarin mapping\"): keep caution for all three VKORC1 results, and say in the rule's note that the demo term is a simplification. That note: the demo's \"intermediate\" term is a simplification of the FDA table, whose groups use CYP2C9 genotypes. The CPIC term covers *1/*2, *1/*3 and *2/*2. With VKORC1 GG, *1/*2 is in the first group and *1/*3 and *2/*2 are in the middle group. With VKORC1 AG, all three are in the middle group. With VKORC1 AA, *1/*2 is in the middle group and *1/*3 and *2/*2 are in the lowest group. AI reading, Nov 30, 2026, of Jantoven Table 1 (DailyMed version dated Oct 28, 2026): these placements match. TODO: team decides whether this note stays here after verification or moves to the Jantoven source's \"where\", since a rule with a todo stays unverified."
   },
   {
     "id": "warfarin-relevant-cyp2c9-poor",
@@ -360,7 +360,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "TODO: team decision (blocking). The guideline wording is \"might be considered\" for non-African ancestry and \"should be considered\" for African ancestry. The demo records no ancestry. Also, with VKORC1 GG, *2/*3 is in the FDA table's middle group, not the lowest."
+    "todo": "Answered Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Blocking: warfarin and ancestry\"): the demo still records no ancestry. The card keeps saying that the guideline words its advice differently for different ancestry groups, and points to the doctor. The card cites the non-African text (\"might be considered\", Strong); the African text says \"should be considered\". TODO: verify its strength grade; no grade sits next to that sentence in the article (the MODERATE line before it covers the dose steps), so check Figure 2 and the supplement. On the FDA table: with VKORC1 GG, *2/*3 is in the middle group, not the lowest, but the card says \"lower groups\", which is still right. Set this note to null when the rule is verified."
   },
   {
     "id": "capecitabine-dpyd-normal",
@@ -401,7 +401,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\". AI reading, Nov 30, 2026: the ClinPGx text of the Nov 2018 update gives no strength grade, so the strength TODO stays open. The page is otherwise unchanged since Nov 23."
   },
   {
     "id": "capecitabine-dpyd-poor",
@@ -462,7 +462,7 @@
     "verified": false,
     "verifiedBy": null,
     "verifiedOn": null,
-    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\". AI reading, Nov 30, 2026: the ClinPGx text of the Nov 2018 update gives no strength grade, so the strength TODO stays open. The page is otherwise unchanged since Nov 23."
   },
   {
     "id": "fluorouracil-dpyd-poor",
