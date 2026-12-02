@@ -240,3 +240,50 @@ Oldest first.
   - The change was moved off `data/rule-verification-prep` to its own branch, `docs/doctor-questions-roadmap`, in a separate worktree, and opened as pull request #40.
 - **Checked:** diff read. Docs only, so no tests were run locally. CI on #40 was still running when this entry was written.
 - **Kept or changed:** kept the roadmap line as Claude wrote it. I chose to plan the page for this term, as a second page after the results.
+### Nov 30, 2026 — Prepare the gene-drug rules for verification
+
+- **Task:** clear what stands in the way of Andrea verifying the 26 rules. I drafted them, so I can't verify them myself (`docs/design/02-data-design.md`, "Verification").
+- **Prompt summary:** "I need to work on verifying the rules"; from Claude's options I picked all four: update the `todo` notes from the Nov 23 decisions, pre-check the warfarin rules, refresh the check sheet, recheck the DPYD page.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:**
+  - `src/data/rules.json`: 13 `todo` notes rewritten. Each one the Nov 23 decisions answer now says so and ends "Set this note to null when the rule is verified". Still open: warfarin A/A (which CPIC sentence to cite), warfarin intermediate (where the simplification note lives), warfarin poor (strength grade of the African-ancestry sentence), and the DPYD intermediate and poor notes. No `verified` field and no card wording changed.
+  - `src/data/sources.json`: 6 source notes updated (label choices, fluorouracil dates, warfarin and DPYD ClinPGx rechecks, Jantoven).
+  - `docs/research/rule-check.md`: "Update Nov 30, 2026" section, summary table refreshed, group F (warfarin) checklist written, group E recheck added.
+  - `docs/design/02-data-design.md`: the "Warfarin mapping" to-do marked done.
+  - Found: the Jantoven label on DailyMed has a new version (Oct 28, 2026), one day after the warfarin rules were opened. The parts cited still match; Andrea decides about `openedOn`.
+- **Checked:**
+  - Claude read the ClinPGx DPYD and warfarin pages, CPIC warfarin 2017 and Jantoven section 2.3 and Table 1 as full text in the built-in browser. These are AI readings, not verifications.
+  - Diff checked: only `todo` fields changed in the data files.
+  - Tests, build and lint pass.
+  - `safety-reviewer`: nothing blocking. Fixed: a "Moderate" grade the source does not give for the African-ancestry sentence; a "keep this note" instruction the team never decided; two notes that showed an AI reading or an unnamed answer as a team decision; one stale line in the check sheet.
+- **Kept or changed:** to fill in
+
+### Nov 30, 2026 — Check 17 rules against their sources
+
+- **Task:** check the 17 rules for tramadol, warfarin, capecitabine, fluorouracil and abacavir against their CPIC guidelines and FDA labels
+- **Prompt summary:** first asked Claude to check my table of rule counts per medicine, then to "pull the cpic and fda rules and verify", saying I would verify them instead of Andrea. Claude pointed out that the drafter can't verify (`docs/design/02-data-design.md`, "Verification"). I chose: Claude checks the sources now, and Andrea signs off.
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - Rule counts: all five rows of my table match `src/data/rules.json`, and every combination of results matches exactly one rule (26 in all).
+  - `docs/research/rule-check.md`: new section "Second full-text check, Nov 30, 2026". AI reading: 16 rules match their sources; warfarin A/A is still open (CPIC says "increased sensitivity" for A/A only together with CYP2C9 poor metabolism).
+  - Found: the tramadol label has both phrases group C asked about. The label's partial and complete DPD deficiency match CPIC's intermediate and poor groups (CPIC Table 1, label section 12.5), which answers one `todo` on the two DPYD intermediate rules.
+  - No change to `src/data/`, no rule verified.
+- **Checked:** Claude read CPIC opioids 2021 (Table 3), CPIC DPYD 2017 (Tables 1 and 2), CPIC warfarin 2017, CPIC abacavir 2012 (Table 2), the ClinPGx DPYD page, and the tramadol, Jantoven, Xeloda, fluorouracil and Ziagen labels as full text in the built-in browser. These are AI readings, not verifications. Andrea verifies.
+- **Kept or changed:** Kept the full findings section as written. Changed my plan to verify the rules myself: Andrea signs off, because I drafted them.
+
+### Nov 30, 2026 — Go through 17 rules one by one and verify them
+
+- **Task:** check the 17 tramadol, abacavir, capecitabine, fluorouracil and warfarin rules against their sources myself, one at a time, and mark them verified
+- **Prompt summary:** "pull up all the sources and let me go through it one by one"; later "mark everything we talked about as verified by me (chris)". Claude pointed out that `02-data-design.md` ("Verification") says the drafter must not verify; I chose to mark them verified anyway.
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:**
+  - Claude opened the 9 sources in browser tabs and showed each card next to the source text it cites. I answered each rule.
+  - `src/data/rules.json`: 17 rules set `verified` by Chris on 2026-11-30, answered `todo` notes cleared (warfarin intermediate keeps its note). DPYD poor cards now say the label and CPIC say "doctors should avoid giving" the medicine. Warfarin A/A now cites CPIC "VKORC1 and warfarin" and says the guideline links the A letter to warfarin sensitivity. Jantoven `openedOn` is now 2026-11-30 in the five warfarin rules.
+  - `src/data/genes.json`: the VKORC1 A/A text and citation match the A/A card. `src/data/sources.json`: Jantoven date and note.
+  - `docs/design/02-data-design.md`: "Rule check, Nov 30, 2026" records each decision and the departure from "Verification". `docs/research/rule-check.md`: boxes ticked, outdated "still open" lines updated.
+- **Checked:**
+  - I read each card against the open source in the browser.
+  - Tests (298), build and lint pass.
+  - `safety-reviewer`: two blocking findings, both fixed. Plain "says to avoid" named no one, so it now names the doctor. Warfarin intermediate was verified with an open question in its note; I decided the note stays. It also found two of Claude's mistakes, both now resolved: an open grade question on warfarin poor was cleared without a decision (I decided it doesn't affect the card), and the A/A gene text still used the old claim (aligned). The follow-up fixes were not reviewed again.
+  - Still open: the `cpic-warfarin-2017` source note (a person confirms the ClinPGx page), and the reviewer could not open the ClinPGx DPYD page.
+- **Kept or changed:** Kept the AI readings for all 17 rules. Changed: DPYD poor cards to 'doctors should avoid giving' (I first chose plain 'avoid'; changed after the safety review), warfarin A/A to cite 'VKORC1 and warfarin', Jantoven openedOn to Nov 30. Verified the 17 rules myself instead of waiting for Andrea; she confirms in review.

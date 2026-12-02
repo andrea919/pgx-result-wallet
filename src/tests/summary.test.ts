@@ -1,7 +1,7 @@
 // Tests for the doctor summary: the checked list, and what each row of the printed page says.
 import { describe, expect, test } from 'vitest'
 import type { GeneResults } from '../demo/checkMedicine.ts'
-import { addCheck, checkKey, geneRows, hasDraftRule, medicineRow } from '../demo/summary.ts'
+import { addCheck, cardFor, checkKey, geneRows, hasDraftRule, medicineRow } from '../demo/summary.ts'
 import genes from '../data/genes.json'
 import medicines from '../data/medicines.json'
 import messages from '../data/messages.json'
@@ -122,8 +122,22 @@ describe('medicine rows on the summary', () => {
     expect(messages.summary.notSafe).toMatch(/does not mean .* safe/i)
   })
 
-  test('the draft note shows while a checked rule is not verified', () => {
-    expect(hasDraftRule(['clopidogrel'], resultsOf('B'))).toBe(true)
-    expect(hasDraftRule(['ibuprofen'], resultsOf('B'))).toBe(false)
+  test('the draft note shows only while a checked rule is not verified', () => {
+    // Rules get verified one by one, so the test picks its medicines from the data
+    // instead of naming them: one whose rule for Demo Patient B is still a draft, and one already verified.
+    const results = resultsOf('B')
+    const ruleOf = (name: string) => {
+      const card = cardFor(name, results)
+      return card.kind === 'rule' ? card.rule : null
+    }
+    const names = medicines.map((m) => m.name)
+    const draft = names.find((n) => ruleOf(n)?.verified === false)
+    const verified = names.find((n) => ruleOf(n)?.verified === true)
+    // At least one half must run, so the test never passes while checking nothing.
+    expect(draft ?? verified).toBeDefined()
+    if (draft) expect(hasDraftRule([draft], results)).toBe(true)
+    if (verified) expect(hasDraftRule([verified], results)).toBe(false)
+    // A medicine outside the demo has no rule, so it never brings the draft note.
+    expect(hasDraftRule(['ibuprofen'], results)).toBe(false)
   })
 })

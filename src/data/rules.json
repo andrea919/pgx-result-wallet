@@ -5,7 +5,7 @@
     "conditions": [{ "geneId": "CYP2C19", "termIds": ["poor-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "alternative-may-be-considered",
-    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible and names other medicines of this type. Your doctor can explain what this means for you.",
+    "explanation": "Clopidogrel is a blood thinner that the body must turn into an active form. CYP2C19 helps with that step. With a poor metabolizer result, the body makes much less of the active form, so clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type. The CPIC guideline goes further. It advises against clopidogrel when possible. For heart and blood vessel conditions, it names prasugrel and ticagrelor as other medicines of this type. Your doctor can explain what this means for you.",
     "summaryText": "Clopidogrel may work less well. The FDA label says doctors may consider another medicine of the same type.",
     "glossaryTerms": ["metabolizer", "cpic"],
     "showNotSafeLine": false,
@@ -14,10 +14,10 @@
       { "sourceId": "fda-plavix-2025", "where": "Boxed Warning (diminished antiplatelet effect in patients with two loss-of-function alleles of the CYP2C19 gene)", "cardWhere": "Boxed Warning", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 poor metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the wording \"advises against ... when possible\" with the team. CPIC rates this Strong for ACS and/or PCI and Moderate for non-ACS, non-PCI uses. The label's boxed warning only says \"consider\"."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-intermediate",
@@ -33,10 +33,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 intermediate metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this Strong for ACS and/or PCI but gives no recommendation for non-ACS, non-PCI uses. The source's wording involves the usual dose, so the card says \"the usual dose\" and gives no number. The FDA label boxed warning is written for poor metabolizers only."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-normal",
@@ -52,9 +52,9 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 normal metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -71,10 +71,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 rapid metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 rapid metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row. The mockup gene scale has no rapid point."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "clopidogrel-cyp2c19-ultrarapid",
@@ -90,10 +90,10 @@
     "sources": [
       { "sourceId": "cpic-clopidogrel-2022", "where": "Table 2 (cardiovascular indications), CYP2C19 ultrarapid metabolizer row, ACS and/or PCI column", "cardWhere": "Table 2, CYP2C19 ultrarapid metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC gives no recommendation for non-ACS, non-PCI uses in this row."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "codeine-cyp2d6-ultrarapid",
@@ -110,9 +110,9 @@
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 ultrarapid metabolizer row", "cardWhere": "Table 2, CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "fda-codeine-lannett-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-Rapid Metabolizers\"", "cardWhere": "Section 5.6", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -129,9 +129,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 poor metabolizer row", "cardWhere": "Table 2, CYP2D6 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -146,12 +146,12 @@
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 intermediate metabolizer row", "cardWhere": "Table 2, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
+      { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 intermediate metabolizer row; text under \"Therapeutic Recommendation\", \"CYP2D6\", \"Codeine and Tramadol\" (intermediate metabolizers are monitored for a less than optimal response)", "cardWhere": "Table 2, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team (caution or typical response expected)."
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "codeine-cyp2d6-normal",
@@ -167,9 +167,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 2 (codeine therapy recommendations), CYP2D6 normal metabolizer row", "cardWhere": "Table 2, CYP2D6 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Andrea",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -187,9 +187,9 @@
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 ultrarapid metabolizer row", "cardWhere": "Table 3, CYP2D6 ultrarapid metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "fda-tramadol-rising-2026", "where": "Section 5.6, paragraph \"CYP2D6 Genetic Variability: Ultra-rapid Metabolizer\"", "cardWhere": "Section 5.6", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -206,9 +206,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 poor metabolizer row", "cardWhere": "Table 3, CYP2D6 poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -225,10 +225,10 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 intermediate metabolizer row", "cardWhere": "Table 3, CYP2D6 intermediate metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the result type with the team. CPIC rates this recommendation Optional for tramadol, but Moderate for codeine."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "tramadol-cyp2d6-normal",
@@ -244,9 +244,9 @@
     "sources": [
       { "sourceId": "cpic-opioids-2021", "where": "Table 3 (tramadol therapy recommendations), CYP2D6 normal metabolizer row", "cardWhere": "Table 3, CYP2D6 normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -264,12 +264,12 @@
     "showNotSafeLine": true,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (three ranges of expected maintenance doses based on CYP2C9 and VKORC1 genotypes): CYP2C9 *1/*1 with VKORC1 GG; section 2.3 (factors that influence the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-10-27" }
+      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (three ranges of expected maintenance doses based on CYP2C9 and VKORC1 genotypes): CYP2C9 *1/*1 with VKORC1 GG; section 2.3 (factors that influence the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-11-30" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: team decision. CPIC's general advice for warfarin is to use a genotype-based dosing algorithm for everyone, with no \"usual\" path (text under \"Pharmacogenetic algorithm-based warfarin dosing\"). That may affect what \"typical response expected\" can honestly mean for warfarin. Also check the ancestry point (see warfarin-relevant-cyp2c9-poor)."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "warfarin-caution-cyp2c9-normal-vkorc1-ag",
@@ -287,12 +287,12 @@
     "doctorPointerId": "doctor-pointer",
     "sources": [
       { "sourceId": "cpic-warfarin-2017", "where": "Section \"VKORC1 and warfarin\" (under \"Genes: CYP2C9, VKORC1 and CYP4F2\"): patients with one or two -1639A require progressively lower warfarin doses than G/G", "cardWhere": "Section \"VKORC1 and warfarin\"", "openedOn": "2026-10-27" },
-      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1: CYP2C9 *1/*1 with VKORC1 AG is in the first group", "cardWhere": "Section 2.3, Table 1", "openedOn": "2026-10-27" }
+      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1: CYP2C9 *1/*1 with VKORC1 AG is in the first group", "cardWhere": "Section 2.3, Table 1", "openedOn": "2026-11-30" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: team decision. The two sources point different ways for this combination: CPIC's background text says one A letter means lower doses than G/G, while the FDA table keeps it in the first group. The card shows both and uses caution. Also, the CPIC Figure 2 footnote that mentions A/G applies only together with CYP2C9 poor metabolism, so it is not cited here."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "warfarin-caution-cyp2c9-normal-vkorc1-aa",
@@ -303,19 +303,19 @@
     ],
     "resultType": "caution",
     "sourceSays": "dose-may-change",
-    "explanation": "Warfarin is a blood thinner. The right amount differs from person to person. Your CYP2C9 result is typical, but your VKORC1 result is A/A. The CPIC guideline calls this increased sensitivity to warfarin. The FDA label's gene table puts your combination in a lower group than the first. The label says doctors can use gene results when they plan the first dose. Your doctor can explain what this means for you.",
-    "summaryText": "Your VKORC1 result is A/A, which the CPIC guideline calls increased sensitivity to warfarin. The FDA label's gene table puts this combination in a lower group.",
+    "explanation": "Warfarin is a blood thinner. The right amount differs from person to person. Your CYP2C9 result is typical, but your VKORC1 result is A/A. The CPIC guideline links the A letter to warfarin sensitivity. It says people with A letters need lower amounts than people with G/G. The FDA label's gene table puts your combination in a lower group than the first. The label says doctors can use gene results when they plan the first dose. Your doctor can explain what this means for you.",
+    "summaryText": "Your VKORC1 result is A/A. The CPIC guideline links this to needing lower amounts of warfarin. The FDA label's gene table puts this combination in a lower group.",
     "glossaryTerms": ["enzyme", "cpic"],
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1: CYP2C9 *1/*1 with VKORC1 AA is in the middle group; section 2.3 (if the genotype is known, consider these ranges in choosing the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-10-27" },
-      { "sourceId": "cpic-warfarin-2017", "where": "Text under \"Non-African ancestry recommendation\": increased sensitivity (VKORC1-1639 A/A)", "cardWhere": "Text under \"Non-African ancestry recommendation\"", "openedOn": "2026-10-27" }
+      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1: CYP2C9 *1/*1 with VKORC1 AA is in the middle group; section 2.3 (if the genotype is known, consider these ranges in choosing the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-11-30" },
+      { "sourceId": "cpic-warfarin-2017", "where": "Section \"VKORC1 and warfarin\" (under \"Genes: CYP2C9, VKORC1 and CYP4F2\"): the -1639G>A variant is significantly associated with warfarin sensitivity, and patients with one or two -1639A require progressively lower warfarin doses than G/G", "cardWhere": "Section \"VKORC1 and warfarin\"", "openedOn": "2026-11-30" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify with the team (safety review, Nov 4, 2026). The CPIC text cited here names VKORC1 A/A only together with CYP2C9 poor metabolism. It supports calling A/A increased sensitivity, but its advice is not about CYP2C9 normal with A/A. The card shows this place with no word about ancestry, and the demo records none. Decide whether to keep this citation, and how, together with the ancestry question in docs/design/02-data-design.md."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "warfarin-caution-cyp2c9-intermediate",
@@ -332,12 +332,12 @@
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
     "sources": [
-      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (CYP2C9 *1/*2, *1/*3 and *2/*2 with each VKORC1 row); section 2.3 (if the genotype is known, consider these ranges in choosing the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-10-27" }
+      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (CYP2C9 *1/*2, *1/*3 and *2/*2 with each VKORC1 row); section 2.3 (if the genotype is known, consider these ranges in choosing the initial dose)", "cardWhere": "Section 2.3 and its Table 1", "openedOn": "2026-11-30" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify the grouping. This CPIC term covers genotypes that sit in different groups of the FDA table. With VKORC1 GG, *1/*2 is in the first group and *1/*3 and *2/*2 are in the middle group. With VKORC1 AA, *1/*2 is in the middle group and *1/*3 and *2/*2 are in the lowest group. Team decision on whether caution is right for all three VKORC1 results."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": "Decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"Warfarin mapping\"): keep caution for all three VKORC1 results, and say in the rule's note that the demo term is a simplification. That note: the demo's \"intermediate\" term is a simplification of the FDA table, whose groups use CYP2C9 genotypes. The CPIC term covers *1/*2, *1/*3 and *2/*2. With VKORC1 GG, *1/*2 is in the first group and *1/*3 and *2/*2 are in the middle group. With VKORC1 AG, all three are in the middle group. With VKORC1 AA, *1/*2 is in the middle group and *1/*3 and *2/*2 are in the lowest group. AI reading, Nov 30, 2026, of Jantoven Table 1 (DailyMed version dated Oct 28, 2026): these placements match. Decided Nov 30, 2026 (Chris; Andrea to confirm in review): this note stays here after verification as a record of the simplification."
   },
   {
     "id": "warfarin-relevant-cyp2c9-poor",
@@ -355,12 +355,12 @@
     "doctorPointerId": "doctor-pointer",
     "sources": [
       { "sourceId": "cpic-warfarin-2017", "where": "Text under \"Non-African ancestry recommendation\" (CYP2C9 poor metabolism, alone or with VKORC1 A/A); Figure 2 footnote e", "cardWhere": "Text under \"Non-African ancestry recommendation\", and Figure 2, footnote e", "openedOn": "2026-10-27" },
-      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (CYP2C9 *2/*3 and *3/*3 with each VKORC1 row)", "cardWhere": "Section 2.3, Table 1", "openedOn": "2026-10-27" }
+      { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1 (CYP2C9 *2/*3 and *3/*3 with each VKORC1 row)", "cardWhere": "Section 2.3, Table 1", "openedOn": "2026-11-30" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: team decision (blocking). The guideline wording is \"might be considered\" for non-African ancestry and \"should be considered\" for African ancestry. The demo records no ancestry. Also, with VKORC1 GG, *2/*3 is in the FDA table's middle group, not the lowest."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "capecitabine-dpyd-normal",
@@ -377,9 +377,9 @@
       { "sourceId": "fda-xeloda-2026", "where": "Section 5.1 (serious adverse reactions may still occur even if no DPYD variants are identified); Boxed Warning; section 2.1", "cardWhere": "Section 5.1, the Boxed Warning and section 2.1", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD normal metabolizer row", "cardWhere": "Table 2, DPYD normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -398,10 +398,10 @@
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-update-2018", "where": "\"Online updates to guideline materials since publication\", November 2018 entry: revised advice for all DPYD intermediate metabolizers (a lower starting dose, then titration)", "cardWhere": "Online update, November 2018", "openedOn": "2026-11-23" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "capecitabine-dpyd-poor",
@@ -409,8 +409,8 @@
     "conditions": [{ "geneId": "DPYD", "termIds": ["poor-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "not-recommended",
-    "explanation": "DPYD gives instructions for an enzyme called DPD. With a poor metabolizer result, DPD has little or no activity. The FDA label says this can cause serious side effects, including life-threatening ones. It warns against using capecitabine in people with certain DPYD variants that cause complete DPD deficiency. The CPIC guideline says fluorouracil, and medicines the body turns into it, such as capecitabine, are not recommended. Your doctor can explain what this means for you.",
-    "summaryText": "DPD has little or no activity. The FDA label warns against using capecitabine in people with complete DPD deficiency.",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With a poor metabolizer result, DPD has little or no activity. The FDA label says this can cause serious side effects, including life-threatening ones. It says doctors should avoid giving capecitabine to people with certain DPYD variants that cause complete DPD deficiency. The CPIC guideline says doctors should avoid giving fluorouracil, and medicines the body turns into it, such as capecitabine. Your doctor can explain what this means for you.",
+    "summaryText": "DPD has little or no activity. The FDA label says doctors should avoid giving capecitabine to people with complete DPD deficiency.",
     "glossaryTerms": ["metabolizer", "enzyme", "variant", "dpdDeficiency", "cpic"],
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
@@ -418,10 +418,10 @@
       { "sourceId": "fda-xeloda-2026", "where": "Boxed Warning (serious adverse reactions or death in patients with complete DPD deficiency); section 5.1; section 12.1 (capecitabine is metabolized to fluorouracil); section 12.5", "cardWhere": "Boxed Warning, and sections 5.1, 12.1 and 12.5", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD poor metabolizer row", "cardWhere": "Table 2, DPYD poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC Table 2 also describes a special case for part of the poor metabolizer group, when no other medicine is suitable. It is left out on purpose to keep the card simple."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "fluorouracil-dpyd-normal",
@@ -438,9 +438,9 @@
       { "sourceId": "fda-fluorouracil-fresenius-2026", "where": "Section 5.1 (serious adverse reactions may still occur even if no DPYD variants are identified); Boxed Warning; section 2.1", "cardWhere": "Section 5.1, the Boxed Warning and section 2.1", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD normal metabolizer row", "cardWhere": "Table 2, DPYD normal metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -459,10 +459,10 @@
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD intermediate metabolizer row", "cardWhere": "Table 2, DPYD intermediate metabolizer row", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-update-2018", "where": "\"Online updates to guideline materials since publication\", November 2018 entry: revised advice for all DPYD intermediate metabolizers (a lower starting dose, then titration)", "cardWhere": "Online update, November 2018", "openedOn": "2026-11-23" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "Wording and result type decided Nov 23, 2026 (Andrea and Chris, docs/design/02-data-design.md, \"DPYD intermediate wording\" and \"Result type criterion\"): \"should start with a lower dose\", because since the Nov 2018 online update (cpic-dpyd-update-2018) CPIC advises a lower starting dose for all intermediate metabolizers, then titration; the result type stays relevant. TODO: recheck the strength rating against the Nov 2018 update (2017 Table 2 rated it Strong at the lower activity score and Moderate at the higher one). TODO: consider whether the Jul 2026 interim advice for c.1129-5923C>G (see the cpic-dpyd-2017 note) affects this card. TODO: verify the match between CPIC \"intermediate\" and the label's \"partial DPD deficiency\"."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "fluorouracil-dpyd-poor",
@@ -470,8 +470,8 @@
     "conditions": [{ "geneId": "DPYD", "termIds": ["poor-metabolizer"] }],
     "resultType": "relevant",
     "sourceSays": "not-recommended",
-    "explanation": "DPYD gives instructions for an enzyme called DPD. With a poor metabolizer result, DPD has little or no activity. The FDA label says this can cause serious side effects, including life-threatening ones. It warns against using fluorouracil in people with certain DPYD variants that cause complete DPD deficiency. The CPIC guideline says fluorouracil, and medicines the body turns into it, are not recommended for this result. Your doctor can explain what this means for you.",
-    "summaryText": "DPD has little or no activity. The FDA label warns against using fluorouracil in people with complete DPD deficiency.",
+    "explanation": "DPYD gives instructions for an enzyme called DPD. With a poor metabolizer result, DPD has little or no activity. The FDA label says this can cause serious side effects, including life-threatening ones. It says doctors should avoid giving fluorouracil to people with certain DPYD variants that cause complete DPD deficiency. The CPIC guideline says doctors should avoid giving fluorouracil, and medicines the body turns into it, for this result. Your doctor can explain what this means for you.",
+    "summaryText": "DPD has little or no activity. The FDA label says doctors should avoid giving fluorouracil to people with complete DPD deficiency.",
     "glossaryTerms": ["metabolizer", "enzyme", "variant", "dpdDeficiency", "cpic"],
     "showNotSafeLine": false,
     "doctorPointerId": "doctor-pointer",
@@ -479,10 +479,10 @@
       { "sourceId": "fda-fluorouracil-fresenius-2026", "where": "Boxed Warning (serious adverse reactions or death in patients with complete DPD deficiency); section 5.1; section 12.5", "cardWhere": "Boxed Warning, and sections 5.1 and 12.5", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-dpyd-2017", "where": "Table 2, DPYD poor metabolizer row", "cardWhere": "Table 2, DPYD poor metabolizer row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
-    "todo": "TODO: verify. CPIC Table 2 also describes a special case for part of the poor metabolizer group, when no other medicine is suitable. It is left out on purpose to keep the card simple."
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
+    "todo": null
   },
   {
     "id": "abacavir-hlab5701-negative",
@@ -499,9 +499,9 @@
       { "sourceId": "fda-ziagen-2023", "where": "Section 5.1 (hypersensitivity reactions); section 2.1 (screening for the HLA-B*5701 allele)", "cardWhere": "Sections 5.1 and 2.1", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-abacavir-2012", "where": "Table 2, noncarrier of HLA-B*57:01 row", "cardWhere": "Table 2, HLA-B*57:01 noncarrier row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   },
   {
@@ -519,9 +519,9 @@
       { "sourceId": "fda-ziagen-2023", "where": "Boxed Warning (hypersensitivity reactions); section 4 (contraindications); section 5.1", "cardWhere": "Boxed Warning, and sections 4 and 5.1", "openedOn": "2026-10-27" },
       { "sourceId": "cpic-abacavir-2012", "where": "Table 2, carrier of HLA-B*57:01 row", "cardWhere": "Table 2, HLA-B*57:01 carrier row", "openedOn": "2026-10-27" }
     ],
-    "verified": false,
-    "verifiedBy": null,
-    "verifiedOn": null,
+    "verified": true,
+    "verifiedBy": "Chris",
+    "verifiedOn": "2026-11-30",
     "todo": null
   }
 ]
