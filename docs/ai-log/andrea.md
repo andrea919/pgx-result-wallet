@@ -7,15 +7,13 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 ### Oct 2, 2026 — Understand the request and brainstorm
 
 - **Task:** understand the professor's proposal and brainstorm the idea
-- **Prompt summary:** to fill in
 - **Tool:** Claude (Anthropic), Claude app. Model: to confirm
 - **Result:** the brainstorm document: need, users, availability of services, education and marketing, impact, using the Double Diamond method
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the Double Diamond structure and the four areas (need, users, services, impact).
 
 ### Date to confirm (before Oct 6) — Research and draft the paper
 
 - **Task:** search official sources for the six areas the professor asked for, then draft the paper
-- **Prompt summary:** to fill in
 - **Tool:** Claude with web search. Model: to confirm
 - **Result:** the research paper, *Genetic and Blood Tests in Prescribing*, with 39 references
 - **Problems and fixes:**
@@ -37,16 +35,9 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 ### Date to confirm — Research presentation
 
 - **Task:** build the research slide deck and the speech
-- **Prompt summary:** to fill in
 - **Tool:** Claude, slides generated with code. Model: to confirm
 - **Result:** the research presentation (18 slides)
 - **Changed:** the first version focused on the prototype. It was rebuilt around the research after the professor's feedback.
-
-### Date to confirm — Emails to the professor
-
-- **Task:** draft emails to the professor
-- **Tool:** Claude. Model: to confirm
-- **Kept or changed:** to fill in
 
 ### Date to confirm — Project custom instructions
 
@@ -57,7 +48,6 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 ### Oct 14, 2026 — Project roadmap
 
 - **Task:** plan the rest of the term
-- **Prompt summary:** to fill in
 - **Tool:** Claude. Model: to confirm
 - **Result:** the roadmap in `docs/roadmap.md`
 - **Changed or rejected:**
@@ -72,7 +62,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Prompt summary:** read the project files; outline which sections apply and why; plan Mermaid diagrams, pseudocode, wireframe descriptions, a running AI log and a GitHub repo
 - **Tool:** Claude Opus 5.5, Claude app, inside the project
 - **Result:** the outline in `docs/design/00-outline.md`, a list of open design decisions, a repo plan
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the outline and adjusted the list of open decisions. Chose to keep the design document as one file per section in the repo.
 
 ### Set up the repo and brainstorm risks
 
@@ -81,7 +71,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Tool:** Claude Opus 5.5, Claude app, with file creation. It read the "Claude Code in Action" study guide in the project.
 - **Result:** README, .gitignore, CLAUDE.md, sources list, roadmap, design outline, AI log; a list of first commits; a risk brainstorm
 - **How the class notes were used:** CLAUDE.md holds the project rules. The safety wording will be enforced by an automated test, not only by instructions, following the notes' point that rules that must never break belong in code.
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the starter files. Decided the safety wording must be checked by an automated test, not only by instructions in CLAUDE.md.
 
 ### Fix a failed commit and set up the team workflow
 
@@ -93,7 +83,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - Fix: add the folder by name, with no pattern.
   - Team files: `CONTRIBUTING.md`, a pull request template, branch rules in `CLAUDE.md`, and one AI log per person to avoid merge conflicts.
 - **Checked:** GitHub's docs say protected branches in private repos need GitHub Pro or higher. The GitHub Student Developer Pack page says students get GitHub Pro free.
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the fix. Chose branch-and-pull-request work with a review by the other teammate, and one AI log per person to avoid merge conflicts.
 
 ### Risks file and Section 0 (Overview)
 
@@ -103,7 +93,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Result:** `docs/design/risks.md` (ten risks, each with a plan and the section that handles it) and `docs/design/00-overview.md`
 - **Changes from the first brainstorm:** three risks added: two people in one repo (a teammate joined), results that look more complete than they are (research Gap 4.6), and Admera's name. The brand-name case (for example "Plavix") was added to the edge cases.
 - **Checked:** every bracketed number was matched to the claim it supports in the research paper.
-- **Kept or changed:** to fill in
+- **Kept or changed:** Added three risks to the first brainstorm: two people in one repo, results that look more complete than they are, and the company name.
 
 ### Shared Claude Code setup (.claude folder)
 
@@ -123,7 +113,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The reviewer is a separate agent, because a fresh instance reviews better than the one that wrote the change. Its tools are read-only, so it cannot edit.
 - **Checked:** both hooks were tested on 19 sample inputs before delivery. Blocked: dose amounts, a percentage of a dose, "you should avoid", "reduce your dose", "switch to", "stop taking", and commits or pushes on `main`. Allowed: the planned safety message, "do not / never" phrasing, the "no known interaction" message, JSON with numbers and dates, files outside `src/data/`, and commits on other branches.
 - **Not verified:** the `settings.json` hook format is not in the study guides. Confirm the hooks are registered with `/hooks` in Claude Code.
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the setup: hooks for rules that must never break, path rules, two skills and a read-only safety reviewer.
 
 ### Oct 26, 2026 — Shared Claude Code tools and a project-specific Impeccable setup
 
@@ -145,7 +135,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `impeccable doctor`: no drift. `impeccable context` loads `PRODUCT.md` and `DESIGN.md`. `hooks on` added no duplicate hooks. Diff read.
 - **Kept or changed:**
   - Mockups are a strong starting point, not locked: palette, font, gene scale and card are fixed; layout can change with a reason.
-  - The website persuades (class, imagined patients, a future lab partner); the demo stays calm and task-focused.
+  - The website persuades (class, imagined patients, a future lab partner); the demo stays calm and task-focused (I had to tell Claude this explicitly).
   - Code-first builds, design hook on UI files only, mockups added to the repo, no logo invented.
   - Results come in two ways, matching Part A: pre-loaded, plus a simulated upload from the patient page only. Doctor uploads were not added.
   - Old personal Impeccable removed so only the shared, current version runs.
@@ -280,7 +270,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `README.md`: new status (website and demo built, 0 of 26 rules verified, what is still to do), a "How it's built" section with the page addresses, the `src/` folders, and the test command.
   - `docs/roadmap.md`: a "Where we are (Nov 16, 2026)" section with this week's tasks; Step 4 items marked built with their dates, gene results as view only with the simulated upload, the five result types, and a new "Verify the rules" item; the Preview demo button now opens the demo; "Reading an uploaded lab report" in place of "Uploading a lab report" under Not this term; the teammate item ticked.
 - **Checked:** build dates taken from the merged pull requests (#20, #23, #25, #27); rule count read from `src/data/rules.json` (none verified); page addresses read from `src/App.tsx`; diff read. Not checked: whether the site is live on Vercel (left as "to confirm").
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept both updates. Left "is the site live on Vercel" to confirm, and left the "documentation on the website" line for the team to decide.
 
 ### Nov 18, 2026 — Prepare a check sheet for verifying the gene-drug rules
 
@@ -292,7 +282,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - The AI opened all ten sources (five CPIC guidelines, five FDA labels). Some label sections were only read in summary; the sheet marks those "check in the label".
   - The newer CPIC DPYD guideline question could not be answered: the CPIC page redirects to ClinPGx, which did not load without a browser.
   - Tests (297) pass. `safety-reviewer` run on the sheet. Fixed: a wrong note about the Plavix label's section 5.1 (removed), two `todo`s wrongly called answered, team decisions worded as Andrea's alone, the sheet overstating how closely the AI read the sources, a missing lead that a 2024 CPIC DPYD update exists, and the open source `todo`s on the codeine and tramadol labels.
-- **Kept or changed:** to fill in
+- **Kept or changed:** Kept the sheet with all the safety reviewer's fixes. Decided to verify the rules myself and not let the AI mark any rule verified.
 
 ### Nov 23, 2026 — Record the team decisions in the data design
 
@@ -301,6 +291,8 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Tool:** Claude Code, Claude Opus 5.5
 - **Result:** `docs/design/02-data-design.md`: a "Decided Nov 23, 2026 (Andrea and Chris)" or "Answered Nov 23, 2026" line under 21 open questions, and a note in the status line. Main decisions: warfarin keeps no ancestry and is no longer blocked; warfarin can show "typical response expected" for CYP2C9 normal with VKORC1 G/G; the DPYD intermediate cards will say doctors "should start with a lower dose" (to do after pull request #36); tramadol intermediate stays caution; the CPIC database source stays as an exception; the current labels, doctor box wording and draft notice stay.
 - **Checked:** three choices were asked, not assumed (who decided: Andrea and Chris; warfarin typical: keep; CPIC database: keep as an exception). Each claim about the app or data was checked against the files (the rapid point in `genes.json`, plain-text search in `ResultCard.tsx`, the draft notice in `ResultCard.tsx`, the VKORC1 note in `genes.json`, the warfarin card text in `rules.json`); three were corrected. Diff read.
+- **Kept or changed:** Chose three answers myself (who decided, warfarin typical kept, CPIC database kept as an exception) and accepted the recommended option for the rest.
+
 ### Nov 23, 2026 — Record the DPYD and warfarin guideline checks in sources.json
 
 - **Task:** answer the open source questions for `cpic-dpyd-2017` and `cpic-warfarin-2017` (is there a newer CPIC guideline?) and record the answer
@@ -308,7 +300,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
 - **Tool:** Claude Code, Claude Opus 5.5
 - **Result:** `src/data/sources.json`: the two `todo` notes now record Andrea's check on ClinPGx. DPYD: no newer guideline yet (an update is in progress, expected fall 2026); online updates from Nov 2018, Jan 2024 and Jul 2026; the 2024 date in `docs/research/sources.md` item 7 is the table update, not a new guideline; the intermediate metabolizer rules must also cite the Nov 2018 update; recheck before the presentation. Warfarin: 2017 is still the latest; the page's online updates still to confirm.
 - **Checked:** Andrea opened the ClinPGx DPYD page and shared a screenshot of its online updates; the warfarin answer is what Andrea saw on ClinPGx. JSON is valid; tests pass (297). `safety-reviewer` run: nothing blocking; fixed its wording points (a guess about the 2024 date marked as TODO, "revised" not "new", the Jul 2026 variant may apply to intermediate results, which page was checked for warfarin). Left for the team: the intermediate rules in `rules.json` still cite only Table 2 and need the Nov 2018 update, and `researchSources.json` and `docs/research/sources.md` item 7 still say "2024 CPIC guideline".
-- **Kept or changed:** to fill in
+- **Kept or changed:** Checked the ClinPGx pages myself instead of relying on the AI. Kept the reviewer's four wording fixes, and left the rules.json follow-ups for a separate change.
 
 ### Nov 23, 2026 — Cite the November 2018 DPYD update in the intermediate rules
 
@@ -322,7 +314,7 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `docs/research/rule-check.md`, group E: what the page's online updates say (no dose figures), in case the page changes.
   - `src/pages/SourcesPage.tsx`: an out-of-date comment ("Fourteen links").
 - **Checked:** tests (298), lint, types and build pass. In the browser: the capecitabine card for Demo Patient C shows the new source line and the draft notice; the summary reads "CPIC guideline (2017), Online update, November 2018"; the Sources page lists the new entry (15 rule sources). `safety-reviewer` run: nothing blocking, but it could not open the JavaScript page, so the 2018 entry is checked only against Andrea's screenshot. Fixed its points: the summary no longer says a 2018 guideline exists, the title is marked as the team's description, a written record of the entry was added, the stale comment fixed. Left for the team: whether the card should say "should start with a lower dose" instead of "may change the first dose".
-- **Kept or changed:** to fill in
+- **Kept or changed:** Approved the plan: the 2018 update as its own source, the home page count kept at 5 guidelines. Kept the card wording unchanged until the team decided, because the existing wording still fit the prototype.
 
 ### Nov 23, 2026 — Bring the 2018 DPYD source to main and change the intermediate card wording
 
@@ -334,4 +326,20 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - `src/data/rules.json`: `capecitabine-dpyd-intermediate` and `fluorouracil-dpyd-intermediate` now say "The CPIC guideline says doctors should start with a lower dose, then adjust it based on side effects." Their notes record the decision and keep three TODOs (strength rating, the Jul 2026 variant advice, intermediate against partial DPD deficiency). Both stay unverified.
   - `docs/research/rule-check.md`, group E: the wording question marked as settled.
 - **Checked:** tests (298), lint and types pass. In the browser, both cards for Demo Patient C show the new sentence and the 2018 source, with no console errors. `safety-reviewer` run: nothing blocking; it read the November 2018 entry through the ClinPGx data service and confirmed the new sentence matches it, with no numbers. Its notes: the decision itself is in pull request #37 (not merged yet); "based on side effects" leaves out the drug level monitoring the source also names (left for the team).
-- **Kept or changed:** to fill in
+- **Kept or changed:** Used the team's decided sentence. Kept "based on side effects" instead of the reviewer's "side effects or blood tests".
+
+### Nov 30, 2026 — Verify the first 13 gene-drug rules
+
+- **Task:** verify the clopidogrel, codeine and tramadol rules (13 of 26) against their sources; Chris takes the other 13
+- **Prompt summary:** go through the rules one by one; for each, bring back the part of the source that matters, I edit `rules.json` myself, then the AI proofreads it
+- **Tool:** Claude Code, Claude Opus 5.5 (the in-app browser for the CPIC guidelines, a web-fetch helper for the DailyMed labels, the `safety-reviewer` agent)
+- **Result:**
+  - `src/data/rules.json`: rules 1 to 13 marked verified by Andrea on Nov 30, 2026. TODO notes cleared where the source or the Nov 23 team decisions (pull request #37) answer them.
+  - `clopidogrel-cyp2c19-poor`: the card now says the CPIC guideline names prasugrel and ticagrelor. A first edit credited the FDA label with these names; the label does not name them, so the names moved to the CPIC sentence. After the safety review, the names were limited to heart and blood vessel conditions: CPIC Table 2 names them for those uses, while Table 3 (stroke-related uses) says prasugrel must not be used after a stroke and names other medicines. Because Andrea wrote this sentence, Chris approves it in the pull request review.
+  - `src/tests/summary.test.ts`: the draft-note test now picks its medicines from the data, because it assumed clopidogrel was still a draft.
+  - Branch `data/verify-rules-andrea`.
+- **Checked:**
+  - Each card compared with its source: CPIC clopidogrel 2022 Table 2, CPIC opioids 2021 Tables 2 and 3 (read in the browser), the Plavix Boxed Warning, and section 5.6 of the Lannett codeine and Rising tramadol labels. Both "even at labeled dosage" and "should not use" were found in both labels.
+  - A wrong claim by the AI was caught: it first said the opioid guideline's main text links intermediate results to weaker pain relief without having read it. On reading, the text says to watch intermediate metabolizers for a weaker response, and cites a study where they still got pain relief. The card's "may not relieve pain as well" was kept.
+  - Tests (298), build and lint pass. `safety-reviewer` run.
+- **Kept or changed:** Edited each rule myself and used the AI only to find the source text and proofread. Added prasugrel and ticagrelor to rule 1, credited to CPIC and limited to heart and blood vessel conditions, for Chris to approve. Kept "not recommended" on the ultrarapid cards and "Andrea" as the verifier name.
