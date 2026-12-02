@@ -277,3 +277,20 @@ Oldest first.
   - `safety-reviewer`: two blocking findings, both fixed. Plain "says to avoid" named no one, so it now names the doctor. Warfarin intermediate was verified with an open question in its note; I decided the note stays. It also found two of Claude's mistakes, both now resolved: an open grade question on warfarin poor was cleared without a decision (I decided it doesn't affect the card), and the A/A gene text still used the old claim (aligned). The follow-up fixes were not reviewed again.
   - Still open: the `cpic-warfarin-2017` source note (a person confirms the ClinPGx page), and the reviewer could not open the ClinPGx DPYD page.
 - **Kept or changed:** Kept the AI readings for all 17 rules. Changed: DPYD poor cards to 'doctors should avoid giving' (I first chose plain 'avoid'; changed after the safety review), warfarin A/A to cite 'VKORC1 and warfarin', Jantoven openedOn to Nov 30. Verified the 17 rules myself instead of waiting for Andrea; she confirms in review.
+
+### Dec 2, 2026 — Build the questions-for-your-doctor page
+
+- **Task:** build the "Questions for your doctor" page proposed in #40: a second page after the gene results with suggested questions for each gene
+- **Prompt summary:** "yes. and after we plan we can implement". Claude wrote a plan with every question word for word; I chose the same questions for every result, not on the printed summary, and to commit the roadmap first
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:** on branch `feat/doctor-questions`:
+  - `src/data/messages.json`: new `questionsPage` wording: two questions per gene, one question for a gene with no result, two about all results.
+  - `src/demo/QuestionsPage.tsx` (new), `src/App.tsx` (route `#/demo/patient/<id>/questions`), `src/demo/PatientPage.tsx` (link under the doctor box).
+  - `src/tests/questions.test.ts` (new): two questions per gene and two about all results, every question ends in "?", a gene's questions only name medicines tied to that gene, no take/stop/switch/change/dose/amount words.
+  - Docs: new screen section in `docs/design/01-ui-design.md` (with an open question on "your" vs "this patient"), `questionsPage` in `docs/design/02-data-design.md`, one bullet in Step 2 of `docs/user-guide.md`.
+- **Checked:**
+  - Tests (306), build and lint pass.
+  - In the running demo: all five patients, at laptop width and at 375 px (no sideways scroll); Demo Patient E shows the no-result question for VKORC1 and DPYD; going to the page and back keeps the checked medicines.
+  - `safety-reviewer`: nothing blocking. Fixed: result terms shown with no explanation (now the same plain line as the patient page, plus the "metabolizer" line); "No result" lost its "not good news" line; "pain medicine like codeine or tramadol" stretched the link (now "codeine or tramadol"); the VKORC1 question assumed a CYP2C9 result; "how will my gene results be used" became "could my gene results matter"; the test did not check medicine-to-gene links, question counts, or words like "amount"; a printed copy had no made-up-data notice. Left for the team: first person "your" vs "this patient".
+  - Not checked: a research source for why the page helps (`TODO: verify` in `01-ui-design.md`).
+- **Kept or changed:** kept as written
