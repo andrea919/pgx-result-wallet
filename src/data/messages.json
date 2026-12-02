@@ -119,6 +119,46 @@
     "notFound": "Patient not found.",
     "backToList": "Back to the patient list"
   },
+  "questionsPage": {
+    "linkText": "Questions you can ask your doctor",
+    "linkHint": "Suggested questions for each gene result.",
+    "backTo": "Back to {patient}",
+    "heading": "Questions you can ask your doctor",
+    "intro": "These are suggested questions to bring to your next visit. They are not advice. Only your doctor can say what your results mean for you.",
+    "resultLabel": "Your result:",
+    "noResultQuestion": "My report has no result for {gene}. Does that matter for any medicine I use?",
+    "byGene": {
+      "CYP2C19": [
+        "What does my CYP2C19 result mean for me?",
+        "Does this result matter for clopidogrel, or for any medicine I use now?"
+      ],
+      "CYP2D6": [
+        "What does my CYP2D6 result mean for me?",
+        "If I ever need codeine or tramadol, does this result matter?"
+      ],
+      "CYP2C9": [
+        "What does my CYP2C9 result mean for me?",
+        "If warfarin is ever prescribed for me, how would this result be used?"
+      ],
+      "VKORC1": [
+        "What does my VKORC1 result mean for me?",
+        "If warfarin is ever prescribed for me, how would this result be used?"
+      ],
+      "DPYD": [
+        "What does my DPYD result mean for me?",
+        "If I ever need fluorouracil or capecitabine, does this result matter?"
+      ],
+      "HLA-B*57:01": [
+        "What does my HLA-B*57:01 result mean for me?",
+        "If abacavir is ever prescribed for me, does this result matter?"
+      ]
+    },
+    "allHeading": "Questions about all your results",
+    "allResults": [
+      "Should my pharmacist and my other doctors know about my gene results?",
+      "When a new medicine is prescribed for me, could my gene results matter?"
+    ]
+  },
   "medicineCheck": {
     "heading": "Check a medicine",
     "intro": "See how a medicine relates to this patient's gene results.",

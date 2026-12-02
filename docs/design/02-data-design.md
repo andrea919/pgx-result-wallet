@@ -218,6 +218,7 @@ Why: fixed wording is written once and reviewed once, so no component writes med
 - `typicalCard`, `noData`, `notInDemo`, `failSafe`: text for each state. Placeholders such as `{medicine}` are filled by the app.
 - `upload`: the simulated upload. It says "Report received" and then says the file was not read, sent or saved.
 - `sourceLine` and `summary`: labels and text for the source line and the doctor summary.
+- `questionsPage` (added Dec 2, 2026): the questions-for-your-doctor page. `byGene` holds two questions for each gene, keyed by the gene id in `genes.json`. `noResultQuestion` replaces them when a gene has no result (`{gene}` is filled by the app). `allResults` holds two questions about all the results. The questions are the same for every result, so they add no new facts and need no new source. A medicine is named only where `medicines.json` already ties it to that gene. A test (`src/tests/questions.test.ts`) checks that every gene has exactly two questions and there are two about all results, that each one ends in "?", that a gene's questions only name medicines tied to that gene in `medicines.json`, and that no question uses words such as "take", "stop", "switch", "change", "dose" or "amount".
 - The doctor box says "Talk to your doctor before making any change to your medicines." It avoids the words "starting" and "stopping" that the mockup used. See the open questions.
 
 ## Patients: `patients.json`
