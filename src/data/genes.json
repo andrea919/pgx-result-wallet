@@ -54,12 +54,12 @@
     "plain": "VKORC1 is not a metabolizer gene. Its result is the pair of letters a person has at one spot in the gene. The warfarin guideline says people with one or two A letters need lower amounts of warfarin than people with G/G.",
     "termsSources": [
       { "sourceId": "fda-jantoven-2017", "where": "Section 2.3, Table 1: VKORC1 rows written GG, AG and AA" },
-      { "sourceId": "cpic-warfarin-2017", "where": "Section \"VKORC1 and warfarin\" (G/G, one or two -1639A) and the text under \"Non-African ancestry recommendation\" (A/A called increased sensitivity)" }
+      { "sourceId": "cpic-warfarin-2017", "where": "Section \"VKORC1 and warfarin\" (-1639G>A linked to warfarin sensitivity; one or two -1639A need progressively lower doses than G/G)" }
     ],
     "terms": [
       { "id": "gg", "label": "G/G", "short": "G/G", "order": 1, "plain": "Neither copy has the A letter." },
       { "id": "ag", "label": "A/G", "short": "A/G", "order": 2, "plain": "One copy has the A letter. The guideline links this to needing lower amounts of warfarin than G/G." },
-      { "id": "aa", "label": "A/A", "short": "A/A", "order": 3, "plain": "Both copies have the A letter. The guideline calls this increased sensitivity to warfarin." }
+      { "id": "aa", "label": "A/A", "short": "A/A", "order": 3, "plain": "Both copies have the A letter. The guideline links this to warfarin sensitivity and to needing lower amounts of warfarin than G/G." }
     ],
     "todo": "TODO: verify the notation with the team. The FDA label writes GG, AG, AA for the -1639G>A spot (rs9923231). CPIC writes A/G and A/A. This file uses the CPIC style. The scale is not a speed scale. CPIC's Figure 2 footnote e mentions A/G only together with CYP2C9 poor metabolism, so the term texts rely on the \"VKORC1 and warfarin\" section."
   },
