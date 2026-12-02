@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient page · link to the questions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#1E5B45}a:hover{color:#153F31}
+a:focus-visible{outline:3px solid #1E5B45;outline-offset:3px}
+</style>
+</helmet>
+<!-- The bottom of the "Gene results" panel on the patient page (left column on a laptop, "Gene results" tab on a phone).
+     New: the link to the questions page, right after the last gene and the doctor box, before the upload panel. -->
+<div style="width: 600px; box-sizing: border-box; padding: 28px; background: #F4F6F3; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #1D2722">
+  <div style="background: #FFFFFF; border: 1px solid #DEE1DE; border-radius: 16px; padding: 4px 30px 28px">
+    <div style="padding: 20px 0 18px; border-bottom: 1px solid #DEE1DE">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+        <h3 style="margin: 0; font-size: 19px; letter-spacing: 0.02em">HLA-B*57:01</h3>
+        <span style="font-weight: 700; font-size: 18px">Negative</span>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 16px; color: #56635C">The test did not find this gene version.</p>
+    </div>
+
+    <div style="margin-top: 24px; background: #E7F0EB; border-radius: 12px; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+      <p style="margin: 0; font-size: 18px">Talk to your doctor before making any change to your medicines. This result is one piece of information for that conversation.</p>
+    </div>
+
+    <!-- NEW: one link card. White with a pine border: a way forward, not a warning. -->
+    <a href="Questions.dc.html" style="margin-top: 16px; display: flex; align-items: center; gap: 16px; text-decoration: none; color: #1D2722; background: #FFFFFF; border: 2px solid #1E5B45; border-radius: 12px; padding: 16px 18px">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M4 5h16v11H8l-4 4z"></path><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1"></path><circle cx="12" cy="14.2" r="0.5" fill="#1E5B45"></circle></svg>
+      <span style="flex: 1 1 auto; min-width: 0">
+        <span style="display: block; font-weight: 700; font-size: 19px; color: #153F31">Questions for your doctor</span>
+        <span style="display: block; font-size: 16px; color: #56635C">Suggested questions about these gene results, to bring to your next visit.</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+
+    <div style="margin-top: 24px; border: 2px dashed #A9B1AC; border-radius: 12px; padding: 18px 22px">
+      <h3 style="margin: 0; font-size: 19px">Add a new test report</h3>
+      <p style="margin: 4px 0 0; color: #56635C">PDF or photo of a lab report.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
