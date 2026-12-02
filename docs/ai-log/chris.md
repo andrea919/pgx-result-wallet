@@ -294,3 +294,20 @@ Oldest first.
   - `safety-reviewer`: nothing blocking. Fixed: result terms shown with no explanation (now the same plain line as the patient page, plus the "metabolizer" line); "No result" lost its "not good news" line; "pain medicine like codeine or tramadol" stretched the link (now "codeine or tramadol"); the VKORC1 question assumed a CYP2C9 result; "how will my gene results be used" became "could my gene results matter"; the test did not check medicine-to-gene links, question counts, or words like "amount"; a printed copy had no made-up-data notice. Left for the team: first person "your" vs "this patient".
   - Not checked: a research source for why the page helps (`TODO: verify` in `01-ui-design.md`).
 - **Kept or changed:** kept as written
+
+### Dec 2, 2026 — Rebuild the questions page to Andrea's design
+
+- **Task:** rebuild the questions-for-your-doctor page (draft #44) to match Andrea's design in #42
+- **Prompt summary:** "Yes, rebuild it", after Claude compared #44 with Andrea's design section and boards in #42
+- **Tool:** Claude Code, Claude Opus 5.5. The `safety-reviewer` agent reviewed the change.
+- **Result:** on branch `feat/doctor-questions`:
+  - `src/data/messages.json`: `questionsPage` replaced by `doctorQuestions`, with Andrea's wording: four questions to start, two per gene, two for a missing result, labels for the page, the own-question field and the printed page.
+  - `src/demo/questions.ts` (new): builds the question groups for a patient. `src/demo/QuestionsPage.tsx`: rebuilt with checkboxes, "Your questions", an own-question field and "Print my questions". `src/demo/QuestionsSheet.tsx` (new): the printed page with boxes and note lines. `src/demo/PatientPage.tsx`: the link card from the design.
+  - `src/tests/questions.test.ts`: rewritten for the new data and logic.
+  - Docs: my section in `docs/design/01-ui-design.md` removed, since #42 adds the design section; `docs/design/02-data-design.md` and `docs/user-guide.md` updated.
+  - Changes to Andrea's wording, for Andrea to approve in the PR: "take" → "use" (three questions); "pain medicines like" and "cancer medicines like" removed; the CYP2C9 questions no longer mention VKORC1; the printed not-safe line says "safe for you"; a "My own questions" heading on paper.
+- **Checked:**
+  - Tests (315), build and lint pass.
+  - In the running demo: ticking questions, adding my own with Enter, the print button turning on, browser storage empty, the printed layout (shown on screen for checking), Demo Patient E at 375 px with no sideways scroll.
+  - `safety-reviewer`: nothing blocking. Fixed: the CYP2C9 questions talked about a VKORC1 result that Demo Patient E does not have; result terms had no explanation (plain line and metabolizer line added back); the printed page dropped "not good news"; the not-safe test only checked the JSON; the user guide missed that an own question also turns on printing; no check that the components keep the required safety texts. Kept "change" allowed in questions, on purpose. The reviewer could not compare the code with #42's design (no shell).
+- **Kept or changed:** to fill in
