@@ -310,4 +310,4 @@ Oldest first.
   - Tests (315), build and lint pass.
   - In the running demo: ticking questions, adding my own with Enter, the print button turning on, browser storage empty, the printed layout (shown on screen for checking), Demo Patient E at 375 px with no sideways scroll.
   - `safety-reviewer`: nothing blocking. Fixed: the CYP2C9 questions talked about a VKORC1 result that Demo Patient E does not have; result terms had no explanation (plain line and metabolizer line added back); the printed page dropped "not good news"; the not-safe test only checked the JSON; the user guide missed that an own question also turns on printing; no check that the components keep the required safety texts. Kept "change" allowed in questions, on purpose. The reviewer could not compare the code with #42's design (no shell).
-- **Kept or changed:** to fill in
+- **Kept or changed:** kept as written
