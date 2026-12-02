@@ -154,7 +154,6 @@ Mockup: figure 2.3.
   - A "Gene results" panel: "From the patient's test report, already on file." Six genes, each with its name, its result in words and a gene scale. The patient's point is a filled pine marker with a bold label. A line of plain words explains the result.
   - A gene with no result shows an empty, dashed scale and the words "No result".
   - HLA-B*57:01 has two points: negative and positive. VKORC1 is not a metabolizer gene, so its scale follows the data files (see open questions).
-  - Under the doctor box, a link "Questions you can ask your doctor" (see below).
   - The upload panel at the bottom (see below).
   - The word "metabolizer" is explained in one line the first time it appears.
 - **Right column.**
@@ -257,22 +256,6 @@ Status: built, Nov 9, 2026. Mockup: figure 2.6. Design canvas: "Summary · print
 
 Screenshot: to add.
 
-### Questions for your doctor
-
-Status: built, Dec 2, 2026. No mockup or design canvas yet.
-
-- **A second page after the gene results** (`#/demo/patient/<id>/questions`), opened from the link under the doctor box. It has a back link to the patient, the heading "Questions you can ask your doctor", the patient's name and a short intro: the questions are suggestions, not advice, and only the doctor can say what the results mean. Then the one-line meaning of "metabolizer", because the page can be opened on its own.
-- **One panel per gene**, in the same order as the gene results. Each shows the gene name, "Your result:" with the result in words, the same plain line as on the patient page, and two questions as a bulleted list.
-- **A gene with no result** shows "No result", the line that a missing result is not good news, and one question about the missing result in place of the two.
-- **A last panel, "Questions about all your results,"** with two questions. Then the doctor box, the same as under the gene results.
-- **Questions only.** The page never says what to do. It has no buttons, colors or icons tied to a result. The wording is in `messages.json` (`questionsPage`, see `02-data-design.md`).
-- **Not on the printed summary.** The summary stays for the doctor. The questions are for the patient to read before the visit (team decision, Dec 2, 2026).
-- **If the page is printed,** the demo header and footer are hidden, so the page shows "Made-up data from a student prototype. Not medical advice." under the intro on paper only. The paper can travel without the app around it.
-- On a phone the panels stack in one column, with no sideways scrolling (checked at 375 px wide).
-- Why: the project's point is to help the patient talk to the doctor (`00-overview.md`), and a list of questions gives them a way to start. TODO: verify which research finding, if any, supports this page, and cite it as `[n]`.
-
-Screenshot: to add.
-
 ## Open questions
 
 - **Gene scale terms.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", and CYP2C9 and DPYD have no ultrarapid point. VKORC1 is not a metabolizer gene and its terms are letter pairs. The home page says the FDA groups people into four types, which may not match the CPIC terms in `genes.json`. The scale follows the data (`DESIGN.md`). Confirm the home page wording.
@@ -281,5 +264,4 @@ Screenshot: to add.
 - **Draft notice.** Should a card show that its rule is not yet verified (`02-data-design.md`)?
 - **Names on the About page.** Which names and roles appear.
 - **Warfarin and ancestry.** The warfarin card cannot be final until the team decides how to handle CPIC's separate advice by ancestry (`02-data-design.md`, open questions).
-- **"Your result" on the questions page.** The questions are in the first person ("What does my CYP2C19 result mean for me?") because the patient asks them. The rest of the demo says "this patient". Keep "your", or match the rest of the demo?
 - **Source numbers.** The rule sources need numbers in `sources.md` so this document can cite them as `[n]`.
