@@ -230,6 +230,16 @@ Oldest first.
   - Found while testing, left as open questions in the guide: the summary says "No result" where the card says "No data"; the README lists page addresses without the `#` the app uses; the printed summary has no draft notice.
 - **Kept or changed:** to fill in
 
+### Nov 30, 2026 — Add the questions-for-your-doctor page to the roadmap
+
+- **Task:** add a roadmap item for suggested questions to ask the doctor, for each gene
+- **Prompt summary:** asked to add "suggested questions to ask the doctors for each gene type" to the roadmap; then said it should be a second page after the results, built this term
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:**
+  - One new Step 4 item in `docs/roadmap.md`: "Questions for your doctor", a second page right after the gene results, with suggested questions per gene. It notes the limits from the hard rules (questions only, no advice, wording in `src/data/`, safety review). Marked not started.
+  - The change was moved off `data/rule-verification-prep` to its own branch, `docs/doctor-questions-roadmap`, in a separate worktree, and opened as pull request #40.
+- **Checked:** diff read. Docs only, so no tests were run locally. CI on #40 was still running when this entry was written.
+- **Kept or changed:** kept the roadmap line as Claude wrote it. I chose to plan the page for this term, as a second page after the results.
 ### Nov 30, 2026 — Prepare the gene-drug rules for verification
 
 - **Task:** clear what stands in the way of Andrea verifying the 26 rules. I drafted them, so I can't verify them myself (`docs/design/02-data-design.md`, "Verification").
