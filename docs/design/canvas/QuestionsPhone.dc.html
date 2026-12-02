@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone · Questions for your doctor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F4F6F3}</style>
+</helmet>
+<div style="width: 390px; background: #F4F6F3">
+  <!-- The same page as Questions.dc.html, at phone width: one column, "Your questions" under the list. Demo Patient E, with two missing results. -->
+  <dc-import name="Questions" patient="E" compact="true" hint-size="390px,2900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

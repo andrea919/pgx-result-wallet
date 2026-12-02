@@ -343,3 +343,14 @@ Oldest first. Entries before Oct 19 were rebuilt from the project files. "To con
   - A wrong claim by the AI was caught: it first said the opioid guideline's main text links intermediate results to weaker pain relief without having read it. On reading, the text says to watch intermediate metabolizers for a weaker response, and cites a study where they still got pain relief. The card's "may not relieve pain as well" was kept.
   - Tests (298), build and lint pass. `safety-reviewer` run.
 - **Kept or changed:** Edited each rule myself and used the AI only to find the source text and proofread. Added prasugrel and ticagrelor to rule 1, credited to CPIC and limited to heart and blood vessel conditions, for Chris to approve. Kept "not recommended" on the ultrarapid cards and "Andrea" as the verifier name.
+
+### Dec 2, 2026 — Design the "Questions for your doctor" page
+
+- **Task:** design the page from roadmap item #40 (requested by the professor) on the design canvas, then add the design to the repo so Chris can build it
+- **Prompt summary:** design it on the artifact first, with due diligence, so I can sign off on the visual before it becomes code; then: just do the graphic and attach it to the repo for Chris
+- **Tool:** Claude Code, Claude Opus 5.5 (Claude design canvas, the `safety-reviewer` agent)
+- **Result:**
+  - Canvas: four new boards in a "Questions for your doctor" row: the page on a laptop (clickable, Demo Patient B), on a phone (Demo Patient E, two missing results), the printed page, and the new link on the patient page.
+  - Repo: the four board files and the updated `canvas.json` in `docs/design/canvas/`, a new "Questions for your doctor" section in `docs/design/01-ui-design.md` (where it goes, layout, wording, planned logic, tests to add), and the canvas README.
+- **Checked:** the draft wording went to the `safety-reviewer` before it was put on the canvas. It found three blocking issues, all fixed: the "typical" question now always shows the not-safe line; a missing result shows "A missing result is not good news"; the own-question field warns not to type real health details. Its scope fixes were applied too: questions name only the medicines the sources cover, no question about blood tests, "choose" instead of "tick". The canvas files match the live canvas index (36 boards).
+- **Kept or changed:** to fill in

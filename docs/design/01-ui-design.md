@@ -256,6 +256,87 @@ Status: built, Nov 9, 2026. Mockup: figure 2.6. Design canvas: "Summary · print
 
 Screenshot: to add.
 
+### Questions for your doctor
+
+Status: planned design, Dec 2, 2026. Not built. Roadmap item from pull request #40, requested by the professor. Design canvas: "Questions for your doctor" row (laptop, phone, printed page, and the new link on the patient page). Files: `canvas/Questions.dc.html`, `QuestionsPhone.dc.html`, `QuestionsPrint.dc.html`, `QuestionsEntry.dc.html`.
+
+**What it is.** A second demo page, after the gene results, with questions the patient can ask their doctor about each gene. The person chooses the questions they want, can add their own, and prints them with space for notes.
+
+- Why: patients struggle to read gene reports [27] and doctors are not always sure how to act on them [28]. A short list of questions helps the two talk about the same results. The FDA has said people should not act on consumer gene reports alone [23], so the page asks questions and never answers them.
+
+**Where it is.**
+
+- A new address: `#/demo/patient/:patientId/questions`, inside the demo frame (dark header, made-up data notice).
+- The way in: one link card on the patient page, at the end of the "Gene results" panel, after the doctor box and before the upload panel. White with a pine border and a chat-bubble icon: "Questions for your doctor. Suggested questions about these gene results, to bring to your next visit." On a phone it sits in the same place, in the gene results.
+- A "Back to Demo Patient B" link at the top of the page, as on the summary preview.
+
+**The page, laptop width** (wireframe in words).
+
+- Heading "Questions for your doctor", one intro sentence, then a white notice box: "These are questions, not answers. This demo does not tell you what to do with any medicine."
+- Left column: one white panel per group. First "To start the conversation" (four questions for every patient), then one panel per gene, in the order of `genes.json`. Each gene panel shows the gene, the patient's result in words (dark text, never colored) and "Medicines in this demo that depend on it".
+- Each question is a whole-row checkbox. A chosen row gets a pine border.
+- Right column, "Your questions (n)": the chosen questions in order, an "Add your own question" field with an Add button, then "Print my questions" and the doctor box underneath.
+- With nothing chosen, the list says "Choose a question to add it here." and the print button is disabled, like the summary's print button.
+
+**The page, phone width.** One column. The questions come first and "Your questions" with the print button follows them. The canvas shows Demo Patient E, with two missing results.
+
+**Missing results.** A gene with no result shows "No result" in italics and the line "No result was reported for this gene. A missing result is not good news." Its two questions are replaced by two no-result questions. Why: silence is not good news (`PRODUCT.md`), and the "no data" state stays separate from any result.
+
+**The "typical" question.** "If a result says 'typical response expected', does that mean a medicine is safe for me?" always shows the not-safe line under it, on screen, in the chosen list and on paper. Why: the not-safe rule in `CLAUDE.md`.
+
+**Privacy.** Under the own-question field, in bold: "Do not type real health details. This demo saves nothing and sends nothing." The chosen questions and the typed text live in memory only, with no browser storage; a reload clears them (`PRODUCT.md`, memory).
+
+**The printed page.** One US letter page, black and white. Title "Questions for my doctor", "For Demo Patient B. Prepared [date].", and the bold notice "Made-up data from a student prototype. Not medical advice." Then only the chosen questions, grouped as on screen, each with a box to tick and two lines for notes, and the person's own questions last. Footer: "Bring this page to your appointment. Your doctor can explain what your results mean for you." It uses the browser's own print window, as the doctor summary does.
+
+**Wording.** Reviewed by the safety reviewer on Dec 2, 2026, and changed after its review (scope narrowed to the medicines the sources cover, the not-safe line, the missing-result line, the privacy line). All of it moves into `src/data/` when built (for example a `doctorQuestions` section in `messages.json`), and the safety reviewer runs again on that change.
+
+- To start the conversation:
+    - Do any of the medicines I take now depend on these genes?
+    - Do my other medicines or health conditions change what these results mean for me?
+    - If a result says "typical response expected", does that mean a medicine is safe for me?
+    - Should these results go in my medical record, so other doctors and my pharmacist can see them?
+- CYP2C19 (clopidogrel):
+    - Does my CYP2C19 result matter for clopidogrel, or for any medicine I take now?
+    - If I ever need clopidogrel, would my CYP2C19 result change your plan?
+- CYP2D6 (codeine, tramadol):
+    - Does my CYP2D6 result matter for pain medicines like codeine or tramadol?
+    - If another doctor plans codeine or tramadol for me, should they know my CYP2D6 result?
+- CYP2C9 (warfarin):
+    - Does my CYP2C9 result matter if I ever need warfarin, together with my VKORC1 result?
+    - How would my CYP2C9 and VKORC1 results fit with everything else you look at for warfarin?
+- VKORC1 (warfarin):
+    - What does my VKORC1 result mean if I ever need warfarin?
+    - Would you use my gene results if you ever plan warfarin for me?
+- DPYD (capecitabine, fluorouracil):
+    - Does my DPYD result matter if I ever need cancer medicines like capecitabine or fluorouracil?
+    - Should my cancer care team know this result before capecitabine or fluorouracil?
+- HLA-B*57:01 (abacavir):
+    - Does my HLA-B*57:01 result matter for abacavir?
+    - Should this result be in my medical record, so it is checked before abacavir is ever prescribed?
+- A gene with no result (replaces that gene's questions):
+    - My report has no {gene} result. Does that matter for {medicines}, or for anything I take now?
+    - What would it mean to have a result for this gene?
+
+**Logic.** Planned: will be replaced by real code.
+
+```
+groups = [ startQuestions ]
+for each gene in genes.json:
+    result = patient.geneResults[gene.id]
+    medicines = the medicines in medicines.json whose geneIds include gene.id
+    if result is missing:
+        questions = the two no-result questions, with {gene} and {medicines} filled in
+    else:
+        questions = that gene's two questions
+    add a group: gene name, result in words (or "No result" and the not-good-news line), medicines, questions
+chosen = the questions the person ticked, in page order, then their own questions
+print is allowed only when chosen is not empty
+```
+
+**Tests to add.** Every gene in `genes.json` has questions; a missing result gives the no-result questions and the not-good-news line; the "typical" question always carries the not-safe line; the new wording passes the safety wording checks in `data-safety.test.ts`; nothing is written to browser storage.
+
+Screenshot: to add.
+
 ## Open questions
 
 - **Gene scale terms.** The mockups show four points (poor, intermediate, normal, ultrarapid). CYP2C19 also has "rapid", and CYP2C9 and DPYD have no ultrarapid point. VKORC1 is not a metabolizer gene and its terms are letter pairs. The home page says the FDA groups people into four types, which may not match the CPIC terms in `genes.json`. The scale follows the data (`DESIGN.md`). Confirm the home page wording.
@@ -265,3 +346,4 @@ Screenshot: to add.
 - **Names on the About page.** Which names and roles appear.
 - **Warfarin and ancestry.** The warfarin card cannot be final until the team decides how to handle CPIC's separate advice by ancestry (`02-data-design.md`, open questions).
 - **Source numbers.** The rule sources need numbers in `sources.md` so this document can cite them as `[n]`.
+- **Questions for your doctor.** Should the chosen questions also go on the doctor summary, or only on their own printed page? Should the page fit on one sheet when many questions are chosen? The design keeps them separate and lets a long list run onto a second page.

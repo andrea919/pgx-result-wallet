@@ -1,6 +1,6 @@
 # UI design canvas
 
-Status: snapshot of the canvas, Nov 11, 2026. Most of it is built; see each group below.
+Status: snapshot of the canvas, Dec 2, 2026. Most of it is built; see each group below.
 
 The screens of the app, made on a Claude design canvas. This folder is a copy of that canvas's files, so the whole team (and Claude Code) can read and build from them. The canvas has two pages: "Current design" (the first design, Nov 2) and "Website redesign" (Nov 11). `canvas.json` says which page each board is on.
 
@@ -26,6 +26,14 @@ The screens of the app, made on a Claude design canvas. This folder is a copy of
 - `Summary.dc.html`: the printed doctor summary, one letter page, black and white (Demo Patient B). Its `patient` setting also shows Demo Patient E.
 - `SummaryFull.dc.html`: the fullest case, Demo Patient E with eight medicines.
 - `SummaryStates.dc.html`: the print button with nothing checked and with medicines checked, and the preview on a phone.
+
+### Questions for your doctor (page "Current design") · planned, not built (#40)
+
+- `Questions.dc.html`: the new page on a laptop, Demo Patient B. Clickable on the canvas: choose questions, add your own, and the "Your questions" list and print button follow. It has a `patient` setting (B, or E with two missing results) and a `compact` setting for phone width.
+- `QuestionsPhone.dc.html`: the same page at phone width, Demo Patient E.
+- `QuestionsPrint.dc.html`: the printed page, one letter page, black and white, with lines for notes.
+- `QuestionsEntry.dc.html`: the new link card at the end of the "Gene results" panel on the patient page.
+- The full description, the reviewed wording and the tests to add are in `docs/design/01-ui-design.md`, "Questions for your doctor".
 
 ### Historical (page "Current design") · replaced
 
