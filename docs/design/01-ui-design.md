@@ -258,7 +258,7 @@ Screenshot: to add.
 
 ### Questions for your doctor
 
-Status: planned design, Dec 2, 2026. Not built. Roadmap item from pull request #40, requested by the professor. Design canvas: "Questions for your doctor" row (laptop, phone, printed page, and the new link on the patient page). Files: `canvas/Questions.dc.html`, `QuestionsPhone.dc.html`, `QuestionsPrint.dc.html`, `QuestionsEntry.dc.html`.
+Status: planned design, Dec 2, 2026. Built Dec 2, 2026 (pull request #44), with the changes listed under "Changes made when building". Roadmap item from pull request #40, requested by the professor. Design canvas: "Questions for your doctor" row (laptop, phone, printed page, and the new link on the patient page). Files: `canvas/Questions.dc.html`, `QuestionsPhone.dc.html`, `QuestionsPrint.dc.html`, `QuestionsEntry.dc.html`.
 
 **What it is.** A second demo page, after the gene results, with questions the patient can ask their doctor about each gene. The person chooses the questions they want, can add their own, and prints them with space for notes.
 
@@ -291,31 +291,41 @@ Status: planned design, Dec 2, 2026. Not built. Roadmap item from pull request #
 **Wording.** Reviewed by the safety reviewer on Dec 2, 2026, and changed after its review (scope narrowed to the medicines the sources cover, the not-safe line, the missing-result line, the privacy line). All of it moves into `src/data/` when built (for example a `doctorQuestions` section in `messages.json`), and the safety reviewer runs again on that change.
 
 - To start the conversation:
-    - Do any of the medicines I take now depend on these genes?
+    - Do any of the medicines I use now depend on these genes?
     - Do my other medicines or health conditions change what these results mean for me?
     - If a result says "typical response expected", does that mean a medicine is safe for me?
     - Should these results go in my medical record, so other doctors and my pharmacist can see them?
 - CYP2C19 (clopidogrel):
-    - Does my CYP2C19 result matter for clopidogrel, or for any medicine I take now?
+    - Does my CYP2C19 result matter for clopidogrel, or for any medicine I use now?
     - If I ever need clopidogrel, would my CYP2C19 result change your plan?
 - CYP2D6 (codeine, tramadol):
-    - Does my CYP2D6 result matter for pain medicines like codeine or tramadol?
+    - Does my CYP2D6 result matter for codeine or tramadol?
     - If another doctor plans codeine or tramadol for me, should they know my CYP2D6 result?
 - CYP2C9 (warfarin):
-    - Does my CYP2C9 result matter if I ever need warfarin, together with my VKORC1 result?
-    - How would my CYP2C9 and VKORC1 results fit with everything else you look at for warfarin?
+    - Does my CYP2C9 result matter if I ever need warfarin?
+    - How would my CYP2C9 result fit with everything else you look at for warfarin?
 - VKORC1 (warfarin):
     - What does my VKORC1 result mean if I ever need warfarin?
     - Would you use my gene results if you ever plan warfarin for me?
 - DPYD (capecitabine, fluorouracil):
-    - Does my DPYD result matter if I ever need cancer medicines like capecitabine or fluorouracil?
+    - Does my DPYD result matter if I ever need capecitabine or fluorouracil?
     - Should my cancer care team know this result before capecitabine or fluorouracil?
 - HLA-B*57:01 (abacavir):
     - Does my HLA-B*57:01 result matter for abacavir?
     - Should this result be in my medical record, so it is checked before abacavir is ever prescribed?
 - A gene with no result (replaces that gene's questions):
-    - My report has no {gene} result. Does that matter for {medicines}, or for anything I take now?
+    - My report has no {gene} result. Does that matter for {medicines}, or for anything I use now?
     - What would it mean to have a result for this gene?
+
+**Changes made when building** (Dec 2, 2026, pull request #44, for the team to confirm). The wording above already includes them.
+
+- "take" became "use" in three questions. Why: `CLAUDE.md` bans "take" in user-facing text.
+- "pain medicines like" and "cancer medicines like" were removed. Why: "like" suggests the gene matters for a whole group of medicines, but the data only ties it to the ones named.
+- The two CYP2C9 questions no longer mention VKORC1. Why: a patient can have a CYP2C9 result and no VKORC1 result (Demo Patient E).
+- Each gene shows its plain line from `genes.json` under the result, and "metabolizer" is explained once near the top, as on the patient page. Why: a label like "Poor metabolizer" alone is hard to read and can sound alarming.
+- On paper, the not-safe line says "safe for you" (the page is the patient's own), a missing result keeps the "not good news" line, and the person's own questions sit under "My own questions".
+- The chosen questions are kept in the page only, so leaving the page also clears them, not only a reload.
+- The code is in `src/demo/questions.ts` (the groups), `QuestionsPage.tsx` and `QuestionsSheet.tsx`. The tests are in `src/tests/questions.test.ts`.
 
 **Logic.** Planned: will be replaced by real code.
 
