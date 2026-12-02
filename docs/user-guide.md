@@ -47,6 +47,7 @@ npm run dev
 - VKORC1 is shown as two letters, such as G/G or A/G.
 - HLA-B*57:01 is shown as positive (the test found this gene version) or negative (the test did not find it).
 - If a result is missing, the gene says **No result**. A missing result is not good news. It only means no result was reported. Demo Patient E shows this for VKORC1 and DPYD.
+- Under the box that points to the doctor, click the **Questions for your doctor** card (added Dec 2, 2026). It opens a page of suggested questions to bring to the visit: four to start the conversation, then two for each gene, with the patient's result and the medicines in the demo that depend on it. A gene with no result gets two questions about the missing result. Tick the questions you want. They appear under **Your questions** on the right (below the questions on a phone). You can type your own question and click **Add**, but never type real health details. **Print my questions** prints only the chosen questions, in black and white, with lines for notes. It stays gray until you choose or add a question. The list lives only on this page: going back to the patient or reloading clears it. **Back to Demo Patient A** (or whichever patient) returns to the patient page, and the medicines already checked are still there.
 
 ## Step 3 (optional). Try the simulated upload
 
