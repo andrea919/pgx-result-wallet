@@ -20,13 +20,14 @@ About ten weeks, five deliverables, always in this order:
 
 The prototype shows how the idea works. It is not a finished product.
 
-## Where we are (Nov 16, 2026)
+## Where we are (Dec 2, 2026)
 
 - **Steps 1 and 2:** the research and the design are done.
-- **Step 3, the website:** Home, Research, Sources and About are built and merged. To confirm: that the site is live on Vercel.
-- **Step 4, the demo:** every piece below is built and merged, ahead of the Dec 4 checkpoint. Still to do: verify the 26 gene-drug rules against their sources (none are verified yet), then check the demo end to end.
-- **Step 5, the documentation:** starts this week.
-- **This week (Nov 16 to Nov 22):** start the user guide, bring the design notes up to date, and verify as many rules as possible before Thanksgiving break.
+- **Step 3, the website:** Home, Research, Sources and About are built, merged and live on Vercel.
+- **Step 4, the demo:** every piece below is built and merged. All 26 gene-drug rules are verified against their sources (merged Dec 2). Still to do: check the demo end to end before the Dec 4 checkpoint. A new page, questions for your doctor, is proposed in pull request #40 (Nov 30) and is being built.
+- **Step 5, the documentation:** the user guide is written (Nov 23). The README and the design notes still describe the demo before the build and need an update.
+- **Step 6, the presentation:** prep starts Dec 5.
+- **This week (Nov 30 to Dec 6):** run the demo end to end, finish the questions page, bring the README and design notes up to date, and start the slides.
 
 ## Step 1. Wrap up the research and lock the scope
 
@@ -86,7 +87,7 @@ Build it in this order, so there is always something working to show:
 - **Medication check.** Search a drug and see a clear result, a plain-language explanation, and the source. The result types are typical response expected, caution, relevant, no data and not in this demo. Built, Nov 4.
 - **Doctor summary.** A one-page summary to print. Built, Nov 9.
 - **Connect the button.** The website's Preview demo button opens the real demo. Done.
-- **Verify the rules.** Check each gene-drug rule against its CPIC guideline or FDA label, then mark it verified. 0 of 26 verified so far.
+- **Verify the rules.** Check each gene-drug rule against its CPIC guideline or FDA label, then mark it verified. 26 of 26 verified, Dec 2.
 
 Front end only. All data lives in the browser and nothing is saved anywhere.
 

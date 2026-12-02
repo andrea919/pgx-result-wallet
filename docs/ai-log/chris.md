@@ -277,3 +277,16 @@ Oldest first.
   - `safety-reviewer`: two blocking findings, both fixed. Plain "says to avoid" named no one, so it now names the doctor. Warfarin intermediate was verified with an open question in its note; I decided the note stays. It also found two of Claude's mistakes, both now resolved: an open grade question on warfarin poor was cleared without a decision (I decided it doesn't affect the card), and the A/A gene text still used the old claim (aligned). The follow-up fixes were not reviewed again.
   - Still open: the `cpic-warfarin-2017` source note (a person confirms the ClinPGx page), and the reviewer could not open the ClinPGx DPYD page.
 - **Kept or changed:** Kept the AI readings for all 17 rules. Changed: DPYD poor cards to 'doctors should avoid giving' (I first chose plain 'avoid'; changed after the safety review), warfarin A/A to cite 'VKORC1 and warfarin', Jantoven openedOn to Nov 30. Verified the 17 rules myself instead of waiting for Andrea; she confirms in review.
+
+### Dec 2, 2026 — Update the roadmap status
+
+- **Task:** bring `docs/roadmap.md` up to date; its "Where we are" section was still dated Nov 16
+- **Prompt summary:** "can you work on the roadmap"; Claude read the roadmap, the open pull requests and the rule data, proposed a status update, and asked me two questions (is the site live, and which branch to start from). I answered: live on Vercel, branch from `main`.
+- **Tool:** Claude Code, Claude Opus 5.5
+- **Result:** on branch `docs/roadmap-dec-2`, `docs/roadmap.md`:
+  - "Where we are" rewritten for Dec 2: Step 3 live on Vercel; Step 4 built and merged, rule checks in open pull requests #39 and #41, end-to-end check still to do before Dec 4, questions-for-your-doctor page proposed in #40 and not started (added after I asked about it: Claude had planned this line but left it out of the first edit); Step 5 user guide written, README and design notes out of date; Step 6 prep starts Dec 5; this week is Nov 30 to Dec 6.
+  - Step 4 "Verify the rules" line: all 26 checked across #39 (17) and #41 (13, with the 4 tramadol rules in both), 0 of 26 verified on `main`.
+  - Noted but not changed: #39 and #41 both mark the tramadol rules verified (by different people) and will conflict in `src/data/rules.json`; the README and two design-note headers still say no rule is verified or no code exists; the old `docs/update-roadmap` branch looks stale.
+  - Updated the same day, after #39 and #41 were merged: the status now says all 26 rules are verified, the questions page is being built, and "merge the rule checks" is gone from this week's list. The branch was moved onto the new `main`.
+- **Checked:** diff read. Rule counts taken from `src/data/rules.json` on #39's branch and from #41's description. Weekdays checked with `cal`. Not checked: that the Vercel site is live (taken from my answer).
+- **Kept or changed:** kept as written
